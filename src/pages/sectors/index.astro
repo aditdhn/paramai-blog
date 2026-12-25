@@ -9,16 +9,20 @@ import SectorCard from '@/components/SectorCard.astro'
 import { getCollection } from 'astro:content'
 import { isStub, sectorNumber } from '@/lib/sectors'
 import { GROUPS, sectorVisual } from '@/lib/sectorVisuals'
+import { breadcrumbs, collectionPage } from '@/lib/seo'
 
 // Written guides first, then sector order.
 const sectors = (await getCollection('sectors')).sort(
   (a, b) => Number(isStub(a)) - Number(isStub(b)) || sectorNumber(a) - sectorNumber(b),
 )
+const description = `Compare ${sectors.length} career sectors in India, from AI and healthcare to law and skilled trades. Each guide covers the work, who it suits and how to get in.`
+const listed = sectors.filter((s) => !isStub(s)).map((s) => ({ name: s.data.title, path: `/sectors/${s.data.sectorSlug}/` }))
 ---
 
 <BaseLayout
-  title="All 41 career sectors | ParamAI™ Blog"
-  description="Browse all 41 career sectors covered by ParamAI™'s knowledge bank — from AI/ML to skilled trades."
+  title={`Career Options in India: ${sectors.length} Sector Guides | ParamAI™`}
+  description={description}
+  jsonLd={[collectionPage('Career sectors in India', description, '/sectors/', listed), breadcrumbs([['Sectors', '/sectors/']])]}
 >
   <PageHero color="orange" people={['farmer', 'engineer']} title={`${sectors.length} worlds of work`} text="Pick a picture. See what it is like inside." />
   <section class="mx-auto max-w-6xl px-4 sm:px-6">

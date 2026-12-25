@@ -40,6 +40,13 @@ node scripts/seed-sectors.mjs --force  # overwrites everything
 
 Keep the `SECTORS` array in `scripts/seed-sectors.mjs` in sync with `src/backend/data/knowledge_bank/sector_*.json` in the main repo.
 
+## Search and AI discovery
+
+- **Titles:** sector pages get "<title> Careers in India" from `src/lib/seo.ts`. Set `seoTitle` in frontmatter to override it.
+- **Dates:** change `updatedDate` only when the content really changes. It feeds the sitemap, structured data and the visible date.
+- **AI assistants:** `/llms.txt` (index) and `/llms-full.txt` (full text) are generated at build. A new MDX component must be handled in `src/lib/plainText.ts`, or the build fails.
+- **After a content deploy is live:** `npm run indexnow` tells Bing and other IndexNow engines which pages changed. Google does not use IndexNow; it reads the sitemap.
+
 ## Cross-linking conventions
 
 - Every CTA uses `utm_source=blog` so conversions are measurable in analytics.

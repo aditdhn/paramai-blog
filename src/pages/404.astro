@@ -1,0 +1,14 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageHero from '@/components/PageHero.astro'
+---
+
+<BaseLayout title="Page not found | ParamAI™ Blog" description="This page does not exist or has moved." noindex>
+  <PageHero color="yellow" people={['teen', 'senior']} title="Page not found" text="This page does not exist, or it has moved." />
+  <section class="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
+    <ul class="flex flex-wrap gap-3 font-bold">
+      <li><a href="/sectors/" class="inline-block rounded-full bg-brand-600 px-6 py-3 text-white hover:bg-brand-700">See all career sectors</a></li>
+      <li><a href="/" class="inline-block rounded-full border-2 border-ink-900 px-6 py-3 dark:border-ink-100">Go to the home page</a></li>
+    </ul>
+  </section>
+</BaseLayout>
