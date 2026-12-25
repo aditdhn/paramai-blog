@@ -7,6 +7,7 @@ import PageHero from '@/components/PageHero.astro'
 import { COLORS, type Color, type PersonId } from '@/lib/people'
 import Icon from '@/components/Icon.astro'
 import { SITE_URL } from '@/consts'
+import { ORG_ID, SITE_ID, absUrl, breadcrumbs, withBrand } from '@/lib/seo'
 import { appLink, startLink } from '@/lib/links'
 
 interface Related {
@@ -26,6 +27,9 @@ interface Props {
   color: Color
   people: PersonId[]
   title: string
+  /** longer title for search results; the page heading stays `title` */
+  seoTitle?: string
+  tags?: string[]
   description: string
   tagline?: string
   author: string
@@ -48,6 +52,8 @@ const {
   color,
   people,
   title,
+  seoTitle,
+  tags,
   description,
   tagline,
   author,
@@ -75,29 +81,28 @@ const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}?utm_
 
 const jsonLd = [
   {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: title,
+    '@type': kind === 'post' ? 'BlogPosting' : 'Article',
+    '@id': `${url}#article`,
+    headline: seoTitle ?? title,
     description,
+    abstract: takeaways.length ? takeaways.join(' ') : undefined,
+    image: absUrl('/og-default.png'),
     datePublished: iso(pubDate),
     dateModified: iso(updatedDate ?? pubDate),
-    author: { '@type': 'Organization', name: author },
-    publisher: { '@type': 'Organization', name: 'ParamAI™', url: 'https://paramai.in' },
+    author: { '@type': 'Organization', name: author, url: 'https://paramai.in' },
+    publisher: { '@id': ORG_ID },
+    isPartOf: { '@id': SITE_ID },
     mainEntityOfPage: url,
+    inLanguage: 'en-IN',
+    isAccessibleForFree: true,
+    about: kind === 'sector' ? { '@type': 'Thing', name: `${title} careers in India` } : undefined,
+    audience: { '@type': 'EducationalAudience', educationalRole: 'student', audienceType: 'Students in India and their parents' },
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL + '/' },
-      { '@type': 'ListItem', position: 2, name: hubName, item: new URL(hubHref, SITE_URL).toString() },
-      { '@type': 'ListItem', position: 3, name: title, item: url },
-    ],
-  },
+  breadcrumbs([[hubName, hubHref], [title, path]]),
 ]
 ---
 
-<BaseLayout title={`${title} | ParamAI™ Blog`} description={description} canonical={canonical} jsonLd={stub ? undefined : jsonLd} noindex={stub}>
+<BaseLayout title={withBrand(seoTitle ?? title)} description={description} canonical={canonical} jsonLd={jsonLd} article={{ published: iso(pubDate), modified: iso(updatedDate ?? pubDate), tags }} noindex={stub}>
   <div id="read-progress" class="fixed inset-x-0 top-0 z-50 h-1 origin-left scale-x-0 bg-brand-500" aria-hidden="true"></div>
   <PageHero color={color} people={people} title={title} text={tagline ?? description}>
     <nav slot="top" aria-label="Breadcrumb" class="mb-5 text-sm font-semibold">

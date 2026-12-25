@@ -12,6 +12,7 @@ import {
   formatRs,
   formatNum,
 } from '@/lib/careerStats'
+import { ORG_ID, absUrl, breadcrumbs } from '@/lib/seo'
 
 // The free page shows the top 5 fields by median; everything else is not
 // rendered at all (it lives on paramai.in, behind the free assessment).
@@ -45,11 +46,26 @@ const insights = [
     text: `of ${short(lowestShare.name)} workers are on a regular salary. The rest are not on a regular salary.`,
   },
 ]
+const description = `What the top career fields pay in India (${DATA_PERIOD}), with the limits of each figure stated. The all-India salaried median is ${formatRs(ALL_INDIA_MEDIAN_RS)} a month.`
+const dataset = {
+  '@type': 'Dataset',
+  '@id': absUrl('/data/#dataset'),
+  name: 'Median monthly pay by career field in India',
+  description: `Median and mean monthly pay, and the share of workers on a regular salary, for the ${SHOWN} highest-paying of ${FIELDS.length} career fields. Regular wage and salaried workers only. Source: ${DATA_PERIOD}.`,
+  url: absUrl('/data/'),
+  creator: { '@id': ORG_ID },
+  isBasedOn: 'National Statistics Office (NSO), Periodic Labour Force Survey',
+  temporalCoverage: DATA_PERIOD.replace('NSO PLFS, ', ''),
+  spatialCoverage: { '@type': 'Country', name: 'India' },
+  variableMeasured: ['Median monthly pay (INR)', 'Mean monthly pay (INR)', 'Share on a regular salary (%)'],
+  isAccessibleForFree: true,
+}
 ---
 
 <BaseLayout
-  title="The numbers behind the careers | ParamAI™ Blog"
-  description={`What the top career fields pay in India (${DATA_PERIOD}), with the limits of each figure stated. See all ${FIELDS.length} fields and the pay ladders on paramai.in.`}
+  title="Highest-Paying Career Fields in India: Median Pay | ParamAI™"
+  description={description}
+  jsonLd={[dataset, breadcrumbs([['Pay data', '/data/']])]}
 >
   <PageHero color="green" people={['founder', 'doctor']} title="What careers pay" text="From India’s national labour survey and published government pay rules. Use it to explore, not as a promise of what a job will pay." />
 

@@ -6,6 +6,8 @@ const sectors = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/sectors' }),
   schema: z.object({
     title: z.string(),
+    // Optional title for search results, when the page heading is too short or unclear there.
+    seoTitle: z.string().optional(),
     description: z.string(),
     sectorId: z.string(), // S1..S41
     sectorSlug: z.string(), // e.g. "ai-ml"
@@ -29,6 +31,8 @@ const posts = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
   schema: z.object({
     title: z.string(),
+    // Optional title for search results, when the page heading is too short or unclear there.
+    seoTitle: z.string().optional(),
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),

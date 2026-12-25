@@ -6,6 +6,7 @@ import { getCollection, render, type CollectionEntry } from 'astro:content'
 import { readingTime } from '@/lib/readingTime'
 import { sectorVisual } from '@/lib/sectorVisuals'
 import { isStub } from '@/lib/sectors'
+import { sectorSeoTitle } from '@/lib/seo'
 
 export async function getStaticPaths() {
   const sectors = await getCollection('sectors')
@@ -47,6 +48,8 @@ const related = sameGroup.map((s) => ({
   color={group.color}
   people={[group.person]}
   title={entry.data.title}
+  seoTitle={entry.data.seoTitle ?? sectorSeoTitle(entry.data.title)}
+  tags={entry.data.tags}
   description={entry.data.description}
   tagline={entry.data.heroTagline}
   author={entry.data.author}

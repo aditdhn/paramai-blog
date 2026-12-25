@@ -4,15 +4,18 @@ import PageHero from '@/components/PageHero.astro'
 import Pathfinder from '@/components/Pathfinder.astro'
 import PostCard from '@/components/PostCard.astro'
 import { getCollection } from 'astro:content'
+import { breadcrumbs, collectionPage } from '@/lib/seo'
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
 )
+const description = 'Plain-language articles on how career tests work, what the results mean, and how students in India can use them.'
 ---
 
 <BaseLayout
-  title="All posts | ParamAI™ Blog"
-  description="Editorial posts on assessment science, career discovery, and the future of work in India."
+  title="Career Test and Guidance Articles | ParamAI™ Blog"
+  description={description}
+  jsonLd={[collectionPage('Career guidance articles', description, '/posts/', posts.map((p) => ({ name: p.data.title, path: `/posts/${p.id}/` }))), breadcrumbs([['Posts', '/posts/']])]}
 >
   <PageHero color="violet" people={['teen', 'senior']} title="Straight answers" text="How career tests work, and what to do with the result." />
   <section class="mx-auto max-w-6xl px-4 sm:px-6">

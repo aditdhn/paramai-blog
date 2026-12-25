@@ -13,6 +13,7 @@
     "build": "astro build",
     "postbuild": "node scripts/check-links.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
