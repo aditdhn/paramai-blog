@@ -1,36 +1,162 @@
 ---
 title: "Entrepreneurship & Venture Capital"
-description: "Founders, operators, and investors."
+description: "Starting a business in India: first steps for students, small business and start-up routes, how investors work, and the money risks to respect."
 sectorId: "S37"
 sectorSlug: "entrepreneurship-vc"
-heroTagline: "Founders, operators, and investors."
+heroTagline: "Solve one real problem for someone who will pay."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "management"
+takeaways:
+  - "Most businesses are not tech start-ups. A good bakery or repair service counts."
+  - "Many new businesses close. Start small enough that failing does not hurt your family."
+  - "Investors are not a prize. Many healthy businesses never take their money."
+  - "Working for a small company first is a very good way to learn."
 tags: ["sector", "entrepreneurship-vc"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## Many ways to be your own boss
 
-> **TODO:** Write 2-3 paragraphs on what entrepreneurship & venture capital actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+The news shows young founders with funding cheques. Real life has the woman who supplies lunch to three offices, the man who repairs phones honestly, and the cousins who export pickles. All of them are entrepreneurs.
+
+<VisualCards>
+<VisualCard icon="Store" color="orange" title="Small business" short="A shop, a service or a workshop." tag="Most common">
+
+It can support a family for decades. It needs cash, patience and good relations.
+
+</VisualCard>
+<VisualCard icon="Rocket" color="violet" title="Start-up" short="Try to grow fast with a new idea.">
+
+These often lose money at first and need investors. Some grow large, and many close.
+
+</VisualCard>
+<VisualCard icon="Users" color="green" title="Family business" short="Take it over and make it better.">
+
+You get customers and trust on day one, along with your uncle's opinions.
+
+</VisualCard>
+<VisualCard icon="HandHeart" color="pink" title="Social enterprise" short="Earn money while fixing a problem.">
+
+Water, health, waste or learning, paid for by customers and sometimes by grants.
+
+</VisualCard>
+<VisualCard icon="Hammer" color="yellow" title="Early team member" short="Build someone else’s company.">
+
+You do five jobs, learn quickly and still get a salary. It is an underrated start.
+
+</VisualCard>
+<VisualCard icon="TrendingUp" color="sky" title="Investor" short="Choose which founders to back.">
+
+Venture capital firms are small and hire few people. Most investors worked in business, finance or start-ups first.
+
+</VisualCard>
+</VisualCards>
+
+## Before you quit anything
+
+Sell one thing to one stranger. Not to your aunt. That single sale teaches you more than a business plan, because a stranger does not have to be nice.
+
+Then count honestly. Add your material, travel, phone, returns and your own hours. What is left is your profit. Many people discover at this point that they have been giving away money.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="Flame" color="green" title="Starts things" short="You began it before anyone said you could.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+High **Independence**.
 
-<AssessmentCTA sectorSlug="entrepreneurship-vc" />
+</VisualCard>
+<VisualCard icon="CloudRain" color="pink" title="Gets up again" short="It failed, you laughed a little, you tried again.">
 
-## Further reading
+Very high **Resilience**.
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+</VisualCard>
+<VisualCard icon="Handshake" color="yellow" title="Can ask for money" short="You name your price and stay silent.">
+
+Good **Social** and **Leadership**.
+
+</VisualCard>
+<VisualCard icon="Calculator" color="sky" title="Watches the cash" short="You know what is in the account today.">
+
+Good **Analytical** habits. Businesses close when cash runs out.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms, founders are usually **Enterprising** first. The second letter depends on what you sell.
+
+## Realistic entry paths
+
+<Route>
+<Stop icon="School" color="violet" who="Class 9–12: a tiny business" steps={['Sell something you made at a school fair', 'Write down every rupee', 'Any stream is fine']}>
+
+Keep it small and legal, and tell a parent. Under 18, a contract you sign usually cannot be enforced, so an adult has to handle the formal parts.
+
+</Stop>
+<Stop icon="GraduationCap" color="orange" who="College" steps={['Study something useful, not only entrepreneurship', 'Join the college cell or incubator', 'Build with a friend and write down who owns what']}>
+
+A skill such as coding, food, law, design or accounts gives your business a base.
+
+</Stop>
+<Stop icon="Briefcase" color="green" who="Work first" steps={['One to three years in a small company', 'Learn sales, bills and people', 'Save some money']}>
+
+This lowers the risk more than anything else on this page.
+
+</Stop>
+<Stop icon="Store" color="pink" who="Start small" steps={['Udyam registration for small businesses', 'GST when the rules require it', 'Separate bank account from day one']}>
+
+Udyam registration is free on the government site. Agents and copycat sites charge for it.
+
+</Stop>
+<Stop icon="Rocket" color="sky" who="The start-up route" steps={['A company, LLP, partnership or cooperative can apply for Startup India recognition', 'A sole proprietorship cannot', 'Incubators and grants before investors']}>
+
+Recognition can help with some taxes and tenders. It does not bring customers.
+
+</Stop>
+<Stop icon="TriangleAlert" color="yellow" who="Watch out for" steps={['Network marketing sold as “your own business”', 'Loans from instant apps', 'Courses by people who only sell courses']} warn>
+
+If you earn mainly by adding people, it is not a business. Borrow only what you could repay if the idea fails. Never let your parents pledge the home for a first attempt.
+
+</Stop>
+</Route>
+
+## A family agreement that helps
+
+Sit down together and agree on three things: how much money, how much time, and what "stop" looks like. Write it down. For example, one year, a fixed sum you can afford to lose, and a review every three months. It turns a frightening dream into a fair experiment.
+
+## What the data says about pay
+
+<DataSnapshot fieldId="management" topic="running a business" />
+
+Most people in this group are not on a regular salary, and many of them are owners. The figure shows salaried managers only. It says nothing about what founders earn. We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="entrepreneurship-vc" label="Is starting up right for you?" />
+
+## See the careers up close
+
+- <a href={appLink('/careers/commerce/entrepreneur', 'sector', 'entrepreneurship-vc')}>Entrepreneur on paramai.in</a>: the career page
+- <a href={appLink('/careers/commerce/management-consultant', 'sector', 'entrepreneurship-vc')}>Management Consultant on paramai.in</a>: the career page
+- <a href={appLink('/careers/commerce/investment-banker', 'sector', 'entrepreneurship-vc')}>Investment Banker on paramai.in</a>: the career page
+
+## Official sources and further reading
+
+- **Small business registration:** [Udyam](https://udyamregistration.gov.in/)
+- **Start-up recognition:** [Startup India](https://www.startupindia.gov.in/)
+- **On testing ideas:** *The Mom Test* by Rob Fitzpatrick
+
+## Related sectors
+
+- **[Business, Sales & Management](/sectors/business-sales-management/)**: if you want to learn on a salary first
+- **[Fintech](/sectors/fintech/)**: if money products interest you
+- **[Agritech](/sectors/agritech/)**: if your idea starts on a farm

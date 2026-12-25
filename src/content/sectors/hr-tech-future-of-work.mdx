@@ -1,36 +1,160 @@
 ---
 title: "HR Tech & Future of Work"
-description: "Talent platforms, people analytics, and workplace design."
+description: "HR careers in India: hiring, pay, training, people data and workplace law, plus the software behind it, with routes for any graduate."
 sectorId: "S26"
 sectorSlug: "hr-tech-future-of-work"
-heroTagline: "Talent platforms, people analytics, and workplace design."
+heroTagline: "Help people do good work, and be treated fairly."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "management"
+takeaways:
+  - "HR is more than hiring and birthday cakes. It includes pay, law, training and hard conversations."
+  - "Any graduate can start, often in recruitment. An MBA or a special Master’s helps later."
+  - "Software now does the sorting and paperwork. Judgement and fairness are what people are paid for."
+  - "HR works for the company. Good HR people still stand up for staff."
 tags: ["sector", "hr-tech-future-of-work"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## Inside the people team
 
-> **TODO:** Write 2-3 paragraphs on what hr tech & future of work actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+Every company has a day when someone is hired, someone is promoted, someone is ill and someone is treated badly. HR is in the room for all four. Some of the work is happy. The part that shows your character is the rest.
+
+<VisualCards>
+<VisualCard icon="UserPlus" color="sky" title="Hiring" short="Find the right person and be fair to the others." tag="Common entry">
+
+Recruiters talk to many people a day and work towards targets. It can feel like sales.
+
+</VisualCard>
+<VisualCard icon="Wallet" color="orange" title="Pay and benefits" short="Pay everyone correctly, every month.">
+
+Payroll, provident fund and insurance. One mistake upsets a whole family.
+
+</VisualCard>
+<VisualCard icon="GraduationCap" color="violet" title="Learning" short="Help people get better at their work.">
+
+Trainers design short, useful sessions and check whether anything changed.
+
+</VisualCard>
+<VisualCard icon="Scale" color="green" title="Rules and relations" short="Complaints, unions and labour law.">
+
+You need to know the law and stay calm. Factories have strong teams for this.
+
+</VisualCard>
+<VisualCard icon="ChartColumn" color="pink" title="People data" short="Why are people leaving?">
+
+Analysts study surveys and numbers while protecting privacy.
+
+</VisualCard>
+<VisualCard icon="AppWindow" color="yellow" title="HR software" short="Build or set up the tools.">
+
+Product, support and sales jobs at firms that make hiring and payroll software.
+
+</VisualCard>
+</VisualCards>
+
+## Is it enough to be a people person?
+
+It helps, and it is not enough. Some days you will say no to someone you like, or tell a person that their job is ending. Being kind **and** clear at the same moment is the real skill. If you avoid hard talks, think twice, or choose the data, pay or software side.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="Ear" color="violet" title="Really listens" short="People tell you more than they planned to.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+High **Social**.
 
-<AssessmentCTA sectorSlug="hr-tech-future-of-work" />
+</VisualCard>
+<VisualCard icon="Lock" color="green" title="Keeps secrets" short="You know things, and you do not hint.">
 
-## Further reading
+High **Structure** and trust.
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+</VisualCard>
+<VisualCard icon="Scale" color="pink" title="Fair to people you dislike" short="The rule is the same for everyone.">
+
+Quiet **Leadership**.
+
+</VisualCard>
+<VisualCard icon="MessageCircle" color="yellow" title="Can have the hard talk" short="You do it in person, and gently.">
+
+High **Resilience**.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms, HR is **Social-Enterprising**. Pay and compliance add **Conventional**, and people data adds **Investigative**.
+
+## Realistic entry paths
+
+<Route>
+<Stop icon="School" color="sky" who="Class 9–12: any stream" steps={['Run a team or an event', 'Settle one quarrel fairly', 'Learn Excel']}>
+
+Being the person both sides trust in a class fight is the best early sign.
+
+</Stop>
+<Stop icon="GraduationCap" color="violet" who="Any first degree" steps={['BBA, B.Com, psychology, law or arts', 'Do one HR internship', 'Learn how a salary slip works']}>
+
+Ask the intern before you what they really did. Calling five hundred candidates teaches you something, but it should not be all.
+
+</Stop>
+<Stop icon="Phone" color="orange" who="Start as a recruiter" steps={['Agencies and call centres hire fresh graduates', 'Targets are normal', 'Move to a company’s own team after a year or two']}>
+
+Tough, quick and very common as a first step.
+
+</Stop>
+<Stop icon="Briefcase" color="green" who="MBA or a Master’s in HR" steps={['XLRI, TISS and other institutes', 'Each has its own test route', 'Better if you can explain why HR']}>
+
+A Master's in labour or industrial relations suits manufacturing and public companies.
+
+</Stop>
+<Stop icon="Laptop" color="pink" who="From tech, law or data" steps={['HR software, labour law or people analytics', 'Bring your skill and learn the field', 'Privacy rules matter']}>
+
+India has brought its labour laws together into four labour codes. People who can explain them simply are useful.
+
+</Stop>
+<Stop icon="TriangleAlert" color="yellow" who="Watch out for" steps={['“HR” jobs that are only selling courses', 'Firms that charge candidates', 'Being asked to hide a complaint']} warn>
+
+A real employer or consultant does not take money from the person looking for a job. If someone asks you to collect it, leave.
+
+</Stop>
+</Route>
+
+## Will AI do the hiring?
+
+Software already sorts CVs, books interviews and answers simple questions. It also repeats old unfairness if nobody checks it. The job is moving from paperwork to judgement: asking whether the tool is fair, and talking to people when it matters. Learn to use the tools, and learn to question them.
+
+## What the data says about pay
+
+<DataSnapshot fieldId="management" topic="people management" />
+
+Management here includes business owners who are not on a regular salary, and most of the group is senior. A first HR job will usually pay less than this figure. We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="hr-tech-future-of-work" label="Is HR right for you?" />
+
+## See the careers up close
+
+- <a href={appLink('/careers/commerce/hr-manager', 'sector', 'hr-tech-future-of-work')}>HR Manager on paramai.in</a>: the career page
+- <a href={appLink('/careers/arts/psychologist', 'sector', 'hr-tech-future-of-work')}>Psychologist on paramai.in</a>: the career page
+- <a href={appLink('/careers/commerce/business-analyst', 'sector', 'hr-tech-future-of-work')}>Business Analyst on paramai.in</a>: the career page
+
+## Official sources and further reading
+
+- **Labour law:** [Ministry of Labour and Employment](https://labour.gov.in/)
+- **Provident fund:** [EPFO](https://www.epfindia.gov.in/)
+- **On running teams:** *Work Rules!* by Laszlo Bock
+
+## Related sectors
+
+- **[Psychology & Behavioural Economics](/sectors/psychology-behavioral-econ/)**: if you want to study behaviour
+- **[Business, Sales & Management](/sectors/business-sales-management/)**: if you would rather lead the business
+- **[Law, Legal Tech & Compliance](/sectors/legal-tech-compliance/)**: if labour law is the good part

@@ -1,36 +1,163 @@
 ---
 title: "Psychology & Behavioural Economics"
-description: "Human behaviour applied to products, policy, and health."
+description: "Applied psychology and behavioural economics careers in India: research, workplaces, products, policy and marketing, and how they differ from therapy."
 sectorId: "S30"
 sectorSlug: "psychology-behavioral-econ"
-heroTagline: "Human behaviour applied to products, policy, and health."
+heroTagline: "Why people do what they do, and how to help."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "social_services"
+takeaways:
+  - "Psychology is not only therapy. Companies, schools, governments and researchers use it too."
+  - "To treat patients you need a recognised clinical route. An MA alone does not make you a clinical psychologist."
+  - "UGC has stopped new psychology degrees by distance or online mode. Choose a regular course."
+  - "Statistics is part of the subject. Make friends with it early."
 tags: ["sector", "psychology-behavioral-econ"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## Psychology without the couch
 
-> **TODO:** Write 2-3 paragraphs on what psychology & behavioural economics actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+A hospital wants more people to finish their medicines. A bank wants customers to understand a loan before signing. A school wants children to ask for help sooner. Each of these is a question about behaviour, and somebody is paid to study it.
+
+<VisualCards>
+<VisualCard icon="Lightbulb" color="orange" title="Behaviour and policy" short="Small changes that help people act." tag="Growing area">
+
+Teams test which message, form or reminder works, and measure it honestly.
+
+</VisualCard>
+<VisualCard icon="Briefcase" color="violet" title="People at work" short="Hiring, training and fair workplaces.">
+
+Organisational psychologists design tests, surveys and training. They usually sit close to HR.
+
+</VisualCard>
+<VisualCard icon="MousePointerClick" color="green" title="User research" short="Watch how people really use a thing.">
+
+Researchers sit with users, notice what confuses them and tell the design team.
+
+</VisualCard>
+<VisualCard icon="ShoppingCart" color="pink" title="Consumer research" short="Why did they pick that one?">
+
+Market research firms and brands study choice. Think about where helping ends and pushing begins.
+
+</VisualCard>
+<VisualCard icon="School" color="yellow" title="Schools and children" short="Learning, behaviour and family life.">
+
+School counsellors and educational psychologists support students. Each role has its own training rules.
+
+</VisualCard>
+<VisualCard icon="FlaskConical" color="sky" title="Research and teaching" short="Run studies and teach the next group.">
+
+College teaching usually needs a Master's plus NET or a PhD.
+
+</VisualCard>
+</VisualCards>
+
+## What behavioural economics adds
+
+Old textbooks assumed that people calculate everything. We don't. We put things off, copy our friends and hate losing ₹100 more than we enjoy finding it. Behavioural economics brings these habits into economics. It suits students who like people **and** numbers, and it needs both.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="Eye" color="green" title="Watches people kindly" short="You notice who has gone quiet.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+High **Social** awareness, without judging.
 
-<AssessmentCTA sectorSlug="psychology-behavioral-econ" />
+</VisualCard>
+<VisualCard icon="ChartColumn" color="pink" title="Wants proof" short="“Everyone knows” is not enough for you.">
 
-## Further reading
+High **Analytical**. Half of our common sense turns out to be wrong.
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+</VisualCard>
+<VisualCard icon="PenLine" color="yellow" title="Writes simply" short="You can explain a study to your uncle.">
+
+Good **Creative** and communication skill.
+
+</VisualCard>
+<VisualCard icon="Scale" color="sky" title="Fair with secrets and data" short="You ask before you use someone’s story.">
+
+High **Structure**. Consent and privacy are basic rules.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms, research is **Investigative-Social**, workplace roles are **Social-Enterprising**, and user research is **Investigative-Artistic**.
+
+## Realistic entry paths
+
+Rules for psychologists are changing in India. We checked news and official material in December 2026, and some of it is still being settled.
+
+<Route>
+<Stop icon="School" color="violet" who="Class 11–12: any stream" steps={['Psychology is useful if your school has it', 'Maths or Applied Maths helps a lot', 'Notice one habit and try to change it']}>
+
+Test it on yourself for two weeks and write down what happened. That is a small study.
+
+</Stop>
+<Stop icon="GraduationCap" color="orange" who="BA or B.Sc in psychology" steps={['CUET for many central and other universities', 'Choose a regular, in-person course', 'Take every statistics class offered']}>
+
+From the 2025-26 session, UGC barred universities from offering new psychology programmes by online or distance mode. If a centre still offers one, do not join until you have checked with UGC.
+
+</Stop>
+<Stop icon="LineChart" color="green" who="Through economics" steps={['BA or B.Sc in economics with Maths', 'Add psychology papers', 'A Master’s for policy research']}>
+
+This is the more common road into behavioural economics.
+
+</Stop>
+<Stop icon="Briefcase" color="pink" who="A Master’s for work" steps={['Organisational, applied or social psychology', 'Or an MBA in HR', 'Build two or three real projects']}>
+
+Ask what last year's students did in their field placement, and for how many weeks.
+
+</Stop>
+<Stop icon="HeartHandshake" color="sky" who="If you want to treat people" steps={['You need a recognised clinical qualification and registration', 'The old M.Phil route is closed to new students', 'Read our Mental Health guide first']}>
+
+Rehabilitation Council of India rules cover clinical psychologists. A separate national register for other behavioural health workers is being set up.
+
+</Stop>
+<Stop icon="TriangleAlert" color="yellow" who="Watch out for" steps={['“Certified counsellor” in a weekend', 'Handwriting or fingerprint career tests', 'Anyone who sells a personality type as fate']} warn>
+
+A short course can teach you to listen better. It does not qualify you to treat anyone.
+
+</Stop>
+</Route>
+
+## A word to families
+
+"What will you do with psychology?" is a reasonable thing to ask. A good answer names a job, a next course and a cost. The first jobs are often modest, and most good roles need a Master's. Students who add statistics, a language or design find work more easily.
+
+## What the data says about pay
+
+<DataSnapshot fieldId="social_services" topic="psychology and behaviour" />
+
+Social services is the nearest field we hold, and it includes many low-paid care and community jobs. Research and corporate roles sit elsewhere, so use this figure with care. We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="psychology-behavioral-econ" label="Is applied psychology right for you?" />
+
+## See the careers up close
+
+- <a href={appLink('/careers/arts/psychologist', 'sector', 'psychology-behavioral-econ')}>Psychologist on paramai.in</a>: the career page
+- <a href={appLink('/careers/commerce/economist', 'sector', 'psychology-behavioral-econ')}>Economist on paramai.in</a>: the career page
+- <a href={appLink('/careers/commerce/hr-manager', 'sector', 'psychology-behavioral-econ')}>HR Manager on paramai.in</a>: the career page
+- <a href={appLink('/careers/arts/ux-designer', 'sector', 'psychology-behavioral-econ')}>UX Designer on paramai.in</a>: the career page
+
+## Official sources and further reading
+
+- **University rules:** [UGC](https://www.ugc.gov.in/)
+- **Clinical registration:** [Rehabilitation Council of India](https://rehabcouncil.nic.in/)
+- **Read first:** *Thinking, Fast and Slow* by Daniel Kahneman, or *Misbehaving* by Richard Thaler
+
+## Related sectors
+
+- **[Mental Health & Wellness](/sectors/mental-health-wellness/)**: if you want to support people one by one
+- **[Data Science & Analytics](/sectors/data-science/)**: if the numbers excite you most
+- **[HR Tech & Future of Work](/sectors/hr-tech-future-of-work/)**: if work life is your interest

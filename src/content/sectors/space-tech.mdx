@@ -1,36 +1,164 @@
 ---
 title: "Space Tech"
-description: "India’s private space sector — launch, satellites, and downstream services."
+description: "Space careers in India: ISRO, IIST and private space companies, plus satellite data jobs, with admission rules checked against IIST’s 2026 brochure."
 sectorId: "S10"
 sectorSlug: "space-tech"
-heroTagline: "India’s private space sector — launch, satellites, and downstream services."
+heroTagline: "Rockets are the loud part. There is much more."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "engineering"
+takeaways:
+  - "You do not have to be an astronaut, or even an aerospace engineer, to work in space."
+  - "IIST admits through JEE Advanced and links to ISRO, but an ISRO job is not automatic."
+  - "Mechanical, electronics and computer engineers all work on space missions."
+  - "Using satellite data is a growing side of the field, and it welcomes geographers and coders."
 tags: ["sector", "space-tech"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## The jobs behind a launch
 
-> **TODO:** Write 2-3 paragraphs on what space tech actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+A launch lasts minutes. Before it come years of drawings, tests, code reviews and arguments about a single bolt. After it, a satellite sends back pictures that help fishermen, farmers and rescue teams.
+
+<VisualCards>
+<VisualCard icon="Rocket" color="yellow" title="Launch vehicles" short="Lift it off the ground and keep it straight." tag="Most famous">
+
+Teams work on engines, structures, fuel and guidance. Mechanical, aerospace, chemical and materials engineers fit here.
+
+</VisualCard>
+<VisualCard icon="Satellite" color="sky" title="Satellites" short="A machine that nobody can repair.">
+
+Power, heat, radio and computers must all work for years. Electronics engineers have a big place here.
+
+</VisualCard>
+<VisualCard icon="Code" color="orange" title="Flight software" short="Code that gets one chance.">
+
+The software is simple, tested hard and written with great care.
+
+</VisualCard>
+<VisualCard icon="RadioTower" color="violet" title="Ground stations" short="Talk to the satellite, track it, bring the data home.">
+
+Radio, networks and operations. Someone has to be awake when it passes overhead.
+
+</VisualCard>
+<VisualCard icon="Map" color="green" title="Using the data" short="Crops, floods, cities and maps.">
+
+Geospatial analysts use satellite images and software. Many work far from any rocket.
+
+</VisualCard>
+<VisualCard icon="Telescope" color="pink" title="Space science" short="Ask what is out there.">
+
+Astronomers and physicists study data from telescopes and probes. This is a research path and it usually needs a PhD.
+
+</VisualCard>
+</VisualCards>
+
+## ISRO or a start-up?
+
+ISRO offers big missions, public service and stable jobs, with stiff competition and slower movement. India also has private companies building small launchers and satellites. They give young people wide work early, and some of them will not survive.
+
+You can do both in one career. Choose your first job for what it teaches you.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="Search" color="orange" title="Checks once more" short="You reread the answer before you hand it in.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+High **Precision**. One wrong unit has destroyed a spacecraft before.
 
-<AssessmentCTA sectorSlug="space-tech" />
+</VisualCard>
+<VisualCard icon="Brain" color="violet" title="Enjoys hard Maths" short="A long problem is a good evening.">
 
-## Further reading
+High **Analytical** ability, and some stamina with it.
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+</VisualCard>
+<VisualCard icon="Hourglass" color="green" title="Can wait for years" short="You planted a tree and still water it.">
+
+High **Resilience**. Missions slip, and some fail at the end.
+
+</VisualCard>
+<VisualCard icon="Users" color="pink" title="Team before self" short="You are happy when the team gets the credit.">
+
+Good **Social** skill. Nobody builds a satellite alone.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms, space engineering is **Investigative-Realistic**, and operations add **Conventional**.
+
+## Realistic entry paths
+
+The IIST details come from its 2026 admission brochure. Read the new one for your year.
+
+<Route>
+<Stop icon="School" color="sky" who="Class 9–12" steps={['Maths and Physics, taken seriously', 'Look at the night sky with a club', 'Watch for ISRO’s student programmes']}>
+
+Building a model rocket or a small sensor teaches more than collecting mission facts.
+
+</Stop>
+<Stop icon="GraduationCap" color="violet" who="IIST after Class 12" steps={['Admission through JEE Advanced', 'For 2026, at least 75% in Class 12, or 65% for SC, ST and PwD', 'There is also a date of birth limit']}>
+
+The Indian Institute of Space Science and Technology is in Thiruvananthapuram. Its students can be interviewed for ISRO if there are vacancies and if they hold a CGPA of 7.0 or more after the sixth semester, or the eighth for a dual degree. Medical fitness is needed too. So it is a real path, and it comes with conditions.
+
+</Stop>
+<Stop icon="Cog" color="orange" who="Any good engineering college" steps={['Mechanical, electronics, computer, electrical or aerospace', 'ISRO recruits engineers through its own notices', 'Student satellite or rocketry team']}>
+
+Most people in this field did not go to IIST. Watch ISRO's careers page for the exact degree, marks and age needed for each post.
+
+</Stop>
+<Stop icon="Telescope" color="green" who="Science" steps={['Physics, Maths or Earth science degree', 'IISERs, NISER, IISc and universities', 'Master’s, then a PhD']}>
+
+JAM and other entrance tests lead to a Master's. Tell the family early that this road is long.
+
+</Stop>
+<Stop icon="Map" color="pink" who="Satellite data" steps={['Geography, geology, agriculture or computer science', 'Learn GIS software and Python', 'IIRS in Dehradun runs courses, some of them online']}>
+
+QGIS is free. Make one useful map of your own district and you will have something to show.
+
+</Stop>
+<Stop icon="TriangleAlert" color="yellow" who="Watch out for" steps={['Paid “NASA certificates” for children', 'Costly foreign space camps sold as admission help', 'Private institutes that hint at ISRO jobs']} warn>
+
+A visit can be fun. It does not improve anyone's chance of admission or a job. ISRO does not charge a fee for offering you work.
+
+</Stop>
+</Route>
+
+## If it does not work out
+
+Good news for parents: the skills travel. People who can design electronics, write careful code or study satellite images are wanted in defence, telecom, cars, farming and insurance. Choose a base degree that stands by itself.
+
+## What the data says about pay
+
+<DataSnapshot fieldId="engineering" topic="space technology" />
+
+The figure covers all engineering, not space alone. We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="space-tech" label="Is space tech right for you?" />
+
+## See the careers up close
+
+- <a href={appLink('/careers/science/aerospace-engineer', 'sector', 'space-tech')}>Aerospace Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/astrophysicist', 'sector', 'space-tech')}>Astrophysicist on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/electrical-engineer', 'sector', 'space-tech')}>Electrical Engineer on paramai.in</a>: the career page
+
+## Official sources and further reading
+
+- **IIST:** [2026 undergraduate brochure](https://www.iist.ac.in/sites/default/files/2026-05/UGbrochure2026.pdf) (PDF)
+- **ISRO:** [isro.gov.in](https://www.isro.gov.in/)
+- **On growing up curious:** *Wings of Fire* by A.P.J. Abdul Kalam
+
+## Related sectors
+
+- **[Defence Tech](/sectors/defence-tech/)**: if you like the engineering and want a wider set of employers
+- **[Data Science & Analytics](/sectors/data-science/)**: if the images interest you more than the rocket
+- **[Quantum Technologies](/sectors/quantum/)**: if you want the deep Physics

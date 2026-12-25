@@ -1,36 +1,166 @@
 ---
 title: "Nuclear & Advanced Energy"
-description: "Fission, fusion, and next-generation power generation."
+description: "Nuclear and advanced energy careers in India: BARC training, reactor work, medicine, safety and fusion research, with BARC’s rules for 2027 entry."
 sectorId: "S22"
 sectorSlug: "nuclear-advanced-energy"
-heroTagline: "Fission, fusion, and next-generation power generation."
+heroTagline: "Big power, handled with great care."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "engineering"
+takeaways:
+  - "BARC’s training school is the best-known route. It takes engineers and scientists with 60% or more."
+  - "Trainees are paid during the one-year course, and then serve the department for some years."
+  - "Nuclear science also treats cancer, checks welds and keeps food fresh."
+  - "A new law opened the field to private companies in December 2026. Jobs from it will take time."
 tags: ["sector", "nuclear-advanced-energy"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## More than a power station
 
-> **TODO:** Write 2-3 paragraphs on what nuclear & advanced energy actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+Splitting atoms makes electricity without smoke. It also makes heat, waste and responsibility that last a long time. People drawn to this field tend to like deep Physics, careful procedure and working on something bigger than themselves.
+
+<VisualCards>
+<VisualCard icon="Atom" color="pink" title="Reactors" short="Design and run plants that must not surprise anyone." tag="Core work">
+
+Operators and engineers train for years and practise emergencies on simulators.
+
+</VisualCard>
+<VisualCard icon="ShieldCheck" color="yellow" title="Radiation safety" short="Measure, limit and protect.">
+
+Safety officers work in plants, hospitals and factories. They have the power to say stop.
+
+</VisualCard>
+<VisualCard icon="HeartPulse" color="sky" title="Medicine" short="Find and treat illness with radiation.">
+
+Medical physicists plan cancer treatment with doctors. This is a strong option for Physics graduates.
+
+</VisualCard>
+<VisualCard icon="Factory" color="orange" title="Fuel and materials" short="Metals and chemicals under extreme conditions.">
+
+Chemical, metallurgical and mechanical engineers make and test what goes inside a reactor.
+
+</VisualCard>
+<VisualCard icon="Flame" color="violet" title="Fusion" short="Copy the sun, slowly.">
+
+India takes part in the ITER project and has its own plasma research institute. It is research, not yet a power source.
+
+</VisualCard>
+<VisualCard icon="FlaskConical" color="green" title="Farms, food and industry" short="Quiet uses you never hear about.">
+
+Radiation is used to improve seeds, sterilise medical items and check pipes for cracks.
+
+</VisualCard>
+</VisualCards>
+
+## What changed in December 2026?
+
+For decades only government bodies could run nuclear plants in India. A new law, the SHANTI Act, was reported to have come into force on 24 December 2026. It lets private companies apply for licences.
+
+That does not mean private plants are hiring now. Licences, rules and building take years. A student in Class 11 today could see a wider job market later, but it would be unwise to plan only on that.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="ListChecks" color="sky" title="Follows the procedure" short="Every step, every time, even the hundredth.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+Very high **Structure**. Clever shortcuts are not welcome.
 
-<AssessmentCTA sectorSlug="nuclear-advanced-energy" />
+</VisualCard>
+<VisualCard icon="Sigma" color="orange" title="Strong in Physics and Maths" short="You like to know why it works.">
 
-## Further reading
+High **Analytical** ability.
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+</VisualCard>
+<VisualCard icon="ShieldCheck" color="violet" title="Speaks up" short="You would stop the work if something looked wrong.">
+
+High **Precision** and quiet courage.
+
+</VisualCard>
+<VisualCard icon="Landmark" color="green" title="Wants steady, long work" short="You like the idea of one place for many years.">
+
+High **Stability**. Many people here stay for a whole career.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms this is **Investigative-Realistic** with a strong **Conventional** side.
+
+## Realistic entry paths
+
+The BARC rules below come from its brochure for the 2027 training school. They change with each notice.
+
+<Route>
+<Stop icon="School" color="pink" who="Class 11–12: Physics, Chemistry and Maths" steps={['Focus on understanding', 'NISER and the IISERs are good science options', 'Any solid engineering branch works']}>
+
+You do not need a "nuclear" degree at this stage. Few places offer one, and it is not required.
+
+</Stop>
+<Stop icon="GraduationCap" color="sky" who="Engineers: BARC training school (OCES)" steps={['B.E. or B.Tech with at least 60%', 'Shortlisting by GATE score or BARC’s own online exam', 'Then an interview and a medical']}>
+
+The general category age limit was 26 on 1 August 2027. It was 29 for OBC (non-creamy layer) and 31 for SC and ST. The course lasts one year and trainees receive a stipend. You sign a bond to serve the Department of Atomic Energy for at least three years.
+
+</Stop>
+<Stop icon="Microscope" color="violet" who="Scientists: the same school" steps={['M.Sc in Physics, Chemistry, Biosciences or Geology', 'At least 60% in the M.Sc and in the B.Sc', 'GATE or the online exam']}>
+
+Marks in the first degree count, so the B.Sc years matter more than students think.
+
+</Stop>
+<Stop icon="HeartPulse" color="orange" who="Medical physics" steps={['B.Sc and M.Sc in Physics', 'Then a recognised medical physics programme', 'Work in cancer hospitals']}>
+
+Ask whether the course is recognised by the Atomic Energy Regulatory Board for hospital work. If it isn't, look elsewhere.
+
+</Stop>
+<Stop icon="Wrench" color="green" who="Technicians" steps={['Diploma, B.Sc or ITI', 'NPCIL, BARC and other units publish notices', 'Paid training for selected trades']}>
+
+These posts keep plants running, and each notice gives its own age and marks rules.
+
+</Stop>
+<Stop icon="TriangleAlert" color="yellow" who="Watch out for" steps={['Fake BARC and NPCIL recruitment sites', 'Agents asking for a “security deposit”', 'Private nuclear courses that promise a posting']} warn>
+
+Apply only through the official websites. The department does not sell jobs.
+
+</Stop>
+</Route>
+
+## Is it safe? A fair question from parents
+
+Workers wear meters, exposure is recorded and there are legal limits. Accidents elsewhere in the world have been serious, and that is why the rules are so strict. A good way to decide is to visit a public outreach centre or talk with someone who works at a plant, and ask them directly.
+
+## What the data says about pay
+
+<DataSnapshot fieldId="engineering" topic="nuclear and advanced energy" />
+
+The figure covers all engineering. BARC's own brochure lists its stipend and pay level. We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="nuclear-advanced-energy" label="Is nuclear energy right for you?" />
+
+## See the careers up close
+
+- <a href={appLink('/careers/science/electrical-engineer', 'sector', 'nuclear-advanced-energy')}>Electrical Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/mechanical-engineer', 'sector', 'nuclear-advanced-energy')}>Mechanical Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/astrophysicist', 'sector', 'nuclear-advanced-energy')}>Astrophysicist on paramai.in</a>: the career page
+
+There is no nuclear page yet, so these are the nearest ones.
+
+## Official sources and further reading
+
+- **BARC training school:** [current brochure](https://www.barc.gov.in/careers/barc_ts_OCES_DGFS_brochure.pdf) (PDF)
+- **Plants and jobs:** [NPCIL](https://www.npcil.nic.in/)
+- **Safety rules:** [Atomic Energy Regulatory Board](https://www.aerb.gov.in/)
+
+## Related sectors
+
+- **[Renewable Energy](/sectors/renewable-energy/)**: if you want clean power with more openings today
+- **[Healthcare & Clinical](/sectors/healthcare-clinical/)**: if the medical side interests you
+- **[Quantum Technologies](/sectors/quantum/)**: if you want Physics research

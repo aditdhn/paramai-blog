@@ -24,23 +24,22 @@ const { Content, headings } = await render(entry)
 const rt = readingTime(entry.body ?? '')
 const stub = isStub(entry)
 
-// Related sectors: up to 3 others, same collection, different slug.
-// Prefer ones whose tags overlap; fall back to the next in sector order.
-const allSectors = await getCollection('sectors', ({ data }) => !data.draft && data.sectorSlug !== entry.data.sectorSlug)
-const thisTags = new Set(entry.data.tags)
-const withOverlap = allSectors
-  .map((s) => ({ s, overlap: s.data.tags.filter((t) => thisTags.has(t)).length }))
-  .sort((a, b) => b.overlap - a.overlap || Number(a.s.data.sectorId.slice(1)) - Number(b.s.data.sectorId.slice(1)))
+// More guides from the same group (3 cards), going round in sector order from this one.
+// Guides already linked in the text come last, so the cards add something new.
+const { group } = sectorVisual(entry.data.sectorSlug)
+const num = (s: CollectionEntry<'sectors'>) => Number(s.data.sectorId.slice(1))
+const steps = (s: CollectionEntry<'sectors'>) => (num(s) - num(entry) + 1000) % 1000
+const linked = (s: CollectionEntry<'sectors'>) => (entry.body ?? '').includes(`/sectors/${s.data.sectorSlug}/`)
+const sameGroup = (await getCollection('sectors'))
+  .filter((s) => !isStub(s) && s.id !== entry.id && sectorVisual(s.data.sectorSlug).group.id === group.id)
+  .sort((a, b) => Number(linked(a)) - Number(linked(b)) || steps(a) - steps(b))
   .slice(0, 3)
-  .map((x) => x.s)
-const related = withOverlap.map((s) => ({
+const related = sameGroup.map((s) => ({
   href: `/sectors/${s.data.sectorSlug}/`,
   kicker: 'Sector guide',
   title: s.data.title,
   color: sectorVisual(s.data.sectorSlug).group.color,
 }))
-
-const { group } = sectorVisual(entry.data.sectorSlug)
 ---
 
 <ArticleLayout
@@ -57,7 +56,7 @@ const { group } = sectorVisual(entry.data.sectorSlug)
   takeaways={entry.data.takeaways}
   headings={headings}
   related={related}
-  relatedTitle="Related sectors"
+  relatedTitle={`More in ${group.label}`}
   canonical={entry.data.canonicalToApp}
   stub={stub}
   path={`/sectors/${entry.data.sectorSlug}/`}
