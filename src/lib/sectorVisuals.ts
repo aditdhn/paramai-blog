@@ -1,15 +1,16 @@
 // Icon, group and closest paramai.in career pages for each sector.
 // Career slugs must exist in src/data/app-careers.json (checked at build time).
+import type { Color, PersonId } from '@/lib/people'
 import careers from '@/data/app-careers.json'
 
 export const GROUPS = [
-  { id: 'tech', label: 'Tech & data', icon: 'CodeXml' },
-  { id: 'health', label: 'Health & mind', icon: 'HeartPulse' },
-  { id: 'engineering', label: 'Engineering & making', icon: 'Rocket' },
-  { id: 'planet', label: 'Energy, earth & food', icon: 'Leaf' },
-  { id: 'business', label: 'Business & money', icon: 'TrendingUp' },
-  { id: 'society', label: 'Creative, law & society', icon: 'Palette' },
-] as const
+  { id: 'tech', label: 'Tech & data', icon: 'CodeXml', color: 'violet', person: 'coder' },
+  { id: 'health', label: 'Health & mind', icon: 'HeartPulse', color: 'pink', person: 'doctor' },
+  { id: 'engineering', label: 'Engineering & making', icon: 'Rocket', color: 'orange', person: 'engineer' },
+  { id: 'planet', label: 'Energy, earth & food', icon: 'Leaf', color: 'green', person: 'farmer' },
+  { id: 'business', label: 'Business & money', icon: 'TrendingUp', color: 'yellow', person: 'founder' },
+  { id: 'society', label: 'Creative, law & society', icon: 'Palette', color: 'sky', person: 'artist' },
+] as const satisfies readonly { id: string; label: string; icon: string; color: Color; person: PersonId }[]
 export type GroupId = (typeof GROUPS)[number]['id']
 
 export interface AppCareer {

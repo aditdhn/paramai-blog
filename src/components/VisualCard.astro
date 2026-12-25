@@ -1,0 +1,34 @@
+---
+// Picture card: icon, title and one line up front; the full text is one tap away.
+import Icon from '@/components/Icon.astro'
+import { COLORS, type Color } from '@/lib/people'
+interface Props {
+  icon: string
+  title: string
+  short: string
+  color: Color
+  /** small chip over the picture, e.g. "Biggest track" */
+  tag?: string
+}
+const { icon, title, short, color, tag } = Astro.props
+const more = Astro.slots.has('default')
+---
+
+{/* An opened card takes the whole row, so its neighbours do not stretch. */}
+<div class="flex flex-col overflow-hidden rounded-[1.75rem] [&:has(details[open])]:col-span-full bg-white shadow-soft dark:bg-ink-900">
+  <div class="on-color relative flex h-36 items-center justify-center overflow-hidden" style={`background:${COLORS[color]}`}>
+    <span class="absolute h-44 w-44 rounded-full bg-white/35"></span>
+    <Icon sticker name={icon} class="relative h-20 w-20 [stroke-width:1.4]" />
+    {tag && <span class="absolute left-3 top-3 rounded-full bg-ink-950 px-3 py-1 text-xs font-bold text-white">{tag}</span>}
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="text-xl font-extrabold leading-tight">{title}</h3>
+    <p class="mt-1.5 flex-1 text-base leading-6 text-ink-700 dark:text-ink-200">{short}</p>
+    {more && (
+      <details class="more mt-3 text-base leading-7 text-ink-700 dark:text-ink-200">
+        <summary class="cursor-pointer font-bold text-brand-600 dark:text-brand-300">Read more</summary>
+        <div class="mt-2"><slot /></div>
+      </details>
+    )}
+  </div>
+</div>

@@ -13,7 +13,8 @@ draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
-import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
 
 ParamAI™ started with a simple observation: Indian students get career advice
 shaped more by family pressure and dated stereotypes than by evidence. We
@@ -21,16 +22,13 @@ built an AI assessment that matches you to **1,500+ real careers** across
 **41 sectors**, grounded in dual RIASEC + OCEAN psychometrics and a
 career knowledge bank.
 
-This blog is the long-form companion. You’ll find:
+You’ll find three kinds of writing here:
 
-- **Sector guides.** Guides to the sectors in the ParamAI™ knowledge bank,
-  published as each one is ready: who tends to thrive there, how people get
-  in, and what the realistic paths look like.
-- **Assessment science.** The research behind the questions: what RIASEC and
-  OCEAN actually measure, why we use adaptive item response theory, and how
-  we avoid the failure modes that plague quiz-based "career tests."
-- **Student and parent guides.** Practical writing for families making real
-  decisions — stream selection, entrance prep, first-job transitions.
+<VisualCards>
+<VisualCard icon="Compass" color="orange" title="Sector guides" short="Who thrives there, how people get in, what the paths look like." />
+<VisualCard icon="Microscope" color="violet" title="Assessment science" short="What the questions measure, and how we avoid quiz-style results." />
+<VisualCard icon="HeartHandshake" color="pink" title="Student and parent guides" short="Help with streams, entrance prep and first jobs." />
+</VisualCards>
 
 No affiliate links. No sponsored rankings. Just the research we use to build
 the product.

@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import Person from '@/components/Person.astro'
+import PageHero from '@/components/PageHero.astro'
+import { COLORS } from '@/lib/people'
 import Icon from '@/components/Icon.astro'
 import SectorCard from '@/components/SectorCard.astro'
 import { getCollection } from 'astro:content'
@@ -11,30 +14,25 @@ import { GROUPS, sectorVisual } from '@/lib/sectorVisuals'
 const sectors = (await getCollection('sectors')).sort(
   (a, b) => Number(isStub(a)) - Number(isStub(b)) || sectorNumber(a) - sectorNumber(b),
 )
-const published = sectors.filter((s) => !isStub(s)).length
-const chips = [{ id: '', label: 'All', icon: 'LayoutGrid' }, ...GROUPS]
 ---
 
 <BaseLayout
   title="All 41 career sectors | ParamAI™ Blog"
   description="Browse all 41 career sectors covered by ParamAI™'s knowledge bank — from AI/ML to skilled trades."
 >
-  <section class="mx-auto max-w-6xl px-6 pt-14">
-    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Explore {sectors.length} career sectors</h1>
-    <p class="mt-4 max-w-2xl text-lg text-ink-700 dark:text-ink-200">
-      {published} full guides are ready, and we’re writing the rest. Until then, each sector links to the closest career pages on paramai.in.
-    </p>
-
+  <PageHero color="orange" people={['farmer', 'engineer']} title={`${sectors.length} worlds of work`} text="Pick a picture. See what it is like inside." />
+  <section class="mx-auto max-w-6xl px-4 sm:px-6">
     <div id="sector-filters" hidden class="mt-8 space-y-4">
       <label class="flex max-w-xl items-center gap-3 rounded-2xl border border-ink-300 bg-white px-5 py-1 shadow-soft focus-within:border-brand-500 dark:border-ink-700 dark:bg-ink-900">
         <Icon name="Search" class="h-5 w-5 text-brand-600 dark:text-brand-300" />
         <span class="sr-only">Filter sectors</span>
         <input id="sector-q" type="search" autocomplete="off" placeholder="Filter sectors, e.g. energy" class="min-w-0 flex-1 bg-transparent py-3 placeholder:text-ink-500 focus:outline-none dark:placeholder:text-ink-300" />
       </label>
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by group">
-        {chips.map((c) => (
-          <button type="button" data-group={c.id} aria-pressed={c.id === '' ? 'true' : 'false'} class="inline-flex items-center gap-2 rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition-colors hover:border-brand-500 aria-pressed:border-brand-600 aria-pressed:bg-brand-600 aria-pressed:text-white dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:aria-pressed:border-brand-300 dark:aria-pressed:bg-brand-300 dark:aria-pressed:text-ink-950">
-            <Icon name={c.icon} class="h-4 w-4" />{c.label}
+      <div class="grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-7" role="group" aria-label="Filter by group">
+        <button type="button" data-group="" aria-pressed="true" class="flex flex-col items-center justify-center gap-1 rounded-[1.25rem] border-4 border-transparent bg-ink-200 p-2 text-sm font-bold aria-pressed:border-ink-950 dark:bg-ink-800 dark:aria-pressed:border-white"><Icon name="LayoutGrid" class="h-8 w-8" />All</button>
+        {GROUPS.map((g) => (
+          <button type="button" data-group={g.id} aria-pressed="false" style={`background:${COLORS[g.color]}`} class="on-color group flex flex-col items-center justify-end gap-0 overflow-hidden rounded-[1.25rem] border-4 border-transparent text-xs font-bold leading-tight aria-pressed:border-ink-950 sm:text-sm dark:aria-pressed:border-white">
+            <Person id={g.person} class="pop mt-2 w-16 sm:w-20" /><span class="flex w-full flex-1 items-center justify-center bg-white px-1 py-1.5">{g.label}</span>
           </button>
         ))}
       </div>
@@ -42,7 +40,7 @@ const chips = [{ id: '', label: 'All', icon: 'LayoutGrid' }, ...GROUPS]
     </div>
 
     <h2 class="sr-only">Sectors</h2>
-    <ul id="sector-list" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul id="sector-list" class="mt-5 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
       {sectors.map((s) => {
         const v = sectorVisual(s.data.sectorSlug)
         return (
@@ -52,7 +50,7 @@ const chips = [{ id: '', label: 'All', icon: 'LayoutGrid' }, ...GROUPS]
         )
       })}
     </ul>
-    <div class="pt-8"><AssessmentCTA medium="sectors" campaign="sectors-index" label={`Not sure which of the ${sectors.length} is yours?`} /></div>
+    <div class="pt-8"><AssessmentCTA medium="sectors" campaign="sectors-index" label="Not sure which is yours?" /></div>
   </section>
 </BaseLayout>
 

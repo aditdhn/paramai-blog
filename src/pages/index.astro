@@ -2,37 +2,41 @@
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { getCollection } from 'astro:content'
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
-import CareerMap from '@/components/CareerMap.astro'
 import Icon from '@/components/Icon.astro'
+import InterestPicker from '@/components/InterestPicker.astro'
 import Pathfinder from '@/components/Pathfinder.astro'
+import Person from '@/components/Person.astro'
 import PostCard from '@/components/PostCard.astro'
-import SectorCard from '@/components/SectorCard.astro'
+import RupeePay from '@/components/RupeePay.astro'
 import { appLink, startLink } from '@/lib/links'
+import { COLORS } from '@/lib/people'
 import { isStub, sectorNumber } from '@/lib/sectors'
-import { GROUPS, sectorVisual, type GroupId } from '@/lib/sectorVisuals'
-import { FIELDS, ALL_INDIA_MEDIAN_RS, CAREER_COUNT, DATA_PERIOD, formatRs } from '@/lib/careerStats'
+import { GROUPS, sectorVisual } from '@/lib/sectorVisuals'
+import { FIELDS, ALL_INDIA_MEDIAN_RS, CAREER_COUNT, DATA_PERIOD } from '@/lib/careerStats'
 
 const sectors = (await getCollection('sectors')).sort((a, b) => sectorNumber(a) - sectorNumber(b))
-const guides = sectors.filter((s) => !isStub(s))
-const counts = Object.fromEntries(
-  GROUPS.map((g) => [g.id, sectors.filter((s) => sectorVisual(s.data.sectorSlug).group.id === g.id).length]),
-) as Record<GroupId, number>
-
+const written = sectors.filter((s) => !isStub(s))
+// Up to three guides, from different groups first so the colours vary.
+const groupOf = (s: (typeof sectors)[number]) => sectorVisual(s.data.sectorSlug).group.id
+const firsts = written.filter((s, i) => written.findIndex((x) => groupOf(x) === groupOf(s)) === i)
+const guides = [...firsts, ...written.filter((s) => !firsts.includes(s))].slice(0, 3)
 const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
 )
 
 // Same five fields as the free preview on /data/.
 const topPay = [...FIELDS].sort((a, b) => b.medianRs - a.medianRs).slice(0, 5)
-const barMax = topPay[0].medianRs
-const width = (rs: number) => `${((rs / barMax) * 100).toFixed(1)}%`
+const pay = [
+  ...topPay.map((f) => ({ label: f.name, rs: f.medianRs, note: f.note })),
+  { label: 'All salaried workers in India', rs: ALL_INDIA_MEDIAN_RS, muted: true },
+]
 
 // Answers match what paramai.in says on /for-parents and /signup.
 const parentFacts = [
-  { icon: 'IndianRupee', q: 'Is it free?', a: 'The test and its result are free. A longer full report is optional and paid.' },
-  { icon: 'Clock', q: 'How long does it take?', a: 'About 10 minutes for the quick diagnostic, or 20 to 35 minutes for the full test.' },
-  { icon: 'Languages', q: 'Which languages?', a: '13 Indian languages, on any phone.' },
-  { icon: 'MessagesSquare', q: 'Does it decide for us?', a: 'No. It suggests streams and careers with reasons. Your family decides together.' },
+  { big: 'Free', text: 'to take, with a free result. The longer full report is optional and paid.' },
+  { big: '10 min', text: 'for the quick diagnostic. The full test takes 20 to 35.' },
+  { big: '13', text: 'Indian languages, on any phone.' },
+  { big: 'You decide', text: 'It suggests careers and gives reasons. It never picks for you.' },
 ]
 ---
 
@@ -40,108 +44,99 @@ const parentFacts = [
   title={`ParamAI™ Blog — Career guidance, assessment science, ${CAREER_COUNT} real careers`}
   description="Explore 41 career sectors, read the research behind ParamAI™'s AI assessment, and find your best-fit career path."
 >
-  <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-12 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
+  <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-8 sm:px-6 lg:grid-cols-[1fr_1.15fr] lg:pt-12">
     <div class="min-w-0">
-      <h1 class="text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.25rem]">
-        Your map to <span class="text-brand-600 dark:text-brand-400">{CAREER_COUNT} real careers.</span>
+      <h1 class="text-[3.25rem] font-extrabold leading-[0.95] tracking-tight sm:text-7xl">
+        {CAREER_COUNT} careers. <span class="text-brand-600 dark:text-brand-400">Find yours.</span>
       </h1>
-      <p class="mt-6 max-w-xl text-lg text-ink-700 sm:text-xl dark:text-ink-200">
-        Sector guides, pay data and plain answers for Indian students and their parents, from the team behind ParamAI™.
-      </p>
-      <button type="button" data-open-search class="mt-8 flex w-full max-w-xl items-center gap-3 rounded-2xl border border-ink-300 bg-white px-5 py-4 text-left text-ink-600 shadow-soft transition-colors hover:border-brand-500 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-300">
-        <Icon name="Search" class="h-5 w-5 text-brand-600 dark:text-brand-300" />
-        <span class="flex-1">Search a career, sector or question</span>
-        <kbd class="hidden rounded-md border border-ink-300 px-2 text-sm sm:block dark:border-ink-700">/</kbd>
-      </button>
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        <a href={startLink('hero', 'home')} class="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3.5 font-semibold text-white shadow-cozy transition-all hover:-translate-y-0.5 hover:bg-brand-700">
-          Start the free assessment <Icon name="ArrowRight" class="h-4 w-4" />
-        </a>
-        <a href={appLink('/for-parents', 'hero', 'home')} class="inline-flex items-center rounded-full border border-ink-300 bg-white px-6 py-3.5 font-semibold text-ink-800 transition-colors hover:border-brand-500 hover:text-brand-600 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-100 dark:hover:border-brand-300 dark:hover:text-brand-300">
-          I’m a parent
-        </a>
+      <p class="mt-5 max-w-md text-xl leading-8 text-ink-700 dark:text-ink-200">Picture guides to careers in India, for students and parents.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href={startLink('hero', 'home')} class="inline-flex items-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-lg font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-700">Start free <Icon name="ArrowRight" class="h-5 w-5" /></a>
+        <button type="button" data-open-search class="inline-flex items-center gap-2 rounded-full border-2 border-ink-900 px-6 py-3.5 text-lg font-bold transition-colors hover:bg-ink-900 hover:text-white dark:border-ink-100 dark:hover:bg-ink-100 dark:hover:text-ink-950"><Icon name="Search" class="h-5 w-5" />Search</button>
       </div>
     </div>
-    <CareerMap counts={counts} />
+    <nav aria-label="Explore sectors by group">
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+        {GROUPS.map((g) => (
+          <li>
+            <a href={`/sectors/?group=${g.id}`} style={`background:${COLORS[g.color]}`} class="on-color group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] shadow-soft">
+              <Icon sticker name={g.icon} class="tilt absolute right-3 top-3 h-9 w-9 [stroke-width:1.6]" />
+              <span class="flex items-end justify-center px-3 pt-6"><Person id={g.person} class="pop w-full max-w-[10rem]" /></span>
+              <span class="relative flex flex-1 items-center justify-center bg-white px-2 py-3 text-center text-sm font-bold leading-tight sm:text-base">{g.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </section>
 
-  <div class="border-y border-ink-200/70 bg-ink-50 dark:border-ink-800/70 dark:bg-ink-900/40">
-    <div class="mx-auto max-w-6xl px-6 py-16"><Pathfinder medium="home-path" /></div>
-  </div>
+  <InterestPicker sectors={sectors} />
 
-  <section class="mx-auto max-w-6xl px-6 pt-20" aria-labelledby="guides-h">
+  <div class="mx-auto max-w-6xl px-4 pt-24 sm:px-6"><Pathfinder medium="home-path" /></div>
+
+  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6" aria-labelledby="guides-h">
     <div class="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h2 id="guides-h" class="text-3xl font-bold tracking-tight sm:text-4xl">Start with a sector guide</h2>
-        <p class="mt-2 max-w-2xl text-ink-700 dark:text-ink-200">What the work is like, who tends to enjoy it, and how to get in from school or college.</p>
-      </div>
-      <a href="/sectors/" class="font-semibold text-brand-600 hover:underline dark:text-brand-300">See all {sectors.length} sectors</a>
+      <h2 id="guides-h" class="text-4xl font-extrabold tracking-tight sm:text-5xl">Look inside a career</h2>
+      <a href="/sectors/" class="rounded-full border-2 border-ink-900 px-5 py-2.5 font-bold hover:bg-ink-900 hover:text-white dark:border-ink-100 dark:hover:bg-ink-100 dark:hover:text-ink-950">All {sectors.length} sectors</a>
     </div>
-    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {guides.slice(0, 6).map((s) => <li><SectorCard sector={s} /></li>)}
+    <ul class="mt-7 grid gap-4 md:grid-cols-3">
+      {guides.map((s) => {
+        const { group, icon } = sectorVisual(s.data.sectorSlug)
+        return (
+          <li>
+            <a href={`/sectors/${s.data.sectorSlug}/`} class="on-color group relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-[2rem] p-7 md:aspect-[4/5]" style={`background:${COLORS[group.color]}`}>
+              <span class="absolute -bottom-[18%] -right-[18%] aspect-square w-[85%] rounded-full bg-white/35"></span>
+              <Icon sticker name={icon} class="tilt absolute bottom-6 right-6 h-1/2 w-1/2 [stroke-width:1.2]" />
+              <span class="relative max-w-[90%] text-3xl font-extrabold leading-[1.05] tracking-tight">{s.data.title}</span>
+              <span class="relative inline-flex w-fit items-center gap-2 rounded-full bg-ink-950 px-5 py-2.5 font-bold text-white">Open <Icon name="ArrowRight" class="h-4 w-4" /></span>
+            </a>
+          </li>
+        )
+      })}
     </ul>
   </section>
 
-  <section class="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-24 lg:grid-cols-[1fr_1.35fr]" aria-labelledby="pay-h">
-    <div>
-      <h2 id="pay-h" class="text-3xl font-bold tracking-tight sm:text-4xl">What do careers actually pay?</h2>
-      <p class="mt-3 text-ink-700 dark:text-ink-200">
-        We use India’s national labour survey and say what each figure leaves out. Pay is context for exploring, not a promise.
-      </p>
-      <a href="/data/" class="mt-6 inline-flex items-center gap-2 rounded-full border border-ink-300 bg-white px-5 py-3 font-semibold text-ink-800 hover:border-brand-500 hover:text-brand-600 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-100 dark:hover:border-brand-300 dark:hover:text-brand-300">See the pay data <Icon name="ArrowRight" class="h-4 w-4" /></a>
+  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6" aria-labelledby="pay-h">
+    <div class="grid overflow-hidden rounded-[2.5rem] bg-accent-100 lg:grid-cols-[1fr_1.25fr] dark:bg-accent-950">
+      <div class="flex flex-col p-7 pb-0 sm:p-10 sm:pb-0">
+        <h2 id="pay-h" class="text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl">What do careers pay?</h2>
+        <p class="mt-4 max-w-sm text-lg leading-7">The middle salary, each month, in the five highest-paying fields.</p>
+        <a href="/data/" class="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-accent-700 px-6 py-3.5 font-bold text-white hover:bg-accent-800">See the pay data <Icon name="ArrowRight" class="h-5 w-5" /></a>
+        <div class="mt-8 hidden flex-1 items-end lg:flex"><Person id="father" class="w-56" /></div>
+      </div>
+      <figure class="p-7 sm:p-10">
+        <RupeePay rows={pay} />
+        <figcaption class="mt-1 text-sm opacity-80">Medians for regular wage and salaried workers. Context, not a promise. Source: {DATA_PERIOD}.</figcaption>
+      </figure>
     </div>
-    <figure class="rounded-3xl border border-ink-200 bg-white p-6 shadow-soft sm:p-8 dark:border-ink-700 dark:bg-ink-900">
-      <figcaption class="font-semibold">Median monthly pay, five highest-paying fields</figcaption>
-      <dl class="mt-5 space-y-4">
-        {topPay.map((f) => (
-          <div>
-            <div class="flex items-baseline justify-between gap-3 text-sm">
-              <dt>{f.name}{f.note && <span class="block text-xs text-ink-600 dark:text-ink-300">{f.note}</span>}</dt>
-              <dd class="font-semibold tabular-nums">{formatRs(f.medianRs)}</dd>
-            </div>
-            <div class="mt-1.5 h-2.5" aria-hidden="true"><div class="h-full rounded-r bg-accent-600 dark:bg-accent-300" style={`width:${width(f.medianRs)}`}></div></div>
-          </div>
-        ))}
-        <div class="border-t border-ink-200 pt-4 dark:border-ink-700">
-          <div class="flex items-baseline justify-between gap-3 text-sm"><dt>All salaried workers in India</dt><dd class="font-semibold tabular-nums">{formatRs(ALL_INDIA_MEDIAN_RS)}</dd></div>
-          <div class="mt-1.5 h-2.5" aria-hidden="true"><div class="h-full rounded-r bg-ink-400" style={`width:${width(ALL_INDIA_MEDIAN_RS)}`}></div></div>
-        </div>
-      </dl>
-      <p class="mt-5 text-xs leading-5 text-ink-600 dark:text-ink-300">Regular wage and salaried workers only. Source: {DATA_PERIOD}.</p>
-    </figure>
   </section>
 
-  <section class="mx-auto max-w-6xl px-6 pt-24" aria-labelledby="parents-h">
-    <div class="rounded-[2rem] border border-accent-200 bg-accent-50 p-7 sm:p-10 dark:border-accent-800 dark:bg-accent-950">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="parents-h" class="text-3xl font-bold tracking-tight">Quick answers for parents</h2>
-        <a href={appLink('/samples', 'home-parents', 'samples')} class="inline-flex items-center gap-2 rounded-full bg-accent-600 px-5 py-3 font-semibold text-white hover:bg-accent-700"><Icon name="FileText" class="h-4 w-4" />See a sample report</a>
+  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6" aria-labelledby="parents-h">
+    <div class="on-color grid overflow-hidden rounded-[2.5rem] bg-[#FF9DB5] lg:grid-cols-[1fr_1.25fr]">
+      <div class="order-2 flex items-end justify-center px-6 lg:order-1" aria-hidden="true"><Person id="mother" class="w-[46%] max-w-[15rem]" /><Person id="father" class="-ml-[6%] w-[46%] max-w-[15rem]" /></div>
+      <div class="order-1 p-7 sm:p-10 lg:order-2 lg:pl-0">
+        <h2 id="parents-h" class="text-4xl font-extrabold tracking-tight sm:text-5xl">For parents</h2>
+        <dl class="mt-6 grid gap-3 sm:grid-cols-2">
+          {parentFacts.map((f) => (
+            <div class="rounded-[1.5rem] bg-white p-5"><dt class="text-3xl font-extrabold tracking-tight">{f.big}</dt><dd class="mt-1 leading-6">{f.text}</dd></div>
+          ))}
+        </dl>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={appLink('/samples', 'home-parents', 'samples')} class="inline-flex items-center gap-2 rounded-full bg-ink-950 px-6 py-3.5 font-bold text-white"><Icon name="FileText" class="h-5 w-5" />See a sample report</a>
+          <a href={appLink('/for-parents', 'home-parents', 'for-parents')} class="inline-flex items-center rounded-full bg-white px-6 py-3.5 font-bold">Parent guide</a>
+        </div>
       </div>
-      <dl class="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
-        {parentFacts.map((f) => (
-          <div class="flex gap-4">
-            <Icon name={f.icon} class="mt-1 h-6 w-6 text-accent-600 dark:text-accent-300" />
-            <div><dt class="font-bold">{f.q}</dt><dd class="mt-0.5 text-ink-700 dark:text-ink-200">{f.a}</dd></div>
-          </div>
-        ))}
-      </dl>
     </div>
   </section>
 
   {posts.length > 0 && (
-    <section class="mx-auto max-w-6xl px-6 pt-24" aria-labelledby="posts-h">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="posts-h" class="text-3xl font-bold tracking-tight sm:text-4xl">Writing worth reading</h2>
-        <a href="/posts/" class="font-semibold text-brand-600 hover:underline dark:text-brand-300">See all posts</a>
-      </div>
-      <ul class={`mt-8 grid gap-6 md:grid-cols-2 ${posts.length > 2 ? 'lg:grid-cols-3' : ''}`}>
-        {posts.slice(0, 3).map((p) => <li><PostCard post={p} /></li>)}
+    <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6" aria-labelledby="posts-h">
+      <h2 id="posts-h" class="text-4xl font-extrabold tracking-tight sm:text-5xl">How it all works</h2>
+      <ul class="mt-7 grid gap-4 lg:grid-cols-2">
+        {posts.slice(0, 2).map((p) => <li><PostCard post={p} /></li>)}
       </ul>
-      <p class="mt-8 text-ink-700 dark:text-ink-200">
-        Have a question about a guide? Ask in its comments. <a href="/community/" class="font-semibold text-brand-600 hover:underline dark:text-brand-300">How the community works</a>
-      </p>
     </section>
   )}
 
-  <div class="mx-auto max-w-6xl px-6 pt-14"><AssessmentCTA medium="home-end" campaign="home" /></div>
+  <div class="mx-auto max-w-6xl px-4 pt-14 sm:px-6"><AssessmentCTA medium="home-end" campaign="home" /></div>
 </BaseLayout>

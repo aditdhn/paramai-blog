@@ -1,6 +1,7 @@
 // Every link from the blog to paramai.in is built here, so the UTM pattern
 // (utm_source=blog) and the destinations stay consistent.
 import { APP_URL } from '@/consts'
+import type { Color, PersonId } from '@/lib/people'
 
 export const appLink = (path: string, medium: string, campaign?: string): string => {
   const q = new URLSearchParams({ utm_source: 'blog', utm_medium: medium })
@@ -23,45 +24,50 @@ export interface Path {
   detail: string
   cta: string
   path: string
-  icon: string
+  color: Color
+  person: PersonId
 }
 
 /** One best first step per reader. The tools need no account (see paramai.in/tools). */
 export const PATHS: Path[] = [
   {
     who: 'Class 8–9',
-    need: 'I’m still finding out what I like',
+    need: 'What do I like?',
     name: 'Curiosity Explorer',
-    detail: 'Rate the things you enjoy and see ideas to explore. No account needed.',
+    detail: 'Rate what you enjoy, see ideas.',
     cta: 'Explore my interests',
     path: '/tools/curiosity-explorer',
-    icon: 'Compass',
+    color: 'sky',
+    person: 'junior',
   },
   {
     who: 'Class 10',
-    need: 'I have to choose a stream',
+    need: 'Which stream?',
     name: 'Stream Selector',
-    detail: 'Rate your interest in subjects and compare Science, Commerce and Arts. No account needed.',
+    detail: 'Compare Science, Commerce and Arts.',
     cta: 'Compare streams',
     path: '/tools/stream-selector',
-    icon: 'Signpost',
+    color: 'yellow',
+    person: 'teen',
   },
   {
     who: 'Class 11–12',
-    need: 'I need a degree and an entrance plan',
+    need: 'Which degree?',
     name: 'College & Career Matcher',
-    detail: 'See degrees that match your interests, with their entrance exams. No account needed.',
+    detail: 'See matching degrees and their entrance exams.',
     cta: 'Match my degree',
     path: '/tools/college-career-matcher',
-    icon: 'GraduationCap',
+    color: 'violet',
+    person: 'senior',
   },
   {
     who: 'Parents',
-    need: 'I want to help my child decide',
+    need: 'How can I help?',
     name: 'Guide for parents',
-    detail: 'What your child does, what you will see, and a sample report to read first.',
+    detail: 'What your child does and what you will see.',
     cta: 'Read the parent guide',
     path: '/for-parents',
-    icon: 'HeartHandshake',
+    color: 'pink',
+    person: 'mother',
   },
 ]

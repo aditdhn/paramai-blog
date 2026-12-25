@@ -49,7 +49,7 @@ export default {
           900: '#2E2029',
           950: '#1E141C',
         },
-        cream: '#FFF8F0',
+        cream: '#FFFDF9',
       },
       boxShadow: {
         soft: '0 1px 2px rgba(74,56,47,0.06), 0 8px 24px -10px rgba(74,56,47,0.16)',

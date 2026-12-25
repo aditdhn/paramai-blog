@@ -1,0 +1,84 @@
+---
+// Tap what you enjoy, see sectors. An idea-starter, not a test: it only counts
+// overlaps between the picks and the hand-made lists below.
+import type { CollectionEntry } from 'astro:content'
+import Icon from '@/components/Icon.astro'
+import SectorCard from '@/components/SectorCard.astro'
+import { COLORS, type Color } from '@/lib/people'
+import { startLink } from '@/lib/links'
+
+interface Props {
+  sectors: CollectionEntry<'sectors'>[]
+}
+const { sectors } = Astro.props
+const LIKES: { id: string; label: string; icon: string; color: Color; slugs: string[] }[] = [
+  { id: 'build', label: 'Building things', icon: 'Hammer', color: 'orange', slugs: ['advanced-manufacturing', 'automotive-mobility', 'space-tech', 'skilled-trades', 'smart-cities-urban-tech'] },
+  { id: 'help', label: 'Helping people', icon: 'HandHeart', color: 'pink', slugs: ['healthcare-clinical', 'mental-health-wellness', 'international-dev-ngo', 'edtech', 'health-tech'] },
+  { id: 'computers', label: 'Computers', icon: 'Laptop', color: 'violet', slugs: ['software-engineering', 'ai-ml', 'cybersecurity', 'cloud-devops', 'fintech'] },
+  { id: 'nature', label: 'Nature', icon: 'TreePine', color: 'green', slugs: ['agritech', 'marine-ocean-water', 'renewable-energy', 'biotech', 'tourism-hospitality'] },
+  { id: 'draw', label: 'Art and design', icon: 'Brush', color: 'sky', slugs: ['creative-tech-media-entertainment', 'fashion-tech-retail', 'smart-cities-urban-tech', 'media-journalism', 'real-estate-proptech'] },
+  { id: 'numbers', label: 'Numbers', icon: 'Calculator', color: 'yellow', slugs: ['data-science', 'fintech', 'quantum', 'ai-ml', 'business-sales-management'] },
+  { id: 'people', label: 'Leading a team', icon: 'Megaphone', color: 'orange', slugs: ['entrepreneurship-vc', 'business-sales-management', 'hr-tech-future-of-work', 'govtech-public-admin', 'defence-tech'] },
+  { id: 'stories', label: 'Stories and words', icon: 'BookOpenText', color: 'sky', slugs: ['media-journalism', 'language-culture', 'legal-tech-compliance', 'creative-tech-media-entertainment', 'edtech'] },
+]
+const used = [...new Set(LIKES.flatMap((l) => l.slugs))]
+const cards = used.map((slug) => {
+  const s = sectors.find((x) => x.data.sectorSlug === slug)
+  if (!s) throw new Error(`InterestPicker: unknown sector "${slug}"`)
+  return s
+})
+---
+
+<section id="interest-picker" hidden aria-labelledby="picker-h" class="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
+  <h2 id="picker-h" class="text-4xl font-extrabold tracking-tight sm:text-5xl">Tap what you enjoy</h2>
+  <p class="mt-2 text-lg text-ink-700 dark:text-ink-200">Pick up to three. See where they could lead.</p>
+  <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+    {LIKES.map((l) => (
+      <button type="button" aria-pressed="false" data-like={l.slugs.join(' ')} style={`background:${COLORS[l.color]}`} class="on-color group relative flex flex-col items-center gap-3 rounded-[1.75rem] border-4 border-transparent px-3 py-6 text-lg font-bold leading-tight transition-colors aria-pressed:border-ink-950 sm:py-8 dark:aria-pressed:border-white">
+        <Icon sticker name={l.icon} class="tilt h-16 w-16 [stroke-width:1.4] sm:h-20 sm:w-20" />
+        {l.label}
+        <span class="absolute right-3 top-3 hidden h-8 w-8 items-center justify-center rounded-full bg-ink-950 text-white group-aria-pressed:flex"><Icon name="Check" class="h-5 w-5" /></span>
+      </button>
+    ))}
+  </div>
+  <p id="picker-status" role="status" class="sr-only"></p>
+  <div id="picker-results" hidden class="mt-8">
+    <h3 class="text-2xl font-extrabold">You could explore</h3>
+    <ul class="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {cards.map((s) => <li data-slug={s.data.sectorSlug} hidden><SectorCard sector={s} /></li>)}
+    </ul>
+    <div class="mt-6 flex flex-wrap items-center gap-4">
+      <a href={startLink('picker', 'home')} class="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3.5 font-bold text-white hover:bg-brand-700">Find my real match, free <Icon name="ArrowRight" class="h-5 w-5" /></a>
+      <p class="text-ink-700 dark:text-ink-200">These are ideas, not test results.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.getElementById('interest-picker')!
+  const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-like]')]
+  const results = document.getElementById('picker-results')!
+  const status = document.getElementById('picker-status')!
+  const list = results.querySelector('ul')!
+  const cards = [...list.children] as HTMLElement[]
+  let picked: HTMLButtonElement[] = []
+
+  const show = () => {
+    // Earlier places in a list count a little more; shared sectors add up.
+    const score = new Map<string, number>()
+    for (const b of picked) b.dataset.like!.split(' ').forEach((s, i) => score.set(s, (score.get(s) ?? 0) + 10 - i))
+    const top = [...score].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s]) => s)
+    cards.forEach((c) => (c.hidden = !top.includes(c.dataset.slug!)))
+    top.forEach((s) => list.append(cards.find((c) => c.dataset.slug === s)!))
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(picked.includes(b))))
+    results.hidden = picked.length === 0
+    status.textContent = picked.length ? `Showing ${top.length} sectors to explore` : ''
+  }
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      picked = picked.includes(b) ? picked.filter((x) => x !== b) : [...picked, b].slice(-3)
+      show()
+    }),
+  )
+  root.hidden = false
+</script>

@@ -60,7 +60,7 @@ const appPages = [
       gtag('config', 'G-L65W7903RB')
     </script>
 
-    <meta name="theme-color" content="#FFF8F0" />
+    <meta name="theme-color" content="#FFFDF9" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
@@ -83,25 +83,16 @@ const appPages = [
     <style is:global>
       /* Comfortable reading size and rhythm */
       .cozy-body { font-size: 1.0625rem; line-height: 1.7; }
-      /* Soft paper-dot texture */
-      .cozy-body {
-        background-image: radial-gradient(rgba(122, 99, 84, 0.10) 1px, transparent 1px);
-        background-size: 22px 22px;
-      }
-      .dark .cozy-body {
-        background-image: radial-gradient(rgba(217, 197, 173, 0.07) 1px, transparent 1px);
-      }
       /* Visible focus for keyboard users */
       :focus-visible { outline: 3px solid #C2410C; outline-offset: 3px; border-radius: 6px; }
       .dark :focus-visible { outline-color: #FDB074; }
-      /* Sector group tints */
-      .g-tech { --g: #6B4FA0; --gb: #EFE8FA; } .g-health { --g: #B4325A; --gb: #FCE6EC; }
-      .g-engineering { --g: #9A3412; --gb: #FFE6D0; } .g-planet { --g: #2F6F60; --gb: #D8EBE4; }
-      .g-business { --g: #7A5500; --gb: #FBEBC2; } .g-society { --g: #1F5F8B; --gb: #DDEDF8; }
-      .dark .g-tech { --g: #C9B3F0; --gb: #3B2E52; } .dark .g-health { --g: #F5A9BF; --gb: #4F2436; }
-      .dark .g-engineering { --g: #FDB074; --gb: #4B2A1C; } .dark .g-planet { --g: #85BFAE; --gb: #1B3D36; }
-      .dark .g-business { --g: #F5C453; --gb: #43341A; } .dark .g-society { --g: #9CCBEA; --gb: #1E3A50; }
-      .sector-icon { color: var(--g); background: var(--gb); }
+      /* Vivid colour blocks (src/lib/people.ts COLORS). Text on them is dark ink in both themes. */
+      .on-color { color: #1E141C; }
+      .on-color :focus-visible, .on-color:focus-visible { outline-color: #1E141C; }
+      .pop { transition: transform .35s cubic-bezier(.3,1.6,.5,1); transform-origin: 50% 100%; }
+      .group:hover .pop, .group:focus-visible .pop { transform: translateY(-2%) scale(1.05); }
+      .group:hover .tilt { transform: rotate(-8deg) scale(1.08); }
+      .tilt { transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
       h1, h2, h3 { text-wrap: balance; }
       /* Respect reduced motion: stop all animation and transitions */
       @media (prefers-reduced-motion: reduce) {
@@ -158,7 +149,7 @@ const appPages = [
       <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <a href="/" class="group flex items-center gap-2 text-lg font-bold">
           <span
-            class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-600 to-accent-500 text-white shadow-lg shadow-brand-500/30 transition-transform group-hover:scale-105"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-ink-950 transition-transform group-hover:scale-105"
           >
             P
           </span>
@@ -203,7 +194,7 @@ const appPages = [
         <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div class="sm:col-span-2">
             <div class="flex items-center gap-2">
-              <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-600 to-accent-500 text-white">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 font-bold text-ink-950">
                 P
               </span>
               <span class="text-lg font-bold">ParamAI<sup>™</sup> Blog</span>
