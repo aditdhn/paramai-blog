@@ -1,7 +1,6 @@
 import { defineConfig } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
-import tailwind from '@astrojs/tailwind'
 import { readFileSync, readdirSync } from 'node:fs'
 
 // lastmod for pages whose content was revised: read updatedDate from frontmatter.
@@ -31,6 +30,10 @@ export default defineConfig({
   // causing Google Search Console to flag every page as "Page with redirect"
   // and "Alternative page with proper canonical tag".
   trailingSlash: 'always',
+  // Keep a single space between inline elements (Astro 7's default strips it).
+  compressHTML: true,
+  // Without a target, the CSS minifier drops prefixes that older phones need.
+  vite: { build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] } },
   integrations: [mdx(), sitemap({
       filter: (page) => !unfinished.has(page),
       serialize(item) {
@@ -38,7 +41,7 @@ export default defineConfig({
         if (lm) item.lastmod = lm
         return item
       },
-    }), tailwind()],
+    })],
   markdown: {
     shikiConfig: {
       theme: 'github-dark',
