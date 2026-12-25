@@ -34,7 +34,7 @@ const V: Record<string, [icon: string, group: GroupId, ...careerSlugs: string[]]
   quantum: ['Atom', 'tech'],
   'advanced-manufacturing': ['Factory', 'engineering', 'robotics-engineer'],
   agritech: ['Wheat', 'planet', 'food-technologist'],
-  edtech: ['BookOpen', 'society'],
+  edtech: ['BookOpen', 'society', 'school-teacher'],
   'creative-tech-media-entertainment': ['Clapperboard', 'society', 'animator'],
   'legal-tech-compliance': ['Scale', 'society', 'lawyer'],
   'smart-cities-urban-tech': ['Building2', 'engineering', 'civil-engineer'],
