@@ -1,0 +1,33 @@
+---
+// One sector. Written guides link to the guide; unfinished ones say so and offer
+// the closest career page on paramai.in instead of a dead end.
+import type { CollectionEntry } from 'astro:content'
+import Icon from '@/components/Icon.astro'
+import { sectorVisual } from '@/lib/sectorVisuals'
+import { isStub } from '@/lib/sectors'
+import { appLink } from '@/lib/links'
+import { readingTime } from '@/lib/readingTime'
+
+interface Props {
+  sector: CollectionEntry<'sectors'>
+}
+const { sector } = Astro.props
+const { icon, group, career } = sectorVisual(sector.data.sectorSlug)
+const stub = isStub(sector)
+const href = stub
+  ? appLink(career?.path ?? '/careers', 'sector-card', sector.data.sectorSlug)
+  : `/sectors/${sector.data.sectorSlug}/`
+---
+
+<a href={href} class:list={['group flex h-full gap-4 rounded-3xl border p-5 transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-cozy', stub ? 'border-ink-200 bg-white/60 dark:border-ink-800 dark:bg-ink-900/50' : 'border-ink-200 bg-white shadow-soft dark:border-ink-700 dark:bg-ink-900']}>
+  <span class={`sector-icon g-${group.id} flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl`}><Icon name={icon} class="h-6 w-6" /></span>
+  <span class="flex min-w-0 flex-1 flex-col">
+    <span class="font-bold leading-snug group-hover:text-brand-600 dark:group-hover:text-brand-300">{sector.data.title}</span>
+    <span class="mt-1 flex-1 text-sm leading-6 text-ink-600 dark:text-ink-300">{sector.data.heroTagline}</span>
+    {stub ? (
+      <span class="mt-3 text-sm text-ink-600 dark:text-ink-300">Guide coming soon. <span class="font-semibold text-brand-600 dark:text-brand-300">{career ? `See the ${career.name} page` : 'Browse careers'} on paramai.in ↗</span></span>
+    ) : (
+      <span class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 dark:text-brand-300">Read the guide <span class="font-normal text-ink-600 dark:text-ink-300">· {readingTime(sector.body ?? '').replace(' read', '')}</span></span>
+    )}
+  </span>
+</a>

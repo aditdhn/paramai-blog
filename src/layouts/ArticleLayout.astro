@@ -4,7 +4,9 @@
 // CTA slot, related strip and comments. Uses theme tokens only.
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PageArt from '@/components/PageArt.astro'
+import Icon from '@/components/Icon.astro'
 import { SITE_URL } from '@/consts'
+import { appLink, startLink } from '@/lib/links'
 
 interface Related {
   href: string
@@ -66,6 +68,8 @@ const showToc = toc.length >= 3
 const hubHref = kind === 'post' ? '/posts/' : '/sectors/'
 const hubName = kind === 'post' ? 'Posts' : 'Sectors'
 const url = new URL(path, SITE_URL).toString()
+const campaign = path.split('/').filter(Boolean).pop()
+const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}?utm_source=whatsapp&utm_medium=share`)}`
 const showTags = tags.filter((t) => t !== 'sector')
 
 const jsonLd = [
@@ -93,13 +97,14 @@ const jsonLd = [
 ---
 
 <BaseLayout title={`${title} | ParamAI™ Blog`} description={description} canonical={canonical} jsonLd={stub ? undefined : jsonLd} noindex={stub}>
+  <div id="read-progress" class="fixed inset-x-0 top-0 z-50 h-1 origin-left scale-x-0 bg-brand-500" aria-hidden="true"></div>
   <section class="relative overflow-hidden border-b border-ink-200 dark:border-ink-800">
     <div
       class="absolute inset-0 -z-10 opacity-70 dark:opacity-30"
       style="background-image: radial-gradient(at 15% 20%, rgba(253,176,116,0.35), transparent 55%), radial-gradient(at 85% 30%, rgba(133,191,174,0.35), transparent 55%);"
     >
     </div>
-    <div class="mx-auto grid max-w-5xl items-center gap-8 px-6 pt-10 pb-10 md:grid-cols-[1fr_15rem]">
+    <div class="mx-auto grid max-w-6xl items-center gap-8 px-6 pt-10 pb-10 md:grid-cols-[1fr_17rem]">
       <div class="min-w-0">
         <nav aria-label="Breadcrumb" class="text-sm text-ink-600 dark:text-ink-300">
           <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -112,7 +117,7 @@ const jsonLd = [
         </nav>
 
         {kicker && (
-          <p class="mt-6 inline-flex rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-800 dark:bg-brand-900/60 dark:text-brand-200">{kicker}</p>
+          <p class="mt-6 text-sm font-semibold text-brand-700 dark:text-brand-300">{kicker}</p>
         )}
         <h1 class="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{title}</h1>
         <p class="mt-4 text-lg leading-8 text-ink-700 dark:text-ink-200">{tagline ?? description}</p>
@@ -139,15 +144,22 @@ const jsonLd = [
             ))}
           </ul>
         )}
+        {!stub && (
+          <div class="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
+            <a href={whatsapp} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-ink-300 bg-white px-4 py-2 hover:border-accent-500 hover:text-accent-700 dark:border-ink-700 dark:bg-ink-900 dark:hover:text-accent-300"><Icon name="MessageCircle" class="h-4 w-4" />Share on WhatsApp</a>
+            <button type="button" id="copy-link" data-url={url} class="inline-flex items-center gap-2 rounded-full border border-ink-300 bg-white px-4 py-2 hover:border-accent-500 hover:text-accent-700 dark:border-ink-700 dark:bg-ink-900 dark:hover:text-accent-300"><Icon name="Link" class="h-4 w-4" /><span aria-live="polite">Copy link</span></button>
+          </div>
+        )}
       </div>
       <div class="hidden md:block"><PageArt kind={kind} /></div>
     </div>
   </section>
 
-  <div class="mx-auto max-w-3xl px-6 py-10">
+  <div class="mx-auto grid max-w-6xl gap-12 px-6 py-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
+  <div class="mx-auto w-full min-w-0 max-w-3xl">
     {takeaways.length > 0 && (
       <aside class="mb-8 rounded-3xl border border-brand-200 bg-brand-50 p-6 shadow-soft dark:border-brand-300/30 dark:bg-ink-900" aria-labelledby="takeaways-h">
-        <h2 id="takeaways-h" class="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-brand-800 dark:text-brand-200">
+        <h2 id="takeaways-h" class="flex items-center gap-2 font-semibold text-brand-800 dark:text-brand-200">
           <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"></path></svg>
           Key takeaways
         </h2>
@@ -158,17 +170,12 @@ const jsonLd = [
     )}
 
     {showToc && (
-      <nav aria-labelledby="toc-h" class="mb-10 rounded-3xl border border-ink-200 bg-white p-6 shadow-soft dark:border-ink-700 dark:bg-ink-900">
-        <h2 id="toc-h" class="text-sm font-semibold uppercase tracking-wide text-ink-600 dark:text-ink-300">On this page</h2>
-        <ol class="mt-3 grid gap-1.5 text-[0.95rem]">
-          {toc.map((h, i) => (
-            <li class="flex gap-2">
-              <span class="w-5 shrink-0 text-right font-mono text-xs leading-6 text-ink-500 dark:text-ink-400">{i + 1}.</span>
-              <a href={`#${h.slug}`} class="text-ink-800 underline-offset-2 hover:text-brand-600 hover:underline dark:text-ink-100 dark:hover:text-brand-300">{h.text}</a>
-            </li>
-          ))}
+      <details class="mb-10 rounded-2xl border border-ink-200 bg-white px-5 shadow-soft lg:hidden dark:border-ink-700 dark:bg-ink-900">
+        <summary class="cursor-pointer py-4 font-semibold">On this page ({toc.length} sections)</summary>
+        <ol class="grid gap-1 pb-4">
+          {toc.map((h) => <li><a href={`#${h.slug}`} class="block py-1.5 text-ink-700 hover:text-brand-600 hover:underline dark:text-ink-200 dark:hover:text-brand-300">{h.text}</a></li>)}
         </ol>
-      </nav>
+      </details>
     )}
 
     <article>
@@ -180,11 +187,11 @@ const jsonLd = [
 
       {related.length > 0 && (
         <section class="mt-14 border-t border-ink-200 pt-10 dark:border-ink-800" aria-labelledby="related-h">
-          <h2 id="related-h" class="text-sm font-semibold uppercase tracking-wider text-ink-600 dark:text-ink-300">{relatedTitle}</h2>
+          <h2 id="related-h" class="text-2xl font-bold tracking-tight">{relatedTitle}</h2>
           <div class="mt-4 grid gap-4 sm:grid-cols-3">
             {related.map((r) => (
               <a href={r.href} class="group block rounded-3xl border border-ink-200 bg-white p-5 shadow-soft transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-cozy dark:border-ink-700 dark:bg-ink-900">
-                <p class="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">{r.kicker}</p>
+                <p class="text-xs font-medium text-ink-600 dark:text-ink-300">{r.kicker}</p>
                 <h3 class="mt-1 text-base font-bold leading-snug group-hover:text-brand-600 dark:group-hover:text-brand-300">{r.title}</h3>
                 <p class="mt-1.5 line-clamp-3 text-sm leading-6 text-ink-600 dark:text-ink-300">{r.blurb}</p>
               </a>
@@ -197,10 +204,61 @@ const jsonLd = [
     </article>
   </div>
 
+  <aside class="hidden lg:block" aria-label="Page tools">
+    <div class="sticky top-24 space-y-6">
+      {showToc && (
+        <nav aria-labelledby="toc-h">
+          <h2 id="toc-h" class="font-semibold">On this page</h2>
+          <ol id="toc" class="mt-3 border-l-2 border-ink-200 text-sm dark:border-ink-700">
+            {toc.map((h) => <li><a href={`#${h.slug}`} class="-ml-0.5 block border-l-2 border-transparent py-1.5 pl-4 leading-5 text-ink-600 hover:text-brand-600 aria-[current]:border-brand-600 aria-[current]:font-semibold aria-[current]:text-brand-700 dark:text-ink-300 dark:hover:text-brand-300 dark:aria-[current]:border-brand-300 dark:aria-[current]:text-brand-300">{h.text}</a></li>)}
+          </ol>
+        </nav>
+      )}
+      <div class="rounded-3xl border border-brand-200 bg-brand-50 p-5 dark:border-ink-700 dark:bg-ink-900">
+        <p class="font-bold leading-snug">{kind === 'sector' ? 'Would this sector suit you?' : 'Which careers fit you?'}</p>
+        <p class="mt-1.5 text-sm leading-6 text-ink-700 dark:text-ink-200">Find out with a free diagnostic of about 10 minutes.</p>
+        <a href={startLink('sidebar', campaign)} class="mt-4 flex items-center justify-center gap-2 rounded-full bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">Start free <Icon name="ArrowRight" class="h-4 w-4" /></a>
+        <a href={appLink('/for-parents', 'sidebar', campaign)} class="mt-3 block text-center text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">For parents</a>
+      </div>
+    </div>
+  </aside>
+  </div>
+
+  <script>
+    // Reading progress, current section in the contents list, copy link.
+    const bar = document.getElementById('read-progress')!
+    const article = document.querySelector<HTMLElement>('.article-prose')!
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('#toc a')]
+    const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    let queued = false
+    const update = () => {
+      queued = false
+      const r = article.getBoundingClientRect()
+      const span = Math.max(1, r.height - innerHeight * 0.6)
+      bar.style.transform = `scaleX(${Math.min(1, Math.max(0, (innerHeight * 0.4 - r.top) / span))})`
+      const now = heads.findLastIndex((h) => h && h.getBoundingClientRect().top < 140)
+      links.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')))
+    }
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update) } }, { passive: true })
+    update()
+
+    const copy = document.getElementById('copy-link')
+    copy?.addEventListener('click', async () => {
+      const label = copy.querySelector('span')!
+      try {
+        await navigator.clipboard.writeText(copy.dataset.url!)
+        label.textContent = 'Link copied'
+      } catch {
+        label.textContent = 'Copy failed'
+      }
+      setTimeout(() => (label.textContent = 'Copy link'), 2000)
+    })
+  </script>
+
   <style is:global>
     /* Comfortable measure and rhythm */
     .article-prose { max-width: 68ch; margin-inline: auto; font-size: 1.0625rem; line-height: 1.75; }
-    .article-prose h2 { margin-top: 2.5em; margin-bottom: 0.7em; font-weight: 700; letter-spacing: -0.01em; scroll-margin-top: 5.5rem; }
+    .article-prose h2:not(.not-prose *) { margin-top: 2.5em; margin-bottom: 0.7em; font-weight: 700; letter-spacing: -0.01em; scroll-margin-top: 5.5rem; }
     .article-prose h3 { scroll-margin-top: 5.5rem; }
     .article-prose :where(p, li) { text-wrap: pretty; }
     .article-prose a { text-underline-offset: 3px; }

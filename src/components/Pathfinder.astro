@@ -1,0 +1,35 @@
+---
+// "Where are you right now?": one best next step on paramai.in per reader.
+import Icon from '@/components/Icon.astro'
+import { PATHS, appLink } from '@/lib/links'
+interface Props {
+  medium: string
+  heading?: string
+  /** two columns, for use inside an article */
+  compact?: boolean
+}
+const { medium, heading = 'Where are you right now?', compact = false } = Astro.props
+---
+
+<section aria-labelledby="pathfinder-h" class="not-prose">
+  <h2 id="pathfinder-h" class:list={['font-bold tracking-tight', compact ? 'text-2xl' : 'text-3xl sm:text-4xl']}>{heading}</h2>
+  <p class="mt-2 max-w-2xl text-ink-700 dark:text-ink-200">Pick the one that fits. Each opens a free page on paramai.in.</p>
+  <ul class:list={['mt-6 grid gap-4 sm:grid-cols-2', !compact && 'lg:grid-cols-4']}>
+    {PATHS.map((p, i) => (
+      <li>
+        <a href={appLink(p.path, medium, p.path.split('/').pop())} class:list={['group flex h-full flex-col rounded-3xl border p-6 shadow-soft transition-all hover:-translate-y-1 hover:shadow-cozy', i === 3
+          ? 'border-accent-200 bg-accent-50 hover:border-accent-400 dark:border-accent-700 dark:bg-accent-950'
+          : 'border-ink-200 bg-white hover:border-brand-300 dark:border-ink-700 dark:bg-ink-900']}>
+          <span class="flex items-center justify-between">
+            <span class="text-lg font-bold">{p.who}</span>
+            <Icon name={p.icon} class:list={['h-7 w-7', i === 3 ? 'text-accent-600 dark:text-accent-300' : 'text-brand-600 dark:text-brand-300']} />
+          </span>
+          <span class="mt-1 text-ink-700 dark:text-ink-200">{p.need}</span>
+          <span class="mt-5 font-semibold">{p.name}</span>
+          <span class="mt-1 flex-1 text-sm leading-6 text-ink-600 dark:text-ink-300">{p.detail}</span>
+          <span class:list={['mt-5 inline-flex items-center gap-1.5 text-sm font-semibold group-hover:underline', i === 3 ? 'text-accent-700 dark:text-accent-300' : 'text-brand-600 dark:text-brand-300']}>{p.cta}<Icon name="ArrowRight" class="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

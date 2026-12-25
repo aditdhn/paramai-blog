@@ -1,82 +1,87 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import Icon from '@/components/Icon.astro'
+import SectorCard from '@/components/SectorCard.astro'
 import { getCollection } from 'astro:content'
-import { readingTime } from '@/lib/readingTime'
+import { isStub, sectorNumber } from '@/lib/sectors'
+import { GROUPS, sectorVisual } from '@/lib/sectorVisuals'
 
+// Written guides first, then sector order.
 const sectors = (await getCollection('sectors')).sort(
-  (a, b) => Number(a.data.sectorId.slice(1)) - Number(b.data.sectorId.slice(1)),
+  (a, b) => Number(isStub(a)) - Number(isStub(b)) || sectorNumber(a) - sectorNumber(b),
 )
-
-// A sector is a stub if it is a draft or still has TODO placeholders. Stubs are
-// listed as non-clickable 'Coming soon' cards (their pages are noindex, not in the sitemap).
-const isStubEntry = (s: (typeof sectors)[number]) => s.data.draft || s.body.trim().includes('> **TODO:**')
-const published = sectors.filter((s) => !isStubEntry(s)).length
+const published = sectors.filter((s) => !isStub(s)).length
+const chips = [{ id: '', label: 'All', icon: 'LayoutGrid' }, ...GROUPS]
 ---
 
 <BaseLayout
   title="All 41 career sectors | ParamAI™ Blog"
   description="Browse all 41 career sectors covered by ParamAI™'s knowledge bank — from AI/ML to skilled trades."
 >
-  <section class="mx-auto max-w-5xl px-6 py-16">
-    <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-      Sectors
-    </p>
-    <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">All 41 sectors</h1>
-    <p class="mt-4 max-w-2xl text-lg text-ink-600 dark:text-ink-300">
-      Every sector covered by ParamAI™'s career knowledge bank. We're writing a
-      full guide for each one — <strong>{published}</strong> of 41 are fully
-      written so far, the rest have stubs you can watch for updates.
+  <section class="mx-auto max-w-6xl px-6 pt-14">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Explore {sectors.length} career sectors</h1>
+    <p class="mt-4 max-w-2xl text-lg text-ink-700 dark:text-ink-200">
+      {published} full guides are ready, and we’re writing the rest. Until then, each sector links to the closest career pages on paramai.in.
     </p>
 
-    <ul class="mt-10 grid gap-4">
-      {
-        sectors.map((sector) => {
-          const isStub = isStubEntry(sector)
-          const Tag = isStub ? 'div' : 'a'
-          return (
-            <li>
-              <Tag
-                href={isStub ? undefined : `/sectors/${sector.data.sectorSlug}/`}
-                class={`group flex items-center justify-between gap-4 rounded-3xl border border-ink-200 bg-white p-5 shadow-soft sm:p-6 dark:border-ink-700 dark:bg-ink-900 ${isStub ? 'opacity-80' : 'transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-cozy'}`}
-              >
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] font-mono font-semibold text-ink-500 dark:text-ink-400">
-                      {sector.data.sectorId}
-                    </span>
-                    {!isStub && (
-                      <span class="rounded-full bg-accent-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent-700 dark:bg-accent-900/60 dark:text-accent-200">
-                        Written
-                      </span>
-                    )}
-                    {isStub && (
-                      <span class="rounded-full bg-ink-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink-500 dark:bg-ink-800/60 dark:text-ink-400">
-                        Coming soon
-                      </span>
-                    )}
-                  </div>
-                  <h2 class="mt-1 text-lg font-bold group-hover:text-brand-600 dark:group-hover:text-brand-400">
-                    {sector.data.title}
-                  </h2>
-                  <p class="mt-0.5 text-sm text-ink-600 dark:text-ink-300">
-                    {sector.data.heroTagline}
-                  </p>
-                  {!isStub && (
-                    <p class="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-600 dark:text-ink-300">
-                      <span>{readingTime(sector.body ?? '')}</span>
-                      {sector.data.tags.filter((t) => t !== 'sector').slice(0, 3).map((t) => (<span class="rounded-full bg-brand-100 px-2 py-0.5 font-medium text-brand-800 dark:bg-brand-900/60 dark:text-brand-200">{t}</span>))}
-                      {sector.data.updatedDate && <span class="font-medium text-accent-700 dark:text-accent-300">Updated {sector.data.updatedDate.toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</span>}
-                    </p>
-                  )}
-                </div>
-                <span class="hidden text-brand-600 group-hover:translate-x-0.5 transition-transform sm:block dark:text-brand-400">
-                  →
-                </span>
-              </Tag>
-            </li>
-          )
-        })
-      }
+    <div id="sector-filters" hidden class="mt-8 space-y-4">
+      <label class="flex max-w-xl items-center gap-3 rounded-2xl border border-ink-300 bg-white px-5 py-1 shadow-soft focus-within:border-brand-500 dark:border-ink-700 dark:bg-ink-900">
+        <Icon name="Search" class="h-5 w-5 text-brand-600 dark:text-brand-300" />
+        <span class="sr-only">Filter sectors</span>
+        <input id="sector-q" type="search" autocomplete="off" placeholder="Filter sectors, e.g. energy" class="min-w-0 flex-1 bg-transparent py-3 placeholder:text-ink-500 focus:outline-none dark:placeholder:text-ink-300" />
+      </label>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by group">
+        {chips.map((c) => (
+          <button type="button" data-group={c.id} aria-pressed={c.id === '' ? 'true' : 'false'} class="inline-flex items-center gap-2 rounded-full border border-ink-300 bg-white px-4 py-2 text-sm font-semibold text-ink-700 transition-colors hover:border-brand-500 aria-pressed:border-brand-600 aria-pressed:bg-brand-600 aria-pressed:text-white dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:aria-pressed:border-brand-300 dark:aria-pressed:bg-brand-300 dark:aria-pressed:text-ink-950">
+            <Icon name={c.icon} class="h-4 w-4" />{c.label}
+          </button>
+        ))}
+      </div>
+      <p id="sector-count" role="status" class="text-sm text-ink-600 dark:text-ink-300"></p>
+    </div>
+
+    <h2 class="sr-only">Sectors</h2>
+    <ul id="sector-list" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {sectors.map((s) => {
+        const v = sectorVisual(s.data.sectorSlug)
+        return (
+          <li data-g={v.group.id} data-text={[s.data.title, s.data.heroTagline, v.group.label, v.career?.name, ...s.data.tags].join(' ').toLowerCase()}>
+            <SectorCard sector={s} />
+          </li>
+        )
+      })}
     </ul>
+    <div class="pt-8"><AssessmentCTA medium="sectors" campaign="sectors-index" label={`Not sure which of the ${sectors.length} is yours?`} /></div>
   </section>
 </BaseLayout>
+
+<script>
+  const input = document.getElementById('sector-q') as HTMLInputElement
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-group]')]
+  const cards = [...document.querySelectorAll<HTMLElement>('#sector-list > li')]
+  const count = document.getElementById('sector-count')!
+  const params = new URLSearchParams(location.search)
+  let group = buttons.some((b) => b.dataset.group === params.get('group')) ? params.get('group')! : ''
+  input.value = params.get('q') ?? ''
+
+  const apply = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean)
+    let n = 0
+    for (const c of cards) {
+      const show = (!group || c.dataset.g === group) && words.every((w) => c.dataset.text!.includes(w))
+      c.hidden = !show
+      if (show) n++
+    }
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.group === group)))
+    count.textContent = n ? `Showing ${n} of ${cards.length} sectors` : 'No sector matches. Try a simpler word, or choose “All”.'
+    const q = new URLSearchParams(location.search)
+    group ? q.set('group', group) : q.delete('group')
+    input.value.trim() ? q.set('q', input.value.trim()) : q.delete('q')
+    history.replaceState(null, '', q.size ? `?${q}` : location.pathname)
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => { group = b.dataset.group!; apply() }))
+  input.addEventListener('input', apply)
+  document.getElementById('sector-filters')!.hidden = false
+  apply()
+</script>

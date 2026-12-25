@@ -1,0 +1,14 @@
+---
+// Lucide line icon, inlined at build time (nothing is shipped to the browser).
+import * as lucide from 'lucide-static'
+interface Props {
+  name: string
+  class?: string
+}
+const { name, class: cls = 'h-5 w-5' } = Astro.props
+const svg = (lucide as unknown as Record<string, string>)[name]
+if (!svg) throw new Error(`Icon: unknown Lucide icon "${name}"`)
+const inner = svg.replace(/^[\s\S]*?<svg[\s\S]*?>|<\/svg>\s*$/g, '')
+---
+
+<svg viewBox="0 0 24 24" class:list={['shrink-0', cls]} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={inner} />
