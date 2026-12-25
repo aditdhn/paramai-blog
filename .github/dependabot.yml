@@ -6,19 +6,13 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 5
     ignore:
-      # Astro v6 bumps broke the Vercel build once already (see PR #4):
-      # @astrojs/tailwind@^6 peer-requires astro@^3||^4||^5, and
-      # @astrojs/mdx@^4 peer-requires astro@^5. Block major bumps of
-      # the Astro ecosystem until those integrations support v6, then
-      # revisit as a coordinated upgrade (mdx@^5 + drop @astrojs/tailwind
-      # in favor of @tailwindcss/vite).
+      # Upgrade Astro and its integrations together, by hand: their major
+      # versions depend on each other, so single bumps break the build.
       - dependency-name: "astro"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@astrojs/*"
         update-types: ["version-update:semver-major"]
-      # tailwindcss v4 is incompatible with @astrojs/tailwind@^6 (peer-requires
-      # tailwindcss@^3). Block major bumps until the @tailwindcss/vite migration
-      # is done as a coordinated upgrade alongside dropping @astrojs/tailwind.
+      # Tailwind v4 needs a config migration (we run v3 through PostCSS).
       - dependency-name: "tailwindcss"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@tailwindcss/*"
