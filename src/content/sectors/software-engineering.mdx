@@ -1,36 +1,157 @@
 ---
 title: "Software Engineering"
-description: "The broad software craft — backend, frontend, mobile, systems."
+description: "What software engineers in India actually do, who enjoys the work, and how to get in through B.Tech, BCA, a diploma or a career change."
 sectorId: "S5"
 sectorSlug: "software-engineering"
-heroTagline: "The broad software craft — backend, frontend, mobile, systems."
+heroTagline: "Build the apps, websites and systems people use every day."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "technology"
+takeaways:
+  - "Software engineering is several jobs: the screens you see, the servers behind them, mobile apps, testing, and code inside machines."
+  - "It suits people who enjoy solving puzzles and can stay calm when things break."
+  - "B.Tech is one way in. BCA, B.Sc and a polytechnic diploma are others."
+  - "AI tools now write some code. Understanding, checking and fixing code matters more because of it."
 tags: ["sector", "software-engineering"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## What software engineers actually do
 
-> **TODO:** Write 2-3 paragraphs on what software engineering actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+A software engineer turns a problem into a program that keeps working. Typing code is only part of the day. The rest is reading other people's code, finding out why something broke, and agreeing with teammates on what to build.
+
+<VisualCards>
+<VisualCard icon="PanelsTopLeft" color="sky" title="Frontend" short="Build the screens people see and tap." tag="Easiest to try">
+
+You build what users touch: buttons, forms, pages, animations. A train-booking page that still works on a slow phone is frontend work. It is the easiest type to try at home, because your browser shows the result at once.
+
+</VisualCard>
+<VisualCard icon="Server" color="violet" title="Backend" short="Build what happens after someone taps.">
+
+You build the part nobody sees: storing the order, checking the payment, sending the message. The hard questions are about rules and scale. What should happen if two people book the last seat at the same moment?
+
+</VisualCard>
+<VisualCard icon="Smartphone" color="green" title="Mobile apps" short="Build apps for Android and iPhone.">
+
+You build apps that must work on many phones, with weak signals and low batteries. In India that usually means Android first. It mixes frontend skills with a closer knowledge of the device.
+
+</VisualCard>
+<VisualCard icon="Bug" color="pink" title="Testing and quality" short="Find the problem before the user does.">
+
+You ask "what if?" for a living, and write programs that check other programs. It suits careful, slightly suspicious minds.
+
+</VisualCard>
+<VisualCard icon="Cpu" color="orange" title="Embedded systems" short="Write code that runs inside machines.">
+
+You write software for cars, medical devices, meters and satellites. Memory is tight and mistakes can be physical. It is a natural fit for electronics and electrical students who also like to code.
+
+</VisualCard>
+</VisualCards>
+
+Employers differ as much as the jobs do. **IT services companies** build software for clients. **Product companies and startups** build their own. **Global capability centres** are the Indian offices of foreign companies. Banks, hospitals and government projects hire software engineers too.
+
+## Is AI taking these jobs?
+
+AI tools can now write a lot of routine code, and beginners feel that first. Reports from 2026 disagree on how much entry-level hiring has changed, so be careful with anyone who sounds certain.
+
+What we would tell a student today: **learn to code without the tool first, then learn to use it well.** Someone still has to decide what to build, notice when the generated code is wrong, and fix it. You can only do that if you understand it.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="Puzzle" color="violet" title="Likes puzzles" short="You want to know why it broke.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+High **Analytical**. Most of the job is narrowing down a problem until only one explanation is left.
 
-<AssessmentCTA sectorSlug="software-engineering" />
+</VisualCard>
+<VisualCard icon="Hammer" color="orange" title="Likes making things" short="You enjoy it when something finally runs.">
+
+High **Technical**. You like tools, and you are happy to learn a new one when the old one stops being useful.
+
+</VisualCard>
+<VisualCard icon="RefreshCw" color="green" title="Does not give up" short="You can be stuck for hours and come back.">
+
+High **Resilience**. Being stuck is normal, even for experts. The skill is staying curious while stuck.
+
+</VisualCard>
+<VisualCard icon="Crosshair" color="yellow" title="Notices small things" short="One wrong character can stop a program.">
+
+Good **Precision**. You do not need to be neat about everything, but you need to care about details that matter.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms the profile is usually **Investigative-Realistic**, with more **Artistic** in frontend work and more **Conventional** in testing. Low Social scores are fine, but the lone-coder picture is wrong. You will explain your work to other people every week.
+
+## Realistic entry paths
+
+<Route>
+<Stop icon="School" color="sky" who="Class 9–12: try it first" steps={['Learn a little Python or JavaScript, free', 'Build one small thing you would use', 'Keep maths if you want a B.Tech']}>
+
+Build something tiny: a quiz for your class, a marks calculator, a page about your cricket team. Finishing one small project tells you more than ten hours of videos.
+
+For a B.Tech, you will normally need Physics and Mathematics in Class 11–12. Colleges set their own cut-offs, so check the ones you want.
+
+</Stop>
+<Stop icon="GraduationCap" color="violet" who="The B.Tech route" steps={['JEE Main, a state exam or a university exam', 'Four years', 'Learn data structures, databases and networks properly']}>
+
+This is the best-known route, and many large recruiters visit engineering campuses. Computer Science is the obvious branch, but students from other branches also move into software. They usually do it by building projects and learning the core subjects themselves.
+
+</Stop>
+<Stop icon="BookOpen" color="green" who="BCA, B.Sc or a diploma" steps={['BCA or B.Sc: no JEE needed', 'Diploma: can lead to the second year of a B.Tech', 'Your projects carry more weight here']}>
+
+BCA and B.Sc Computer Science are degree routes that do not go through JEE. Some colleges ask for maths in Class 12 and some do not, so check. An MCA afterwards is a common next step.
+
+A three-year polytechnic diploma can lead straight into the second year of a B.Tech, which is called lateral entry. Marks needed vary by state and university.
+
+Some large employers still filter by degree. Good projects and an internship help you get past that.
+
+</Stop>
+<Stop icon="Briefcase" color="orange" who="Changing careers" steps={['Start with testing, support or web work', 'Use what you already know about your industry']}>
+
+An accountant who can code understands accounting software better than most coders do. Look for software teams in the industry you already know. Plan for months of steady practice before you are job-ready.
+
+</Stop>
+<Stop icon="BadgeIndianRupee" color="yellow" who="Before you pay for a course" steps={['Try a free course first', 'Ask how many students finished and where they work now', 'Read the loan and refund terms']} warn>
+
+Be careful with any course that guarantees a job or a salary. If the fee is paid through a loan, you may owe the money even if you leave or no job comes. Read the contract with a parent before signing.
+
+</Stop>
+</Route>
+
+## What the data says about pay
+
+<DataSnapshot fieldId="technology" topic="software engineering" />
+
+Pay for individual roles varies widely with employer, city and seniority. We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="software-engineering" label="Is software right for you?" />
+
+## See the career up close
+
+- <a href={appLink('/careers/science/software-engineer', 'sector', 'software-engineering')}>Software Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/compare/software-engineer-vs-data-scientist', 'sector', 'software-engineering')}>Software Engineer or Data Scientist?</a> Compare the two
+- <a href={appLink('/careers/compare/doctor-vs-engineer', 'sector', 'software-engineering')}>Doctor or Engineer?</a> The question many families start with
 
 ## Further reading
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+- **To start from zero:** *CS50* from Harvard. The lectures are free online.
+- **For web development:** *MDN Web Docs*, the reference working developers use, with a beginner's section.
+- **For college-level subjects:** *NPTEL*, free courses from the IITs and IISc.
+- **For everyday tools:** *The Missing Semester of Your CS Education* from MIT, on the practical skills degrees often skip.
+
+## Related sectors
+
+- **[AI & Machine Learning](/sectors/ai-ml/)**: if you enjoy the maths as much as the code
+- **[Data Science & Analytics](/sectors/data-science/)**: if you like questions more than products
+- **[Cybersecurity](/sectors/cybersecurity/)**: if you would rather break things to make them safer
