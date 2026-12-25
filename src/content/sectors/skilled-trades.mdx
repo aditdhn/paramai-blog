@@ -1,36 +1,169 @@
 ---
 title: "Skilled Trades"
-description: "Electricians, technicians, and the vocational economy."
+description: "Electrician, welder, plumber, technician and other skilled trades in India: how ITI and apprenticeship work, and how to keep studying later."
 sectorId: "S40"
 sectorSlug: "skilled-trades"
-heroTagline: "Electricians, technicians, and the vocational economy."
+heroTagline: "Useful hands, a real skill, and work you can point to."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "engineering"
+takeaways:
+  - "ITI admission starts from age 14. Some trades accept Class 8, many ask for Class 10."
+  - "An apprenticeship lets you train in a real workplace and be paid a stipend."
+  - "ITI does not close the door on study. You can earn Class 10 or 12 through NIOS alongside it."
+  - "Safety comes first. Electrical work needs a licence or permit from your state."
 tags: ["sector", "skilled-trades"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## What skilled trades cover
 
-> **TODO:** Write 2-3 paragraphs on what skilled trades actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+When the lift stops, the power fails or a machine halts, someone has to know what to do with their hands. That someone is a tradesperson. India's Craftsmen Training Scheme covers 169 trades, so there is a lot more here than wiring and plumbing.
+
+<VisualCards>
+<VisualCard icon="Zap" color="orange" title="Electrician and wireman" short="Bring power in safely and find the fault." tag="Best known">
+
+The work is in homes, factories, metro lines and solar sites. A mistake can kill, which is why states control who may do it.
+
+</VisualCard>
+<VisualCard icon="Flame" color="violet" title="Welder and fabricator" short="Join metal so it holds for decades.">
+
+Welders work on buildings, ships, pipelines and vehicles. Skill is tested by the weld itself, and there are higher grades to aim for.
+
+</VisualCard>
+<VisualCard icon="Wrench" color="green" title="Fitter, turner and machinist" short="Make and fit parts to an exact size.">
+
+Factories, railways and defence units use these trades. Machinists now often run computer-controlled (CNC) machines.
+
+</VisualCard>
+<VisualCard icon="AirVent" color="pink" title="Cooling and appliances" short="Keep hospitals, shops and homes cool.">
+
+Refrigeration and air-conditioning technicians install and repair. The busy months are very busy.
+
+</VisualCard>
+<VisualCard icon="Droplets" color="yellow" title="Plumbing and building" short="Water, drains, tiles and finishing.">
+
+Good plumbers and carpenters build a name by turning up on time and doing it right.
+
+</VisualCard>
+<VisualCard icon="ChefHat" color="sky" title="Beauty, food and sewing" short="Trades that do not look like a workshop.">
+
+Beauty care, baking, dressmaking and computer operation are trades as well. Some can be run from a small space at home.
+
+</VisualCard>
+</VisualCards>
+
+## Is this only for students with low marks?
+
+No. This idea does real harm. Some students learn by reading, and some learn by doing. A bored student with a pass in Class 12 is not better off than a skilled electrician.
+
+There is an honest other side. The work can be tiring and hot, small employers may pay late or skip safety gear, and some people will treat a trade with less respect than it deserves. Go in knowing both.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="Hammer" color="green" title="Learns by doing" short="You understand it once you have taken it apart.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+Strong **Technical** sense, of the practical kind.
 
-<AssessmentCTA sectorSlug="skilled-trades" />
+</VisualCard>
+<VisualCard icon="Ruler" color="pink" title="Measures twice" short="You do not like a crooked shelf.">
 
-## Further reading
+High **Precision**. A millimetre matters in most trades.
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+</VisualCard>
+<VisualCard icon="ShieldCheck" color="yellow" title="Careful when it is boring" short="You wear the helmet even when nobody is looking.">
+
+High **Structure**. People who skip steps get hurt.
+
+</VisualCard>
+<VisualCard icon="Handshake" color="sky" title="Keeps their word" short="You say Tuesday and you come on Tuesday.">
+
+Good **Social** skill. Customers come back to people they trust.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms, most trades are **Realistic** first. Repair adds **Investigative**, and running your own work adds **Enterprising**.
+
+## Realistic entry paths
+
+The ITI facts below come from Directorate General of Training documents, read in December 2026. States run admission, so dates, reservation and seats differ.
+
+<Route>
+<Stop icon="School" color="violet" who="After Class 8 or Class 10: ITI" steps={['Minimum age is 14 for most trades', 'Some trades take Class 8, many need Class 10', 'Courses run for one or two years']}>
+
+You earn a National Trade Certificate at the end. A few trades ask for a higher age or for Science and Maths, so check the trade before you fix your plan. Visit the workshop and see whether the machines work.
+
+</Stop>
+<Stop icon="IdCard" color="orange" who="Apprenticeship" steps={['Train in a company and get a stipend', 'Open to ITI pass-outs and, in many trades, to freshers', 'Search on the government apprenticeship portal']}>
+
+The law sets a minimum stipend, and it was raised recently. Look up the current figure on the portal and get your contract registered there.
+
+</Stop>
+<Stop icon="BookOpen" color="green" who="ITI plus Class 10 or 12" steps={['A NIOS and DGT scheme gives credit for ITI subjects', 'Two-year trainees study one NIOS subject, a language', 'One-year trainees study two']}>
+
+This is worth knowing about. You can enrol while you are still at the ITI. If your ITI course was NSQF-compliant and finished within the last ten years, you can also apply later. One-year trainees after Class 10 get the Class 12 certificate only after a two-year gap from Class 10.
+
+</Stop>
+<Stop icon="GraduationCap" color="pink" who="ITI to diploma to degree" steps={['Many states let ITI holders join a diploma in the second year', 'Diploma holders can seek a place in the second year of B.Tech', 'Each state lists which trades qualify']}>
+
+It takes longer than going straight to college, and you may be earning on the way. Ask your state's technical education board for its list.
+
+</Stop>
+<Stop icon="Store" color="sky" who="Work for yourself" steps={['Work under a good senior first', 'Learn quotes, bills and saying no', 'Get the licence your trade needs']}>
+
+Electrical installation work has to be done through a licensed contractor and people holding the right certificate or permit. The state electrical inspectorate issues these, so ask there what your ITI certificate allows.
+
+</Stop>
+<Stop icon="TriangleAlert" color="yellow" who="Going abroad for work" steps={['Use only an agent registered on eMigrate', 'Get a receipt for every payment', 'Never travel for work on a tourist visa']} warn>
+
+Government advisories limit a registered agent's service charge to ₹30,000 plus GST. If you are asked for lakhs, walk away. Keep copies of your passport, contract and visa with your family.
+
+</Stop>
+</Route>
+
+## For parents
+
+Ask three things on an ITI visit. Is this trade affiliated, and can they show it? How many hours each week are spent in the workshop? Which companies took apprentices last year? A government ITI is usually cheaper, and some private ones are very good, so judge each one by its workshop.
+
+Girls can join every trade that suits them. Some ITIs are for women only, and many others keep seats for women.
+
+## What the data says about pay
+
+<DataSnapshot fieldId="engineering" topic="skilled technical work" />
+
+We have no figure of our own for trades. Engineering is the nearest field we hold, and it includes degree engineers, so expect a new tradesperson to earn less than this. Many tradespeople are not on a regular salary at all. We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="skilled-trades" label="Is a skilled trade right for you?" />
+
+## See the careers up close
+
+- <a href={appLink('/careers/science/electrical-engineer', 'sector', 'skilled-trades')}>Electrical Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/mechanical-engineer', 'sector', 'skilled-trades')}>Mechanical Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/commerce/entrepreneur', 'sector', 'skilled-trades')}>Entrepreneur on paramai.in</a>: the career page
+
+We do not have trade-by-trade pages yet. These are the closest ones, and the engineer pages show where a diploma or degree could take you later.
+
+## Official sources and further reading
+
+- **ITI training:** [Craftsmen Training Scheme](https://dgt.gov.in/en/CTS), Directorate General of Training
+- **Class 10 or 12 with ITI:** [NIOS and DGT scheme](https://dgt.gov.in/en/CTS/NIOS_DGT_scheme) and its [questions and answers](https://dgt.gov.in/sites/default/files/2026-07/FAQ-NIOS-DGT-scheme.pdf) (PDF)
+- **Apprenticeships:** [apprenticeshipindia.gov.in](https://www.apprenticeshipindia.gov.in/)
+- **Working abroad:** [eMigrate](https://emigrate.gov.in/)
+
+## Related sectors
+
+- **[Advanced Manufacturing](/sectors/advanced-manufacturing/)**: if factory machines interest you
+- **[Renewable Energy](/sectors/renewable-energy/)**: if you want to install solar systems
+- **[Automotive & Mobility](/sectors/automotive-mobility/)**: if you would rather fix vehicles

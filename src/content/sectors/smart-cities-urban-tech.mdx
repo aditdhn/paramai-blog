@@ -1,36 +1,161 @@
 ---
 title: "Smart Cities & Urban Tech"
-description: "Urban mobility, IoT, and civic infrastructure careers."
+description: "Careers that make Indian cities work: civil engineering, urban planning, transport, water and city data, with routes from diploma to degree."
 sectorId: "S17"
 sectorSlug: "smart-cities-urban-tech"
-heroTagline: "Urban mobility, IoT, and civic infrastructure careers."
+heroTagline: "Fix the city you complain about."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "engineering"
+takeaways:
+  - "Cities need civil engineers, planners, designers, data people and good administrators."
+  - "Urban planning is a real profession with its own degree, and few students know it."
+  - "Sensors and apps help only when the pipe, road or bus underneath works."
+  - "Much of the work is with government, so it is slow and it affects millions."
 tags: ["sector", "smart-cities-urban-tech"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## Who decides where the bus stops?
 
-> **TODO:** Write 2-3 paragraphs on what smart cities & urban tech actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+Somebody chose the width of your footpath. Somebody decided how the drain slopes, how long the signal stays green and where the metro bends. When they do it well, nobody notices. When they do it badly, a whole neighbourhood floods.
+
+<VisualCards>
+<VisualCard icon="HardHat" color="orange" title="Civil and structural" short="Roads, bridges, metros and safe buildings." tag="Largest route">
+
+Site engineers build and design engineers calculate. Most start on site.
+
+</VisualCard>
+<VisualCard icon="Map" color="violet" title="Urban planning" short="Decide what goes where, twenty years ahead.">
+
+Planners balance homes, jobs, trees and traffic, and listen to people who disagree.
+
+</VisualCard>
+<VisualCard icon="TrainFront" color="green" title="Transport" short="Move people, not only cars.">
+
+Teams plan bus routes, metro links, signals, cycling and safer crossings.
+
+</VisualCard>
+<VisualCard icon="Droplets" color="pink" title="Water and waste" short="Clean water, drains and rubbish.">
+
+It is not glamorous work, and it saves more lives than most jobs that are.
+
+</VisualCard>
+<VisualCard icon="Wifi" color="yellow" title="Sensors and systems" short="Street lights, meters and control rooms.">
+
+Electronics and software people connect things and then keep them connected.
+
+</VisualCard>
+<VisualCard icon="ChartColumn" color="sky" title="City data" short="Use maps and numbers to choose what to fix first.">
+
+GIS analysts turn complaints, accidents and rainfall into one clear map.
+
+</VisualCard>
+</VisualCards>
+
+## A word about "smart"
+
+The government's Smart Cities Mission put control rooms and projects in a hundred cities. Some helped and some screens went dark. The lesson for a student is simple. Technology is the last ten per cent. Learn how the city works first, and you will know where a sensor is worth its price.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="MapPinned" color="green" title="Notices places" short="You wonder why everyone crosses there.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+Good **Analytical** habit, in the real world.
 
-<AssessmentCTA sectorSlug="smart-cities-urban-tech" />
+</VisualCard>
+<VisualCard icon="Users" color="pink" title="Thinks of everyone" short="The child, the old man and the person in a wheelchair.">
 
-## Further reading
+High **Social** awareness. Cities are shared.
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+</VisualCard>
+<VisualCard icon="Hourglass" color="yellow" title="Patient with slow things" short="A flyover takes years, and so does a permission.">
+
+High **Resilience**.
+
+</VisualCard>
+<VisualCard icon="PencilRuler" color="sky" title="Draws and calculates" short="You sketch it, then you check the numbers.">
+
+Good **Technical** and **Precision**.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms, civil work is **Realistic-Investigative**, planning is **Investigative-Social-Artistic**, and city management is **Enterprising-Social**.
+
+## Realistic entry paths
+
+<Route>
+<Stop icon="School" color="violet" who="Class 9–12" steps={['Map your street: broken path, dark corner, blocked drain', 'Maths matters for engineering and planning', 'Show the map to your ward office']}>
+
+A real complaint with a clear map gets more attention than ten angry posts.
+
+</Stop>
+<Stop icon="BookOpen" color="orange" who="Diploma in civil engineering" steps={['Three years after Class 10', 'Site supervisor and junior engineer jobs', 'Can lead to a B.Tech']}>
+
+State and central departments recruit junior engineers by exam. Read the notice for the qualification and age.
+
+</Stop>
+<Stop icon="HardHat" color="green" who="B.Tech in civil engineering" steps={['JEE Main, state exams or college tests', 'Spend a summer on a building site', 'GATE for a Master’s and some public companies']}>
+
+Choose a college whose labs work. Then learn one design tool and one mapping tool well.
+
+</Stop>
+<Stop icon="Map" color="pink" who="Planning degree" steps={['B.Plan after Class 12 with Maths', 'Admission often uses a planning paper in JEE Main', 'Or a Master’s after another degree']}>
+
+Graduates in architecture, civil engineering, geography and economics often take the Master's in planning. The Schools of Planning and Architecture are the best-known places.
+
+</Stop>
+<Stop icon="Laptop" color="sky" who="From computing or geography" steps={['GIS, data and transport models', 'Practise with free city data and QGIS', 'Work with city labs, NGOs or consultants']}>
+
+Pick one question, such as which bus stops have no shade, and answer it for one ward.
+
+</Stop>
+<Stop icon="TriangleAlert" color="yellow" who="Watch out for" steps={['Site jobs with no safety gear or contract', 'Degrees named “smart city” with no lab or field work', 'Paying for a municipal job']} warn>
+
+Ask to see the contract and the insurance before you join a site. Government jobs are filled by open notice.
+
+</Stop>
+</Route>
+
+## Private firm or government?
+
+Private work pays for speed and moves you between cities. Government posts are steadier, and you live with the results of your choices. Many people do one and then the other. Both need someone who refuses to sign off bad work, and that takes courage.
+
+## What the data says about pay
+
+<DataSnapshot fieldId="engineering" topic="cities and infrastructure" />
+
+The figure covers all engineering. We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="smart-cities-urban-tech" label="Is city building right for you?" />
+
+## See the careers up close
+
+- <a href={appLink('/careers/science/civil-engineer', 'sector', 'smart-cities-urban-tech')}>Civil Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/architect', 'sector', 'smart-cities-urban-tech')}>Architect on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/environmental-scientist', 'sector', 'smart-cities-urban-tech')}>Environmental Scientist on paramai.in</a>: the career page
+- <a href={appLink('/careers/arts/civil-servant', 'sector', 'smart-cities-urban-tech')}>Civil Servant on paramai.in</a>: the career page
+
+## Official sources and further reading
+
+- **National policy:** [Ministry of Housing and Urban Affairs](https://mohua.gov.in/)
+- **Planning education:** [SPA Delhi](https://spa.ac.in/)
+- **A classic:** *The Death and Life of Great American Cities* by Jane Jacobs
+
+## Related sectors
+
+- **[Real Estate & PropTech](/sectors/real-estate-proptech/)**: if buildings interest you more than streets
+- **[GovTech & Public Administration](/sectors/govtech-public-admin/)**: if you want to run the city
+- **[Automotive & Mobility](/sectors/automotive-mobility/)**: if the vehicles are your thing

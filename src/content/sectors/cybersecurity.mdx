@@ -1,36 +1,162 @@
 ---
 title: "Cybersecurity"
-description: "Offensive, defensive, and governance roles in an under-supplied field."
+description: "Cybersecurity careers in India: defending, testing and governance roles, legal ways to practise, and how students can start without breaking the law."
 sectorId: "S4"
 sectorSlug: "cybersecurity"
-heroTagline: "Offensive, defensive, and governance roles in an under-supplied field."
+heroTagline: "Think like a thief. Work for the house."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "technology"
+takeaways:
+  - "Most security people defend and investigate. Only some of them test by breaking in."
+  - "Testing a system without written permission is a crime, even if you mean well."
+  - "Networks, Linux and clear writing matter more than a pile of certificates."
+  - "Commerce and law students have a place here too, in risk and compliance."
 tags: ["sector", "cybersecurity"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## Beyond the hoodie
 
-> **TODO:** Write 2-3 paragraphs on what cybersecurity actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+Films show a lone hacker in a dark room. Real security work looks more like a careful team reading logs, asking awkward questions and explaining risk to busy managers.
+
+<VisualCards>
+<VisualCard icon="ShieldCheck" color="violet" title="Defence and monitoring" short="Watch for attacks and act quickly." tag="Common entry">
+
+Analysts in a security operations centre (SOC) check alerts all day. Many teams work in shifts, nights included.
+
+</VisualCard>
+<VisualCard icon="Bug" color="green" title="Penetration testing" short="Break in with permission, then explain how.">
+
+Testers find the weak door before a thief does. Half of the job is writing a clear report.
+
+</VisualCard>
+<VisualCard icon="Code" color="pink" title="Application security" short="Help programmers write safer code.">
+
+It suits people who like coding and also like finding flaws in it.
+
+</VisualCard>
+<VisualCard icon="Search" color="yellow" title="Investigation and forensics" short="Work out what happened and prove it.">
+
+Police units, banks and consulting firms need people who can handle digital evidence properly.
+
+</VisualCard>
+<VisualCard icon="Scale" color="sky" title="Risk and compliance" short="Rules, audits and honest answers.">
+
+This team checks that a company does what it promised with people's data. Commerce, law and management graduates do well.
+
+</VisualCard>
+<VisualCard icon="KeyRound" color="orange" title="Identity and cloud security" short="Decide who may open which door.">
+
+Many real break-ins begin with a stolen password. This work is quiet, and it stops a lot.
+
+</VisualCard>
+</VisualCards>
+
+## Where the legal line is
+
+India's Information Technology Act punishes getting into someone's system without permission. "I was only checking" is not a defence, and neither is "I am a student". That includes your school's website and your neighbour's Wi-Fi.
+
+You can still practise as much as you like. Use your own machines, or sites built for training such as TryHackMe, Hack The Box and OverTheWire. Companies with a bug bounty page say in writing what you may test. Stay inside it.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="Eye" color="pink" title="Notices what is odd" short="One wrong letter in an email address jumps out.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+High **Precision** and a healthy doubt.
 
-<AssessmentCTA sectorSlug="cybersecurity" />
+</VisualCard>
+<VisualCard icon="Puzzle" color="yellow" title="Sticks with a puzzle" short="You are still thinking about it at dinner.">
 
-## Further reading
+High **Analytical** drive.
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+</VisualCard>
+<VisualCard icon="Lock" color="sky" title="Can keep a secret" short="People tell you things for a reason.">
+
+Honesty is the entry ticket. High **Structure** helps you follow evidence rules.
+
+</VisualCard>
+<VisualCard icon="MessageSquare" color="orange" title="Explains without scaring" short="You can tell a parent why that link is a trap.">
+
+Good **Social** skill. Security fails when nobody understands it.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms, defence and forensics are **Investigative-Conventional**, testing is **Investigative-Realistic**, and compliance is **Conventional-Enterprising**.
+
+## Realistic entry paths
+
+<Route>
+<Stop icon="School" color="orange" who="Class 9–12: get the basics" steps={['Learn how networks and websites work', 'Try beginner puzzles on a training site', 'Protect your family’s phones and accounts']}>
+
+Turning on two-step login for everyone at home is real security work. Do that first.
+
+</Stop>
+<Stop icon="GraduationCap" color="green" who="A computing degree" steps={['Computer science, IT, electronics or BCA', 'A cybersecurity branch is fine but not needed', 'Join capture-the-flag contests']}>
+
+A strong general degree with good projects beats a weak special one.
+
+</Stop>
+<Stop icon="Headset" color="pink" who="From IT support or networks" steps={['You already know how things break', 'Learn to read logs', 'Apply for SOC analyst roles']}>
+
+This road is common and underrated.
+
+</Stop>
+<Stop icon="Scale" color="sky" who="From commerce, law or audit" steps={['Learn data protection rules and standards such as ISO 27001', 'Take part in an IT audit', 'Write clearly']}>
+
+India's Digital Personal Data Protection Act is creating more of this work.
+
+</Stop>
+<Stop icon="Landmark" color="violet" who="Government and police" steps={['Posts come through NIC, CERT-In, state police and other notices', 'Forensic science degrees help for labs', 'Check each notice']}>
+
+A clean record matters. So does patience with the process.
+
+</Stop>
+<Stop icon="TriangleAlert" color="yellow" who="Watch out for" steps={['“Become an ethical hacker in 30 days”', 'Telegram groups that offer hacking work', 'Costly exams before you know the basics']} warn>
+
+If someone wants you to "recover" an Instagram account or lend your bank account, you are being pulled into a crime. Say no and tell an adult.
+
+</Stop>
+</Route>
+
+## If you or your family are cheated online
+
+Call the national cybercrime helpline on **[1930](tel:1930)** at once, or report at [cybercrime.gov.in](https://cybercrime.gov.in/). The first hours matter most when money has moved.
+
+## What the data says about pay
+
+<DataSnapshot fieldId="technology" topic="cybersecurity" />
+
+We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="cybersecurity" label="Is cybersecurity right for you?" />
+
+## See the careers up close
+
+- <a href={appLink('/careers/science/cybersecurity-analyst', 'sector', 'cybersecurity')}>Cybersecurity Analyst on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/software-engineer', 'sector', 'cybersecurity')}>Software Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/arts/lawyer', 'sector', 'cybersecurity')}>Lawyer on paramai.in</a>: the career page
+
+## Official sources and further reading
+
+- **India's response team:** [CERT-In](https://www.cert-in.org.in/), which publishes warnings and advice
+- **Web safety basics:** the [OWASP Top Ten](https://owasp.org/www-project-top-ten/)
+- **A true story:** *The Cuckoo's Egg* by Clifford Stoll
+
+## Related sectors
+
+- **[Cloud & DevOps](/sectors/cloud-devops/)**: if you prefer keeping systems running
+- **[Law, Legal Tech & Compliance](/sectors/legal-tech-compliance/)**: if the rules interest you most
+- **[Defence Tech](/sectors/defence-tech/)**: if you want to protect the country's networks

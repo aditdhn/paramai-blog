@@ -1,36 +1,160 @@
 ---
 title: "Automotive & Mobility"
-description: "EVs, autonomy, and the future of how India moves."
+description: "Careers in cars, two-wheelers, EVs, batteries and transport in India, from service technician to vehicle engineer and mobility planner."
 sectorId: "S35"
 sectorSlug: "automotive-mobility"
-heroTagline: "EVs, autonomy, and the future of how India moves."
+heroTagline: "Build it, power it, keep it moving."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "engineering"
+takeaways:
+  - "Electric vehicles change the skills needed. Batteries, electronics and software now matter as much as engines."
+  - "Service and repair is a career too, and it is moving to high-voltage work."
+  - "A love of cars is a start. The job is testing, measuring and fixing."
+  - "Self-driving cars get the headlines. Most jobs are in ordinary vehicles, parts and service."
 tags: ["sector", "automotive-mobility"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## Who makes India move
 
-> **TODO:** Write 2-3 paragraphs on what automotive & mobility actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+India runs on scooters, buses, trucks, tractors and three-wheelers as much as on cars. Behind each one are the vehicle maker, hundreds of parts suppliers, dealers, and the workshop near your house.
+
+<VisualCards>
+<VisualCard icon="Car" color="green" title="Vehicle design and testing" short="Make it safe, light and strong." tag="Classic route">
+
+Engineers design bodies, brakes and suspension, then test them until something breaks. Testing takes more time than designing.
+
+</VisualCard>
+<VisualCard icon="BatteryCharging" color="pink" title="Electric vehicles" short="Batteries, motors and the parts that control them.">
+
+Heat, range and safety are the hard problems. Electrical, electronics, mechanical and chemical engineers all work here.
+
+</VisualCard>
+<VisualCard icon="Cpu" color="yellow" title="Vehicle software" short="Code that runs inside the car.">
+
+Modern vehicles have many small computers. This "embedded" work must be right the first time, because lives depend on it.
+
+</VisualCard>
+<VisualCard icon="Wrench" color="sky" title="Service and repair" short="Find the fault and get the customer home.">
+
+Technicians now need to read data from the vehicle and work safely around high voltage.
+
+</VisualCard>
+<VisualCard icon="PlugZap" color="orange" title="Charging and energy" short="Put chargers where people need them.">
+
+The work covers sites, wiring, billing and upkeep. It sits between transport and electricity.
+
+</VisualCard>
+<VisualCard icon="Route" color="violet" title="Fleets and planning" short="Move people and goods with less waste.">
+
+Bus agencies, cab and delivery firms and city planners use data to decide routes, timing and safety.
+
+</VisualCard>
+</VisualCards>
+
+## Petrol today, electric tomorrow?
+
+Both, for a long time. Millions of petrol and diesel vehicles will need care for years, while new models go electric at different speeds. A student who understands basic mechanics **and** basic electronics is safe either way.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="Gauge" color="yellow" title="Loves machines that move" short="You can tell a bike by its sound.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+Strong **Technical** interest. It should survive a dirty workshop.
 
-<AssessmentCTA sectorSlug="automotive-mobility" />
+</VisualCard>
+<VisualCard icon="Search" color="sky" title="Patient with faults" short="You try one thing at a time.">
 
-## Further reading
+High **Analytical**. Changing five parts at once teaches you nothing.
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+</VisualCard>
+<VisualCard icon="ShieldCheck" color="orange" title="Serious about safety" short="“Probably fine” is not enough for you.">
+
+High **Precision**. Brakes and batteries do not forgive.
+
+</VisualCard>
+<VisualCard icon="Users" color="violet" title="Works in big teams" short="One vehicle, thousands of people.">
+
+Good **Social** skill and respect for **Structure**.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms, engineering here is **Realistic-Investigative**, service is **Realistic-Social**, and fleet work is **Enterprising-Conventional**.
+
+## Realistic entry paths
+
+<Route>
+<Stop icon="School" color="green" who="Class 9–12: get your hands on it" steps={['Help at a trusted workshop', 'Learn a little electronics', 'Keep Maths and Physics for engineering']}>
+
+Watch how a good mechanic listens before opening anything. Do not ride or drive before you have a licence.
+
+</Stop>
+<Stop icon="Wrench" color="pink" who="ITI in a motor trade" steps={['Motor vehicle and electric vehicle mechanic trades exist', 'Entry is after Class 10 for most', 'Follow with an apprenticeship at a dealer or plant']}>
+
+Ask which ITIs near you offer the electric vehicle trade, because not all do.
+
+</Stop>
+<Stop icon="BookOpen" color="sky" who="Diploma in automobile or mechanical" steps={['Three years after Class 10', 'Leads to service, testing or production jobs', 'Can continue to a B.Tech']}>
+
+Dealers and parts makers hire diploma holders in large numbers through campus drives.
+
+</Stop>
+<Stop icon="GraduationCap" color="violet" who="Engineering degree" steps={['Mechanical, electrical, electronics, automobile or computer', 'Join a student vehicle team', 'GATE for a Master’s at an IIT or NIT']}>
+
+A general branch keeps more doors open than a narrow "EV" degree. Baja and Formula Student teams teach you to build, spend and argue like a real project.
+
+</Stop>
+<Stop icon="Code" color="orange" who="From software" steps={['Learn C or C++ and how hardware talks', 'Try a small microcontroller project', 'Look at parts suppliers as well as car brands']}>
+
+Suppliers and engineering service firms hire more freshers for this work than the famous car brands do.
+
+</Stop>
+<Stop icon="TriangleAlert" color="yellow" who="Watch out for" steps={['Short “EV expert” courses with no vehicle', 'Opening up a battery pack at home', 'Dealership schemes that ask for large deposits']} warn>
+
+High-voltage packs can burn or kill. Learn on them only with a trained person and the right gear.
+
+</Stop>
+</Route>
+
+## Questions to ask a college
+
+Is there a working vehicle or battery lab? How many hours do students spend in it? What did the last vehicle team build? Good answers are specific and quick.
+
+## What the data says about pay
+
+<DataSnapshot fieldId="engineering" topic="vehicles and mobility" />
+
+The figure covers all engineering. We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="automotive-mobility" label="Is automotive right for you?" />
+
+## See the careers up close
+
+- <a href={appLink('/careers/science/mechanical-engineer', 'sector', 'automotive-mobility')}>Mechanical Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/electrical-engineer', 'sector', 'automotive-mobility')}>Electrical Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/robotics-engineer', 'sector', 'automotive-mobility')}>Robotics Engineer on paramai.in</a>: the career page
+
+## Official sources and further reading
+
+- **Trades list:** [Directorate General of Training](https://dgt.gov.in/en)
+- **Vehicle testing in India:** [ARAI](https://www.araiindia.com/), the Automotive Research Association of India
+- **Student competitions:** look up Baja SAEINDIA and Formula Bharat
+
+## Related sectors
+
+- **[Advanced Manufacturing](/sectors/advanced-manufacturing/)**: if how it is built interests you more
+- **[Renewable Energy](/sectors/renewable-energy/)**: if you care where the electricity comes from
+- **[Smart Cities & Urban Tech](/sectors/smart-cities-urban-tech/)**: if traffic itself is the puzzle

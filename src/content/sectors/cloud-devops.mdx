@@ -1,36 +1,159 @@
 ---
 title: "Cloud & DevOps"
-description: "Platform engineers, SREs, and the people keeping modern software running."
+description: "Cloud, DevOps and site reliability careers in India: what the work is, how beginners get in, and which skills to learn before any certificate."
 sectorId: "S3"
 sectorSlug: "cloud-devops"
-heroTagline: "Platform engineers, SREs, and the people keeping modern software running."
+heroTagline: "Keep the apps everyone needs awake."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "technology"
+takeaways:
+  - "This is the team that keeps apps running when millions of people press the button."
+  - "It is hard to enter as a first job. Many people come from support, testing or coding."
+  - "Learn Linux, networks and one scripting language before chasing certificates."
+  - "Some roles are “on call”, so a phone may ring at night. Ask about it."
 tags: ["sector", "cloud-devops"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## What is the cloud, really?
 
-> **TODO:** Write 2-3 paragraphs on what cloud & devops actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+The cloud is somebody else's computers, in a guarded building, rented by the hour. When you book a train or pay by phone, your request lands on machines like these. People in this field set them up, keep them safe and stop small faults from becoming big ones.
+
+<VisualCards>
+<VisualCard icon="Cloud" color="orange" title="Cloud engineering" short="Set up the computers, storage and networks." tag="Common entry">
+
+Engineers write code that builds servers, so the same setup can be made again without mistakes. The big platforms are AWS, Azure and Google Cloud.
+
+</VisualCard>
+<VisualCard icon="Workflow" color="violet" title="DevOps" short="Get new code to users without breaking things.">
+
+DevOps people build the path from a programmer's laptop to the live app, with tests along the way.
+
+</VisualCard>
+<VisualCard icon="Activity" color="green" title="Site reliability" short="Watch, measure and fix before users notice.">
+
+SREs decide what "working well" means in numbers. After a failure they write down what happened, with no blame.
+
+</VisualCard>
+<VisualCard icon="Layers" color="pink" title="Platform teams" short="Build the tools other programmers use.">
+
+Good platform teams are quiet. Everyone else simply works faster.
+
+</VisualCard>
+<VisualCard icon="Database" color="yellow" title="Databases and storage" short="Keep data safe, quick and backed up.">
+
+A backup nobody has tested is only a hope. This job turns hope into proof.
+
+</VisualCard>
+<VisualCard icon="Headset" color="sky" title="Cloud support" short="Help customers who are stuck.">
+
+Support is a proper way in. You see a hundred real problems in a few months.
+
+</VisualCard>
+</VisualCards>
+
+## Why freshers find it hard
+
+Companies do not like handing the live system to someone who has never seen one break. So "DevOps fresher" jobs are few. That is no reason to give up. Aim at the job next door, such as support, testing, system administration or backend coding, and move across within a year or two.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="Bug" color="green" title="Enjoys a mystery" short="“It worked yesterday” makes you curious.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+High **Analytical**. You follow clues in order.
 
-<AssessmentCTA sectorSlug="cloud-devops" />
+</VisualCard>
+<VisualCard icon="LifeBuoy" color="pink" title="Calm in trouble" short="You think first and shout later.">
 
-## Further reading
+High **Resilience**. Outages are stressful and very public.
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+</VisualCard>
+<VisualCard icon="Repeat" color="yellow" title="Hates doing it twice" short="You would rather write a script.">
+
+Strong **Technical** habit. Good laziness is useful here.
+
+</VisualCard>
+<VisualCard icon="ClipboardCheck" color="sky" title="Writes things down" short="Your notes help the next person.">
+
+High **Structure**. Clear notes save teams at 3 a.m.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms this is **Investigative-Conventional** work with a **Realistic** side.
+
+## Realistic entry paths
+
+<Route>
+<Stop icon="School" color="violet" who="Class 9–12: play safely" steps={['Install Linux on an old computer', 'Learn how a website reaches your phone', 'Any stream, though Maths helps for engineering']}>
+
+Break your own machine and repair it. That is the job in miniature.
+
+</Stop>
+<Stop icon="GraduationCap" color="orange" who="A computing degree" steps={['B.Tech, BCA or B.Sc in computing or IT', 'Take networks and operating systems seriously', 'Run one small project on a free tier']}>
+
+Set a spending limit first. Students have been surprised by cloud bills.
+
+</Stop>
+<Stop icon="Headset" color="green" who="From support or testing" steps={['Volunteer for the night the release goes out', 'Automate one boring task', 'Show the result to the team you want to join']}>
+
+This is one of the most common ways in. Your manager already trusts you, and that counts.
+
+</Stop>
+<Stop icon="Server" color="pink" who="From diploma or ITI in IT" steps={['Hardware, networking and data-centre jobs', 'Add Linux and scripting', 'Move up from hands-on work']}>
+
+Data centres need people on site to handle power, cooling and cables.
+
+</Stop>
+<Stop icon="BadgeCheck" color="sky" who="Certificates, in the right order" steps={['First the basics, then one beginner cloud exam', 'Build something with what you learned', 'Stop at one or two']}>
+
+A certificate helps your CV get read. In the interview you will still be asked what you built.
+
+</Stop>
+<Stop icon="TriangleAlert" color="yellow" who="Watch out for" steps={['“Job guaranteed” DevOps courses for freshers', 'Fake experience letters', 'Leaving passwords or keys in public code']} warn>
+
+Some training shops tell students to claim three years of experience. Companies check, and it can cost you the job and your name.
+
+</Stop>
+</Route>
+
+## A small plan for this month
+
+Week one, learn ten Linux commands. Week two, put a simple page on a server. Week three, make it update by itself when you change the code. Week four, break it on purpose and write half a page on how you fixed it. If you enjoyed week four, keep going.
+
+## What the data says about pay
+
+<DataSnapshot fieldId="technology" topic="cloud and DevOps" />
+
+We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="cloud-devops" label="Is cloud and DevOps right for you?" />
+
+## See the careers up close
+
+- <a href={appLink('/careers/science/software-engineer', 'sector', 'cloud-devops')}>Software Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/cybersecurity-analyst', 'sector', 'cloud-devops')}>Cybersecurity Analyst on paramai.in</a>: the career page
+
+## Learn more
+
+- **Free book:** [Site Reliability Engineering](https://sre.google/books/) by Google engineers
+- **A story about the work:** *The Phoenix Project* by Gene Kim and co-authors
+- **Free Indian courses:** [NPTEL](https://nptel.ac.in/) on networks and operating systems
+
+## Related sectors
+
+- **[Software Engineering](/sectors/software-engineering/)**: if you want to build the app itself
+- **[Cybersecurity](/sectors/cybersecurity/)**: if guarding systems appeals more
+- **[AI & Machine Learning](/sectors/ai-ml/)**: if you want to run the machines behind AI

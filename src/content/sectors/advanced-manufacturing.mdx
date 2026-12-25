@@ -1,36 +1,162 @@
 ---
 title: "Advanced Manufacturing"
-description: "Robotics, additive manufacturing, and the factory of the future."
+description: "Manufacturing careers in India: production, robotics, quality, CNC and electronics assembly, with routes from ITI, diploma and engineering."
 sectorId: "S12"
 sectorSlug: "advanced-manufacturing"
-heroTagline: "Robotics, additive manufacturing, and the factory of the future."
+heroTagline: "Turn a drawing into ten thousand perfect parts."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "engineering"
+takeaways:
+  - "Factories need technicians, engineers, planners and quality people, so there are several ways in."
+  - "A diploma or ITI with good machine skills is a real start. A B.Tech is one road among a few."
+  - "Shift work and heat are part of many jobs. Visit a plant before you decide."
+  - "Learn one thing deeply, such as CNC, robots or quality, and then widen."
 tags: ["sector", "advanced-manufacturing"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## What happens inside a modern factory
 
-> **TODO:** Write 2-3 paragraphs on what advanced manufacturing actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+Pick up a phone or a scooter key. Someone decided how it would be made, in what order, on which machine, and how to catch the one bad piece in a thousand. That is manufacturing. "Advanced" simply means more of it is measured by sensors and moved by robots.
+
+<VisualCards>
+<VisualCard icon="Factory" color="violet" title="Production" short="Keep the line running safely and on time." tag="The heart of it">
+
+Production engineers and supervisors plan shifts, solve stoppages and look after people. You are on your feet a lot.
+
+</VisualCard>
+<VisualCard icon="Bot" color="green" title="Robotics and automation" short="Set up machines that move, weld and pack.">
+
+Teams program robots and control systems (PLCs), then keep them working. Fault-finding is the daily skill.
+
+</VisualCard>
+<VisualCard icon="Cog" color="pink" title="CNC and tooling" short="Cut metal to a hair’s width.">
+
+Programmers and machinists turn a 3D model into a finished part. Tool and die makers build the moulds everything else depends on.
+
+</VisualCard>
+<VisualCard icon="Layers" color="yellow" title="3D printing" short="Build parts layer by layer.">
+
+Used for samples, medical parts and aircraft pieces. It is a useful skill, though few people work on it full time.
+
+</VisualCard>
+<VisualCard icon="BadgeCheck" color="sky" title="Quality" short="Find out why the bad piece was bad.">
+
+Quality engineers measure, test and trace problems to their cause. Careful people do very well here.
+
+</VisualCard>
+<VisualCard icon="Microchip" color="orange" title="Electronics and chips" short="Clean rooms, tiny parts and strict rules.">
+
+Phone assembly is large in India, and chip packaging and fabrication plants are being set up. New plants take years, so check what is open today.
+
+</VisualCard>
+</VisualCards>
+
+## Desk engineer or floor engineer?
+
+Many graduates want a design job in an office. Fewer want the shop floor, and that is where most engineers learn how things are really made. Two years on the floor makes a better designer.
+
+If noise, heat and night shifts would make you miserable, say so early. Planning, design and software for factories are open to you too.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="Settings" color="pink" title="Wants to know how it works" short="You open the toy to see inside.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+High **Technical** interest in real objects.
 
-<AssessmentCTA sectorSlug="advanced-manufacturing" />
+</VisualCard>
+<VisualCard icon="ListChecks" color="yellow" title="Likes a clear order" short="Step one, step two, no guessing.">
 
-## Further reading
+High **Structure**. Good factories run on routine.
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+</VisualCard>
+<VisualCard icon="Search" color="sky" title="Hunts the cause" short="You do not accept “it just broke”.">
+
+High **Analytical**. The first answer is often wrong.
+
+</VisualCard>
+<VisualCard icon="Users" color="orange" title="Respects every worker" short="You learn from the operator with 20 years on the machine.">
+
+Good **Leadership**. Young engineers who listen are trusted sooner.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms this is **Realistic-Investigative** work, with **Conventional** strong in quality and planning.
+
+## Realistic entry paths
+
+<Route>
+<Stop icon="School" color="orange" who="Class 9–12: test yourself" steps={['Build something with a motor or a kit', 'Keep Maths and Physics for engineering', 'Visit a workshop or factory open day']}>
+
+A school robotics club helps. So does repairing a bicycle properly.
+
+</Stop>
+<Stop icon="Wrench" color="green" who="ITI, then the shop floor" steps={['Trades such as fitter, machinist or electrician', 'Admission starts from age 14', 'Add an apprenticeship']}>
+
+Technicians with good CNC or robot maintenance skills are useful from the first week. Our Skilled Trades guide explains ITI and apprenticeship in full.
+
+</Stop>
+<Stop icon="BookOpen" color="pink" who="Diploma after Class 10" steps={['Three years at a polytechnic', 'Mechanical, electrical, electronics or tool-making', 'Can lead to the second year of a B.Tech']}>
+
+Tool rooms run by the central government also teach tool and die making. They are less famous than they should be.
+
+</Stop>
+<Stop icon="GraduationCap" color="sky" who="Engineering degree" steps={['Mechanical, production, electrical, electronics or mechatronics', 'JEE Main, state exams or a college test', 'Internship in a plant, not only a certificate']}>
+
+The branch matters less than what you can do. A student who has fixed a real machine stands out in an interview.
+
+</Stop>
+<Stop icon="LineChart" color="violet" who="Move in from another field" steps={['Data people work on machine downtime', 'Commerce graduates work in planning and purchase', 'Learn the shop-floor words first']}>
+
+Factories now collect a lot of data and often lack people who can use it well.
+
+</Stop>
+<Stop icon="TriangleAlert" color="yellow" who="Watch out for" steps={['Robotics courses with no robots', 'Job offers that ask for a deposit', 'Contract work with no written terms']} warn>
+
+Ask to see the lab running. Ask how many students share a machine. If you join through a contractor, get your wage, hours and safety gear in writing.
+
+</Stop>
+</Route>
+
+## Will robots take the jobs?
+
+Some of them, yes. Repeated lifting, simple welding and packing are the first to go. Setting up, repairing and improving the machines still needs people, and so does everything that goes wrong in a new way. Aim for the jobs where you solve problems.
+
+## What the data says about pay
+
+<DataSnapshot fieldId="engineering" topic="manufacturing" />
+
+The figure covers all engineering, not only factories. We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="advanced-manufacturing" label="Is manufacturing right for you?" />
+
+## See the careers up close
+
+- <a href={appLink('/careers/science/mechanical-engineer', 'sector', 'advanced-manufacturing')}>Mechanical Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/robotics-engineer', 'sector', 'advanced-manufacturing')}>Robotics Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/electrical-engineer', 'sector', 'advanced-manufacturing')}>Electrical Engineer on paramai.in</a>: the career page
+
+## Official sources and further reading
+
+- **Trades and training:** [Directorate General of Training](https://dgt.gov.in/en)
+- **Apprenticeships:** [apprenticeshipindia.gov.in](https://www.apprenticeshipindia.gov.in/)
+- **A good story about factories:** *The Goal* by Eliyahu Goldratt
+
+## Related sectors
+
+- **[Skilled Trades](/sectors/skilled-trades/)**: if you want to start with ITI
+- **[Automotive & Mobility](/sectors/automotive-mobility/)**: if vehicles are what you want to build
+- **[Chemicals, Materials & Nanotech](/sectors/chemicals-materials-nano/)**: if you care what the part is made of

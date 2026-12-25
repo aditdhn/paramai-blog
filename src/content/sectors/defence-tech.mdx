@@ -1,36 +1,162 @@
 ---
 title: "Defence Tech"
-description: "Dual-use technology, indigenous defence, and strategic industries."
+description: "Defence careers in India: engineers at DRDO, public and private companies, drones, and officer entry through NDA and CDS with 2027 rules."
 sectorId: "S23"
 sectorSlug: "defence-tech"
-heroTagline: "Dual-use technology, indigenous defence, and strategic industries."
+heroTagline: "Protect people, with skill and with rules."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "defence_security"
+takeaways:
+  - "There are two different careers here: wearing the uniform, and building what the uniform uses."
+  - "For NDA, any stream works for the Army. The Navy and Air Force need Physics, Chemistry and Maths."
+  - "Women can apply through NDA and through several other entries."
+  - "No agent can get you selected. Anyone who asks for money is cheating you."
 tags: ["sector", "defence-tech"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## Two roads with one name
 
-> **TODO:** Write 2-3 paragraphs on what defence tech actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+Defence technology means radars, ships, vehicles, drones, codes and medical kits. Engineers and scientists build them, mostly as civilians. Officers and soldiers use them, repair them and decide when they are needed. Many students mix the two up, so begin by asking which one you mean.
+
+<VisualCards>
+<VisualCard icon="Radar" color="sky" title="Research and design" short="Sensors, materials, missiles and electronics." tag="Civilian">
+
+DRDO is the main government research body. Its laboratories hire engineers and scientists.
+
+</VisualCard>
+<VisualCard icon="Factory" color="orange" title="Making equipment" short="Ships, aircraft, vehicles and communication sets.">
+
+Public-sector companies such as HAL and BEL do much of this, and private firms are doing more than before.
+
+</VisualCard>
+<VisualCard icon="Drone" color="violet" title="Drones" short="Build them, fly them, or stop them.">
+
+Small companies are active here. The same skills serve farming, mapping and rescue work.
+
+</VisualCard>
+<VisualCard icon="Lock" color="green" title="Cyber and signals" short="Keep messages safe and systems running.">
+
+This needs strong computer science and a clean record.
+
+</VisualCard>
+<VisualCard icon="Anchor" color="pink" title="Technical officers" short="Lead people who keep machines ready." tag="In uniform">
+
+All three services have engineering branches, on ground, at sea and in the air.
+
+</VisualCard>
+<VisualCard icon="Medal" color="yellow" title="Officers and Agniveers" short="Lead or serve in the armed forces.">
+
+Officers enter through UPSC and other entries. Agniveers join for a fixed term of four years.
+
+</VisualCard>
+</VisualCards>
+
+## A question worth sitting with
+
+This work is meant to protect people, and some of it can also harm them. Different families feel differently about that, and all of them deserve respect. Think about which kinds of work you would be proud of. Rescue, mine clearing, border safety and medical support are part of defence too.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="ShieldCheck" color="violet" title="Steady under pressure" short="You get quieter when things get loud.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+High **Resilience**. It is tested on purpose.
 
-<AssessmentCTA sectorSlug="defence-tech" />
+</VisualCard>
+<VisualCard icon="ListChecks" color="green" title="Respects rules" short="You can follow an order and ask good questions later.">
 
-## Further reading
+High **Structure**. Secrecy and safety both depend on it.
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+</VisualCard>
+<VisualCard icon="Users" color="pink" title="Looks after the group" short="You wait for the slowest person on the trek.">
+
+High **Leadership**. Selection boards look for this kind.
+
+</VisualCard>
+<VisualCard icon="Cpu" color="yellow" title="Strong technical base" short="You want to know how the radar sees.">
+
+High **Technical** ability for the engineering side.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms, uniformed service is often **Realistic-Enterprising**, and defence research **Investigative-Realistic**.
+
+## Realistic entry paths
+
+The NDA and CDS rules come from UPSC's notices for the first 2027 exams. Birth dates move with every notice.
+
+<Route>
+<Stop icon="School" color="sky" who="After Class 12: NDA" steps={['Written exam by UPSC, then the SSB interview and a medical', 'Army wing takes any stream', 'Air Force and Navy need Physics, Chemistry and Maths']}>
+
+For the first 2027 exam, candidates had to be unmarried and born between 1 July 2008 and 1 July 2011. Both boys and girls could apply. Class 12 students can sit the exam and prove their pass later.
+
+</Stop>
+<Stop icon="GraduationCap" color="violet" who="After a degree: CDS" steps={['UPSC holds the written exam', 'Any degree for the Army', 'Navy needs engineering or B.Sc with Physics', 'Air Force needs Physics and Maths in Class 12']}>
+
+Age limits differ by academy, and most entries want unmarried candidates. Women can apply through the Officers' Training Academy entry. The Air Force also runs its own test, AFCAT.
+
+</Stop>
+<Stop icon="Cog" color="orange" who="Engineer in a lab or company" steps={['B.Tech in electronics, mechanical, computer or aerospace', 'Many posts use GATE scores', 'Private firms hire directly']}>
+
+DRDO, HAL and BEL each publish their own notices. Read the marks and age rules for the exact post.
+
+</Stop>
+<Stop icon="Medal" color="green" who="Agniveer after Class 10 or 12" steps={['Four-year term for soldiers, sailors and air warriors', 'Up to a quarter are kept in regular service', 'Rules were changed in late 2026']}>
+
+News reports say the government has approved a further two-year term and a second chance at regular service for the others. Read the official notice for your year before you decide, because pay, age and terms are being updated. Plan for life after four years from day one.
+
+</Stop>
+<Stop icon="Drone" color="pink" who="Drone pilot or maker" steps={['Train at an organisation authorised by DGCA', 'Learn repair and mapping, not only flying', 'Check the rules on the Digital Sky site']}>
+
+You will generally need to be 18 with a Class 10 pass. Flying is the easy part. Clients pay for a finished map, a sprayed field or a checked tower.
+
+</Stop>
+<Stop icon="TriangleAlert" color="yellow" who="Cheats to avoid" steps={['Agents who promise SSB or rally selection', 'Fake “DRDO internships” with a fee', 'Coaching that guarantees a rank']} warn>
+
+Selection is free of any payment to a person. Report anyone who claims to have a contact inside. A forged certificate can end a career before it starts.
+
+</Stop>
+</Route>
+
+## For families
+
+Uniformed life means moves, distance and risk. It also brings housing, health care and a close community. Talk to a serving or retired family if you can, and ask about the hard parts. And keep a second plan ready. Most NDA applicants are not selected, and that says nothing about their worth.
+
+## What the data says about pay
+
+<DataSnapshot fieldId="defence_security" topic="defence work" />
+
+In this data the field is mostly guards and constables. Officers and engineers follow different pay scales, so please do not read the figure as an officer's salary. We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="defence-tech" label="Is defence right for you?" />
+
+## See the careers up close
+
+- <a href={appLink('/careers/arts/defence-officer', 'sector', 'defence-tech')}>Defence Officer on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/aerospace-engineer', 'sector', 'defence-tech')}>Aerospace Engineer on paramai.in</a>: the career page
+- <a href={appLink('/careers/arts/ips-officer', 'sector', 'defence-tech')}>IPS Officer on paramai.in</a>: the career page
+
+## Official sources and further reading
+
+- **NDA and CDS:** [UPSC notice for NDA (I) 2027](https://www.upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf) and [CDS (I) 2027](https://www.upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf) (PDFs)
+- **Defence research:** [DRDO](https://www.drdo.gov.in/)
+- **Drones:** [Digital Sky](https://digitalsky.dgca.gov.in/)
+
+## Related sectors
+
+- **[Space Tech](/sectors/space-tech/)**: if you like the same engineering with a different aim
+- **[Cybersecurity](/sectors/cybersecurity/)**: if codes and networks interest you
+- **[GovTech & Public Administration](/sectors/govtech-public-admin/)**: if you want to serve in another way

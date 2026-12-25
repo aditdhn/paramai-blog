@@ -1,36 +1,164 @@
 ---
 title: "Quantum Technologies"
-description: "Quantum computing, sensing, and communications — a deep-tech frontier."
+description: "Quantum careers in India explained plainly: computing, communication and sensing, the National Quantum Mission, and the long study path."
 sectorId: "S11"
 sectorSlug: "quantum"
-heroTagline: "Quantum computing, sensing, and communications — a deep-tech frontier."
+heroTagline: "Strange Physics, slowly becoming useful."
 pubDate: 2026-04-09
+updatedDate: 2026-12-25
+dataField: "science_research"
+takeaways:
+  - "Quantum is mostly research today. Expect a Master’s, and often a PhD."
+  - "India has a National Quantum Mission with four research hubs."
+  - "Engineers matter too. Quantum labs need electronics, cooling, lasers and software."
+  - "Build a base in Physics, Maths or engineering that stands by itself."
 tags: ["sector", "quantum"]
-draft: true
+draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import { appLink } from '@/lib/links'
 
-## What this sector covers
+## Quantum, in plain words
 
-> **TODO:** Write 2-3 paragraphs on what quantum technologies actually involves
-> in India in 2026 — major sub-areas, typical employers, and how the sector is
-> changing. Keep it honest; skip the hype.
+Very small things, such as a single electron, do not behave like cricket balls. They can be in a mix of states, and two of them can be linked in ways that seem impossible. For a century we studied this. Now people are trying to use it.
+
+<VisualCards>
+<VisualCard icon="Cpu" color="green" title="Quantum computing" short="A new kind of computer for certain hard problems." tag="Most talked about">
+
+Today's machines are small and make many errors. They will not replace your laptop. They may one day help with chemistry, materials and some kinds of search.
+
+</VisualCard>
+<VisualCard icon="RadioTower" color="pink" title="Quantum communication" short="Send keys that show if someone listened in.">
+
+Teams work on fibre and satellite links. This is closer to real use than computing is.
+
+</VisualCard>
+<VisualCard icon="Crosshair" color="yellow" title="Sensing" short="Measure time, gravity and magnetism very finely.">
+
+Better clocks and sensors can help navigation, medicine and finding things underground.
+
+</VisualCard>
+<VisualCard icon="Gem" color="sky" title="Materials and devices" short="Make the tiny parts everything depends on.">
+
+Clean rooms, thin films and very low temperatures. Physicists and materials engineers share this work.
+
+</VisualCard>
+<VisualCard icon="Code" color="orange" title="Quantum software" short="Write and test the instructions.">
+
+It needs strong linear algebra as well as programming.
+
+</VisualCard>
+<VisualCard icon="Lock" color="violet" title="Safer codes" short="Protect data from future computers.">
+
+"Post-quantum" cryptography runs on normal computers. It is Maths and software work, and it has jobs outside the lab.
+
+</VisualCard>
+</VisualCards>
+
+## How much of this is hype?
+
+Some. You will see headlines that promise a revolution next year. Scientists in the field are more careful. The honest picture is good research, serious public money, a few young companies and a small number of jobs.
+
+A student who loves the Physics will be happy here whatever the headlines do. A student who is only chasing the headline may not be.
 
 ## Who thrives here
 
-> **TODO:** What personality profile (RIASEC + OCEAN) tends to fit this sector?
-> Pull language from ParamAI™’s trait model so the page ranks for assessment-
-> related queries.
+Using ParamAI™'s trait model, these are the traits we see as most relevant:
 
-## Entry paths
+<VisualCards cols={2}>
+<VisualCard icon="Sigma" color="yellow" title="Loves Maths for itself" short="You enjoy the proof, not only the answer.">
 
-> **TODO:** 3-4 realistic entry paths (degree routes, bootcamps, apprenticeships,
-> lateral moves). Link to the specific careers in ParamAI™’s knowledge bank.
+Very high **Analytical**. Linear algebra is the daily language.
 
-<AssessmentCTA sectorSlug="quantum" />
+</VisualCard>
+<VisualCard icon="Lightbulb" color="sky" title="Fine with being confused" short="“Nobody knows yet” excites you.">
 
-## Further reading
+High **Independence** and curiosity.
 
-> **TODO:** Link 2-3 authoritative external sources (reports, syllabi,
-> government programs).
+</VisualCard>
+<VisualCard icon="Hourglass" color="orange" title="Patient" short="You can spend a year on one experiment.">
+
+High **Resilience**. Labs move slowly.
+
+</VisualCard>
+<VisualCard icon="Wrench" color="violet" title="Or good with your hands" short="You like lasers, circuits and cold machines.">
+
+Strong **Technical** skill. Lab builders are hard to find.
+
+</VisualCard>
+</VisualCards>
+
+In RIASEC terms this is **Investigative** first, then **Realistic** in the lab.
+
+## Realistic entry paths
+
+<Route>
+<Stop icon="School" color="green" who="Class 11–12: Physics and Maths" steps={['Go deep, not only fast', 'Learn a little Python', 'Read one good book about the subject']}>
+
+Being good at Maths matters more now than any "quantum camp".
+
+</Stop>
+<Stop icon="Microscope" color="pink" who="Science degree" steps={['IISERs, NISER, IISc and universities', 'IISER and NISER hold their own entrance tests', 'Then a Master’s and a PhD']}>
+
+Entrance rules, including any age limit, are in each year's notice. Look there rather than on coaching sites.
+
+</Stop>
+<Stop icon="GraduationCap" color="sky" who="Engineering degree" steps={['Electronics, computer science, Engineering Physics or materials', 'Some colleges offer a minor in quantum technologies', 'GATE for a Master’s']}>
+
+AICTE and the National Quantum Mission published a model minor of 18 credits. Ask a college who teaches it and whether there is a lab, because the name alone means little.
+
+</Stop>
+<Stop icon="Code" color="violet" who="From software" steps={['Learn linear algebra again, properly', 'Try free tools such as Qiskit', 'Look at post-quantum security']}>
+
+You can test your interest at home without spending anything.
+
+</Stop>
+<Stop icon="BookOpen" color="orange" who="Research work" steps={['A summer project with a professor', 'Apply to the mission’s four hubs', 'Junior research posts after M.Sc or M.Tech']}>
+
+The hubs work on computing, communication, sensing and materials. Write a short email that shows you read the group's work.
+
+</Stop>
+<Stop icon="TriangleAlert" color="yellow" who="Watch out for" steps={['Costly “quantum certificates” for school students', 'Products with “quantum healing” on the label', 'A narrow degree with no strong base']} warn>
+
+Quantum bracelets and cures have nothing to do with this science. Do not spend family money on them.
+
+</Stop>
+</Route>
+
+## What if the field stays small?
+
+Then your base saves you. People trained in this kind of Physics, Maths and lab work also do well in data, chips, finance and teaching. Pick a first degree you would be glad to have even if quantum computers take thirty years.
+
+## What the data says about pay
+
+<DataSnapshot fieldId="science_research" topic="quantum research" />
+
+There is no figure for quantum jobs. This is the small science and research group, so treat it as a rough guide. We do not hold a sourced salary table for single roles, so we do not publish one here.
+
+<AssessmentCTA sectorSlug="quantum" label="Is quantum right for you?" />
+
+## See the careers up close
+
+- <a href={appLink('/careers/science/astrophysicist', 'sector', 'quantum')}>Astrophysicist on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/data-scientist', 'sector', 'quantum')}>Data Scientist on paramai.in</a>: the career page
+- <a href={appLink('/careers/science/electrical-engineer', 'sector', 'quantum')}>Electrical Engineer on paramai.in</a>: the career page
+
+We have no quantum page yet. These share parts of the training.
+
+## Official sources and further reading
+
+- **National Quantum Mission:** [Department of Science and Technology](https://dst.gov.in/national-quantum-mission-nqm)
+- **The model minor for engineers:** [AICTE and DST curriculum](https://dst.gov.in/sites/default/files/B.Tech_.pdf) (PDF)
+- **A friendly book:** *Six Easy Pieces* by Richard Feynman
+
+## Related sectors
+
+- **[AI & Machine Learning](/sectors/ai-ml/)**: if you like the Maths and want more jobs today
+- **[Space Tech](/sectors/space-tech/)**: if big Physics missions appeal to you
+- **[Chemicals, Materials & Nanotech](/sectors/chemicals-materials-nano/)**: if the materials interest you most
