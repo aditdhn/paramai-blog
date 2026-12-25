@@ -14,6 +14,11 @@ draft: false
 ---
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
+import RiasecHexagon from '@/components/RiasecHexagon.astro'
 
 The internet is full of "career tests" that give you an answer in 5 questions and a lot of fireworks. Many of them are personality quizzes dressed up as science. We built ParamAI™ because students in India deserve better than that — and because we got frustrated with watching smart 17-year-olds pick streams based on a BuzzFeed-grade result.
 
@@ -22,6 +27,8 @@ This post is an honest walkthrough of what actually happens when you take the Pa
 ## The two-model approach
 
 Most career tests use one of two psychometric frameworks. ParamAI™ uses both, on purpose.
+
+<RiasecHexagon />
 
 **RIASEC** (Holland's theory, 1959 onward) is the most widely-used career interest framework in the world. It categorises people and jobs along six dimensions: **Realistic** (hands-on work), **Investigative** (analytical/scientific), **Artistic** (creative/expressive), **Social** (helping/teaching), **Enterprising** (leading/persuading), and **Conventional** (structured/detail-oriented). It's good at matching your *interests* to *job activities*.
 
@@ -35,12 +42,30 @@ On top of these two, ParamAI™ runs a **10-trait vector model** (technical, ana
 
 ParamAI™'s full question bank has **388 diagnostic items**. If you answered all of them, the assessment would take two hours and be miserable.
 
-Instead, we use an **Adaptive Question Engine (AQE)** built on Item Response Theory — specifically the two-parameter logistic model (2PL) — with Bayesian trait estimation. In plain English:
+Instead, we use an **Adaptive Question Engine (AQE)** built on Item Response Theory — specifically the two-parameter logistic model (2PL) — with Bayesian trait estimation. Here is how it goes:
 
-1. You start with a small set of items that tell us roughly where you land on each trait.
-2. After every answer, we update a probability distribution over your trait values.
-3. We pick the *next* question to maximally reduce uncertainty about the trait we know least about.
-4. When the uncertainty falls below a confidence threshold, we stop.
+<VisualCards cols={2}>
+<VisualCard icon="MessageCircleQuestionMark" color="sky" title="1. A few first questions" short="We learn roughly where you stand.">
+
+You start with a small set of items that tell us roughly where you land on each trait.
+
+</VisualCard>
+<VisualCard icon="SlidersHorizontal" color="violet" title="2. Each answer updates your profile" short="We become more sure about each trait.">
+
+After every answer, we update a probability distribution over your trait values.
+
+</VisualCard>
+<VisualCard icon="Signpost" color="yellow" title="3. We pick the most useful next question" short="Your answers change what comes next.">
+
+We pick the *next* question to maximally reduce uncertainty about the trait we know least about.
+
+</VisualCard>
+<VisualCard icon="Flag" color="green" title="4. We stop when we are sure enough" short="So you never answer all 388.">
+
+When the uncertainty falls below a confidence threshold, we stop.
+
+</VisualCard>
+</VisualCards>
 
 In practice this means the assessment is much shorter than the full bank. Every question you answer changes which question you see next, so different people usually see different sequences.
 
@@ -50,11 +75,23 @@ This matters because the alternative — making everyone answer a fixed 60-quest
 
 Once the AQE is confident about your 10-trait vector, we run it through a three-stage career matching process:
 
-**Stage 1 — Ideal vector matching.** For each career in the calibrated set (the core group of well-understood roles), we have an ideal trait vector built from occupational research. We compute how close your vector is to each career's ideal, using a weighted cosine similarity.
+<VisualCards>
+<VisualCard icon="Target" color="orange" title="Compare" short="How close are you to each career’s ideal profile?">
 
-**Stage 2 — Knowledge bank expansion.** On top of the calibrated careers, we have additional career profiles drawn from a curated knowledge bank covering 41 sectors. Many of these are niche or emerging roles (think "prompt engineer", "climate risk analyst", "agritech field operations lead") that don't appear in traditional career libraries. We generate trait vectors for these dynamically from their sector and sub-sector profiles.
+**Ideal vector matching.** For each career in the calibrated set (the core group of well-understood roles), we have an ideal trait vector built from occupational research. We compute how close your vector is to each career's ideal, using a weighted cosine similarity.
 
-**Stage 3 — Diversity and cluster balancing.** A naive cosine-similarity match would give you 10 variants of "software engineer" if you're technical and conscientious. That's useless. We run a clustering algorithm that groups careers into families, then rerank so your top recommendations span several different families. You get breadth, not redundancy.
+</VisualCard>
+<VisualCard icon="Network" color="sky" title="Widen" short="Add newer and niche careers from 41 sectors.">
+
+**Knowledge bank expansion.** On top of the calibrated careers, we have additional career profiles drawn from a curated knowledge bank covering 41 sectors. Many of these are niche or emerging roles (think "prompt engineer", "climate risk analyst", "agritech field operations lead") that don't appear in traditional career libraries. We generate trait vectors for these dynamically from their sector and sub-sector profiles.
+
+</VisualCard>
+<VisualCard icon="Shuffle" color="green" title="Mix" short="Show different kinds of careers, not ten versions of one.">
+
+**Diversity and cluster balancing.** A naive cosine-similarity match would give you 10 variants of "software engineer" if you're technical and conscientious. That's useless. We run a clustering algorithm that groups careers into families, then rerank so your top recommendations span several different families. You get breadth, not redundancy.
+
+</VisualCard>
+</VisualCards>
 
 This is why the final report typically shows you careers you didn't even know existed. That's the point — the goal isn't to confirm what you already suspected, it's to surface options you'd never have found through school or family.
 
@@ -62,19 +99,55 @@ This is why the final report typically shows you careers you didn't even know ex
 
 Some things we could have added but chose not to:
 
-- **No "personality type" labels.** You are not an INTJ or an ENFP. Typed labels create an illusion of insight while discarding 90% of the underlying information. Four-letter type labels such as MBTI compress a lot of information into very little; we don't use them.
-- **No IQ scoring.** Cognitive ability matters for some careers, but we're not an IQ test and we don't pretend to be one. If you want an IQ assessment, take a real one from a trained psychologist.
-- **No gender-based or caste-based "adjustments".** Results are computed from your answers to the assessment. We don't use gender or caste to adjust them.
-- **No shaming.** If your results surprise you, that's information, not a verdict. You get to decide what to do with it.
+<VisualCards cols={2}>
+<VisualCard icon="Tag" color="orange" title="No personality type labels" short="You are more than four letters.">
+
+You are not an INTJ or an ENFP. Typed labels create an illusion of insight while discarding 90% of the underlying information. Four-letter type labels such as MBTI compress a lot of information into very little; we don't use them.
+
+</VisualCard>
+<VisualCard icon="Brain" color="violet" title="No IQ scoring" short="This is not an intelligence test.">
+
+Cognitive ability matters for some careers, but we're not an IQ test and we don't pretend to be one. If you want an IQ assessment, take a real one from a trained psychologist.
+
+</VisualCard>
+<VisualCard icon="Scale" color="green" title="No gender-based or caste-based adjustments" short="Only your answers count.">
+
+Results are computed from your answers to the assessment. We don't use gender or caste to adjust them.
+
+</VisualCard>
+<VisualCard icon="Smile" color="yellow" title="No shaming" short="A surprise is information, not a verdict.">
+
+If your results surprise you, that's information, not a verdict. You get to decide what to do with it.
+
+</VisualCard>
+</VisualCards>
 
 ## What we know we don't know
 
 Honest limitations of the current engine:
 
-1. **Self-report only.** We can only measure what you choose to tell us. If you answer strategically ("what would impress my parents?") instead of honestly, the results degrade. The AQE has some robustness to this but it can't read your mind.
-2. **Indian context, mostly.** The career library is calibrated for the Indian labour market. If you plan to work abroad, some of the recommendations (especially salary bands and entry paths) won't translate directly.
-3. **Age sensitivity.** Younger students' self-concept is still forming, so treat a result for a student under 13 as a starting point and plan to retake the assessment later.
-4. **Longitudinal drift.** Your trait vector in Class 10 is probably not identical to your trait vector at age 22. We recommend retaking the assessment at major transition points (end of school, middle of undergrad, first job change).
+<VisualCards cols={2}>
+<VisualCard icon="PenLine" color="sky" title="Self-report only" short="Honest answers give better results.">
+
+We can only measure what you choose to tell us. If you answer strategically ("what would impress my parents?") instead of honestly, the results degrade. The AQE has some robustness to this but it can't read your mind.
+
+</VisualCard>
+<VisualCard icon="MapPin" color="orange" title="Indian context, mostly" short="Built around jobs in India.">
+
+The career library is calibrated for the Indian labour market. If you plan to work abroad, some of the recommendations (especially salary bands and entry paths) won't translate directly.
+
+</VisualCard>
+<VisualCard icon="Sprout" color="green" title="Age sensitivity" short="Under 13? Treat it as a starting point.">
+
+Younger students' self-concept is still forming, so treat a result for a student under 13 as a starting point and plan to retake the assessment later.
+
+</VisualCard>
+<VisualCard icon="Hourglass" color="violet" title="Longitudinal drift" short="You change. Retake it at big moments.">
+
+Your trait vector in Class 10 is probably not identical to your trait vector at age 22. We recommend retaking the assessment at major transition points (end of school, middle of undergrad, first job change).
+
+</VisualCard>
+</VisualCards>
 
 If you're curious about any specific claim in this post — the item response theory, the matching algorithm, the 10-trait model — comment below and we'll write a follow-up. We want this site to be the place people go when they want to understand how the engine works, not just marketing copy.
 

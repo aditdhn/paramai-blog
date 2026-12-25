@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content'
-import Icon from '@/components/Icon.astro'
-import { contour } from '@/lib/contour'
+import Person from '@/components/Person.astro'
+import { COLORS } from '@/lib/people'
+import { postLook } from '@/lib/postLook'
 import { readingTime } from '@/lib/readingTime'
 interface Props {
   post: CollectionEntry<'posts'>
@@ -9,26 +10,13 @@ interface Props {
   as?: 'h2' | 'h3'
 }
 const { post: p, as: H = 'h3' } = Astro.props
-// Banner: the home map's contour lines, varied per post, with a topic icon.
-const icon = p.data.tags.includes('assessment') ? 'Radar' : p.data.tags.includes('parents') ? 'HeartHandshake' : 'BookOpen'
-const seed = [...p.id].reduce((n, c) => n + c.charCodeAt(0), 0) % 7
-const lines = Array.from({ length: 9 }, (_, i) => contour(150 + seed * 45, 70, (9 - i) * 30, seed))
-const when = (p.data.updatedDate ?? p.data.pubDate).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+const look = postLook(p.data.tags)
 ---
 
-<a href={`/posts/${p.id}/`} class="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink-200 bg-white shadow-soft transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-cozy dark:border-ink-700 dark:bg-ink-900">
-  <span class="relative block h-32 overflow-hidden bg-accent-100 dark:bg-accent-950">
-    <svg viewBox="0 0 600 140" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 h-full w-full" aria-hidden="true" focusable="false">
-      {lines.map((d) => <path d={d} class="fill-accent-300/20 stroke-accent-400/50 dark:fill-accent-700/20 dark:stroke-accent-600/60" stroke-width="1.25" />)}
-    </svg>
-    <span class="absolute bottom-5 left-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-brand-600 shadow-soft sm:left-7 dark:bg-ink-900 dark:text-brand-300"><Icon name={icon} class="h-7 w-7" /></span>
+<a href={`/posts/${p.id}/`} class="on-color group grid h-full grid-cols-[1.4fr_1fr] overflow-hidden rounded-[2rem]" style={`background:${COLORS[look.color]}`}>
+  <span class="flex flex-col p-6 sm:p-8">
+    <H class="text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{p.data.title}</H>
+    <span class="mt-auto pt-6 text-sm font-bold">{readingTime(p.body ?? '')}</span>
   </span>
-  <span class="flex flex-1 flex-col p-6 sm:p-7">
-    <H class="text-xl font-bold leading-snug group-hover:text-brand-600 dark:group-hover:text-brand-300">{p.data.title}</H>
-    <span class="mt-2 flex-1 text-ink-600 dark:text-ink-300">{p.data.description}</span>
-    <span class="mt-5 flex flex-wrap items-center justify-between gap-2 text-sm text-ink-600 dark:text-ink-300">
-      <span>{readingTime(p.body ?? '')} · {p.data.updatedDate ? 'Updated ' : ''}{when}</span>
-      <Icon name="ArrowRight" class="h-5 w-5 text-brand-600 transition-transform group-hover:translate-x-1 dark:text-brand-300" />
-    </span>
-  </span>
+  <span class="flex items-end justify-center pt-8"><Person id={look.people[0]} class="pop w-full max-w-[13rem]" /></span>
 </a>

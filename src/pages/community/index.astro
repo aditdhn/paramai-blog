@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageHero from '@/components/PageHero.astro'
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
 ---
 
@@ -7,11 +8,8 @@ import AssessmentCTA from '@/components/AssessmentCTA.astro'
   title="Community | ParamAI™ Blog"
   description="How the ParamAI™ Blog community works — who can join, what to post, and how we keep conversations safe."
 >
-  <section class="mx-auto max-w-3xl px-6 py-16">
-    <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-      Community
-    </p>
-    <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Share what you're learning.<br />Find people like you.</h1>
+  <PageHero color="sky" people={['artist', 'coder', 'junior']} title="Ask. Share. Find your people." text="Every guide and post has a public, moderated comments thread." />
+  <section class="mx-auto max-w-3xl px-6">
     <p class="mt-6 text-lg text-ink-600 dark:text-ink-300">
       Every post on this blog has a comments thread. That's our community for now — simple,
       public, and moderated. It's where students share what they're thinking, ask the

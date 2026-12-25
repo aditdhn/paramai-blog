@@ -1,0 +1,7 @@
+---
+// Grid for <VisualCard> children in guides and posts.
+interface Props { cols?: 2 | 3 }
+const { cols = 3 } = Astro.props
+---
+
+<div class:list={['not-prose my-8 grid gap-4 sm:grid-cols-2', cols === 3 && 'xl:grid-cols-3']}><slot /></div>

@@ -18,41 +18,96 @@ draft: false
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
 import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
 
 ## The five fintechs inside "fintech"
 
 People say "fintech" as if it's one sector. It's really five, and the personality fit is very different across them.
 
-**Payments.** UPI, cards, merchant acquiring, cross-border rails. Razorpay, PhonePe, Cashfree, Juspay. High-throughput engineering problems, regulatory-heavy, and extremely competitive on uptime. If you find the idea of "99.99% → 99.999% is 10x more work" genuinely interesting, this is your tribe.
+<VisualCards>
+<VisualCard icon="Smartphone" color="sky" title="Payments" short="Move money in seconds, without fail.">
 
-**Lending.** Consumer credit, SME loans, BNPL, supply chain finance. CRED, KreditBee, LendingKart, Axio. The work is half data science (underwriting models) and half product engineering (collections, KYC, disbursal). The tension between "approve more" and "default rate stays low" is the job.
+UPI, cards, merchant acquiring, cross-border rails. Razorpay, PhonePe, Cashfree, Juspay. High-throughput engineering problems, regulatory-heavy, and extremely competitive on uptime. If you find the idea of "99.99% → 99.999% is 10x more work" genuinely interesting, this is your tribe.
 
-**Wealth and investments.** Zerodha, Groww, Smallcase, INDMoney, Cube Wealth. Smaller teams, more design-conscious, longer product cycles. The user is usually a retail investor, which means you spend a lot of time simplifying things that are genuinely complicated.
+</VisualCard>
+<VisualCard icon="HandCoins" color="green" title="Lending" short="Decide who can borrow, and how much.">
 
-**Insurance.** Acko, Digit, Turtlemint, PolicyBazaar. The most underrated fintech sub-sector for engineers — insurers are building out their technical teams. The work is closer to data science than payments engineering.
+Consumer credit, SME loans, BNPL, supply chain finance. CRED, KreditBee, LendingKart, Axio. The work is half data science (underwriting models) and half product engineering (collections, KYC, disbursal). The tension between "approve more" and "default rate stays low" is the job.
 
-**Infrastructure and regtech.** Setu, M2P, Falcon, Hyperverge. You build the APIs the above four consume. Smaller, more technical teams.
+</VisualCard>
+<VisualCard icon="PiggyBank" color="pink" title="Wealth and investments" short="Make investing simple to understand.">
+
+Zerodha, Groww, Smallcase, INDMoney, Cube Wealth. Smaller teams, more design-conscious, longer product cycles. The user is usually a retail investor, which means you spend a lot of time simplifying things that are genuinely complicated.
+
+</VisualCard>
+<VisualCard icon="Umbrella" color="violet" title="Insurance" short="Put a price on risk.">
+
+Acko, Digit, Turtlemint, PolicyBazaar. The most underrated fintech sub-sector for engineers — insurers are building out their technical teams. The work is closer to data science than payments engineering.
+
+</VisualCard>
+<VisualCard icon="Plug" color="yellow" title="Infrastructure and regtech" short="Build the tools the other four run on.">
+
+Setu, M2P, Falcon, Hyperverge. You build the APIs the above four consume. Smaller, more technical teams.
+
+</VisualCard>
+</VisualCards>
 
 ## Who thrives in fintech
 
 Fintech rewards a very specific mix that's unusual for a tech sector:
 
-- **High Conscientiousness + high Stability** — you are handling money. Cavalier attitudes get caught in audits, and audits matter. Personalities that prefer "move fast and break things" are bad fits for lending and payments, though they can work in infrastructure.
-- **High Analytical** — almost every decision is a risk/return tradeoff. Intuition without numbers will lose you money.
-- **Moderate-to-high Social** — regulators, bank partners, compliance teams. Unlike pure tech companies, you cannot avoid talking to people outside engineering.
-- **High Precision** — a decimal point in the wrong place is not a funny story in fintech.
+<VisualCards cols={2}>
+<VisualCard icon="ShieldCheck" color="green" title="Careful and steady" short="You take care with other people’s money.">
+
+**High Conscientiousness and high Stability.** You are handling money. Cavalier attitudes get caught in audits, and audits matter. Personalities that prefer "move fast and break things" are bad fits for lending and payments, though they can work in infrastructure.
+
+</VisualCard>
+<VisualCard icon="Scale" color="violet" title="Analytical" short="You weigh risk against reward.">
+
+Almost every decision is a risk/return tradeoff. Intuition without numbers will lose you money.
+
+</VisualCard>
+<VisualCard icon="MessagesSquare" color="pink" title="Good with people" short="You can talk to banks and regulators.">
+
+**Moderate-to-high Social.** Expect to work with regulators, bank partners, compliance teams. Unlike pure tech companies, you cannot avoid talking to people outside engineering.
+
+</VisualCard>
+<VisualCard icon="Crosshair" color="yellow" title="Precise" short="You notice a decimal in the wrong place.">
+
+**High Precision.** A decimal point in the wrong place is not a funny story in fintech.
+
+</VisualCard>
+</VisualCards>
 
 RIASEC profile usually lands **Investigative-Conventional** for risk/underwriting roles and **Investigative-Enterprising** for product and growth roles. The "Conventional" component surprises people but it's real — regulatory work genuinely rewards rule-following temperament.
 
 ## Realistic entry paths
 
-**Engineering track.** CS or equivalent undergrad, strong software fundamentals, and a demonstrated interest in either (a) distributed systems (if you want payments) or (b) applied statistics (if you want underwriting). The best hiring signal is having built something money-adjacent — a toy trading bot, a personal budgeting app, or a contribution to an open-source lending library. Fintechs hire a lot from campus but the conversion rate is highest for students with portfolio projects in the domain.
+<Route>
+<Stop icon="CodeXml" color="violet" who="I like to code" steps={['Learn strong software basics', 'Build something about money, like a budget app']}>
 
-**Product/analyst track.** Any quantitative degree plus genuine curiosity about how financial products work. Read the RBI master directions for the product you care about — comfort with regulatory text is a strong signal to employers. Most product managers avoid the regulations and pay for it later.
+CS or equivalent undergrad, strong software fundamentals, and a demonstrated interest in either (a) distributed systems (if you want payments) or (b) applied statistics (if you want underwriting). The best hiring signal is having built something money-adjacent — a toy trading bot, a personal budgeting app, or a contribution to an open-source lending library. Fintechs hire a lot from campus but the conversion rate is highest for students with portfolio projects in the domain.
 
-**Risk/data science track.** Statistics, math, economics, or engineering with a statistics minor. The work is closer to "data scientist at a bank" than "data scientist at Flipkart" — the datasets are smaller but the consequences of being wrong are much larger.
+</Stop>
+<Stop icon="Lightbulb" color="yellow" who="I like products" steps={['Any degree with numbers', 'Read the RBI rules for one product you use']}>
 
-**Domain track.** If you're coming from finance, actuarial, or banking, your domain knowledge is valuable. The gap to bridge is technical — specifically SQL, some Python, and comfort reading API documentation. Don't try to become an engineer overnight; become the person on the team who can translate between finance and engineering.
+Any quantitative degree plus genuine curiosity about how financial products work. Read the RBI master directions for the product you care about — comfort with regulatory text is a strong signal to employers. Most product managers avoid the regulations and pay for it later.
+
+</Stop>
+<Stop icon="Calculator" color="sky" who="I like statistics" steps={['Study statistics, maths, economics or engineering', 'Learn how lenders judge risk']}>
+
+Statistics, math, economics, or engineering with a statistics minor. The work is closer to "data scientist at a bank" than "data scientist at Flipkart" — the datasets are smaller but the consequences of being wrong are much larger.
+
+</Stop>
+<Stop icon="Landmark" color="green" who="I already know finance" steps={['Add SQL and some Python', 'Be the person who translates between finance and tech']}>
+
+If you're coming from finance, actuarial, or banking, your domain knowledge is valuable. The gap to bridge is technical — specifically SQL, some Python, and comfort reading API documentation. Don't try to become an engineer overnight; become the person on the team who can translate between finance and engineering.
+
+</Stop>
+</Route>
 
 ## What the data says about pay
 

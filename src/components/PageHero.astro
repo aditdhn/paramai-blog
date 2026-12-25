@@ -1,0 +1,27 @@
+---
+// Colour-block page header with one or more characters standing on its edge.
+import Person from '@/components/Person.astro'
+import { COLORS, type Color, type PersonId } from '@/lib/people'
+interface Props {
+  color: Color
+  people: PersonId[]
+  title: string
+  text?: string
+}
+const { color, people, title, text } = Astro.props
+---
+
+<section class="mx-auto max-w-6xl px-4 pt-4 sm:px-6 sm:pt-6">
+  <div class="on-color relative grid overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] md:grid-cols-[1.25fr_1fr]" style={`background:${COLORS[color]}`}>
+    <div class="relative z-10 min-w-0 p-7 sm:p-10 md:py-14">
+      <slot name="top" />
+      <h1 class="text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{title}</h1>
+      {text && <p class="mt-4 max-w-lg text-lg leading-7 sm:text-xl sm:leading-8">{text}</p>}
+      <slot />
+    </div>
+    <div class="relative flex items-end justify-center self-end px-4" aria-hidden="true">
+      <span class="absolute bottom-[-35%] left-1/2 aspect-square w-[95%] max-w-md -translate-x-1/2 rounded-full bg-white/35"></span>
+      {people.map((p, i) => <Person id={p} class:list={['relative', people.length === 1 ? 'w-48 sm:w-56 md:w-72' : 'w-[42%] max-w-[13rem]', i > 0 && '-ml-[8%]']} />)}
+    </div>
+  </div>
+</section>

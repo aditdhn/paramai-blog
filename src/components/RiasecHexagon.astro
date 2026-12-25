@@ -1,0 +1,32 @@
+---
+// The six RIASEC interest types on Holland's hexagon.
+import Icon from '@/components/Icon.astro'
+import { COLORS, type Color } from '@/lib/people'
+const T: [name: string, what: string, icon: string, color: Color][] = [
+  ['Realistic', 'Make and fix', 'Hammer', 'orange'],
+  ['Investigative', 'Work things out', 'Microscope', 'violet'],
+  ['Artistic', 'Create', 'Palette', 'sky'],
+  ['Social', 'Help and teach', 'HeartHandshake', 'pink'],
+  ['Enterprising', 'Lead and persuade', 'Megaphone', 'yellow'],
+  ['Conventional', 'Organise', 'ClipboardList', 'green'],
+]
+// Clockwise from upper left, R-I-A-S-E-C, so neighbours are similar types.
+const pos = [[30, 11], [70, 11], [86, 50], [70, 89], [30, 89], [14, 50]]
+---
+
+<figure class="not-prose my-8">
+  <div class="relative mx-auto aspect-square w-full sm:aspect-[10/9] max-w-xl">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 h-full w-full" aria-hidden="true"><polygon points={pos.map((p) => p.join(',')).join(' ')} class="fill-brand-100 stroke-brand-500 dark:fill-ink-900" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round" /></svg>
+    <p class="absolute left-1/2 top-1/2 w-2/5 -translate-x-1/2 -translate-y-1/2 text-center text-xl font-extrabold leading-tight sm:text-2xl">What do you like doing?</p>
+    <ul>
+      {T.map(([name, what, icon, color], i) => (
+        <li class="absolute flex w-28 -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center sm:w-36" style={`left:${pos[i][0]}%;top:${pos[i][1]}%`}>
+          <span class="on-color flex h-14 w-14 items-center justify-center rounded-full sm:h-20 sm:w-20" style={`background:${COLORS[color]}`}><Icon sticker name={icon} class="h-8 w-8 [stroke-width:1.5] sm:h-11 sm:w-11" /></span>
+          <span class="mt-1 rounded-full bg-cream px-2 text-sm font-extrabold sm:text-base dark:bg-ink-950">{name}</span>
+          <span class="rounded-full bg-cream px-2 text-xs sm:text-sm dark:bg-ink-950">{what}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <figcaption class="mt-12 text-center text-sm text-ink-600 dark:text-ink-300">The six RIASEC interest types. Neighbours on the hexagon are most alike.</figcaption>
+</figure>

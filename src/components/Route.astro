@@ -1,0 +1,10 @@
+---
+// A winding-road list for <Stop> children.
+---
+
+<ol class="route-list not-prose my-8"><slot /></ol>
+
+<style is:global>
+  .route-list { position: relative; list-style: none; padding: 0; display: grid; gap: 1.25rem; }
+  .route-list::before { content: ''; position: absolute; left: 2.25rem; top: 2rem; bottom: 2rem; border-left: 6px dotted #F97316; transform: translateX(-3px); }
+</style>

@@ -18,42 +18,83 @@ draft: false
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
 import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
 
 ## What "data science" actually means in an Indian company
 
 If you ask ten hiring managers what a "data scientist" does, you'll get ten different answers — because the title has diverged into three distinct roles that need very different skills and personalities.
 
-**Data analyst.** You answer business questions with SQL, dashboards, and the occasional Python script. A product manager asks "why did retention drop last week?" and you figure it out. Many "data science" jobs at early-stage Indian startups are of this kind. It's also the most student-friendly entry point — you can do the work with undergraduate-level statistics, and the skills transfer to any domain you find interesting.
+<VisualCards>
+<VisualCard icon="ChartColumn" color="sky" title="Data analyst" short="Answer business questions with data and charts." tag="Easiest way in">
 
-**Data scientist.** You build statistical or ML models that change how the business operates — churn prediction, LTV estimation, pricing experiments, recommendation systems. This is halfway between analytics and ML engineering. The math is harder than analytics, and you spend more time arguing with product managers about whether your model should actually be deployed.
+You answer business questions with SQL, dashboards, and the occasional Python script. A product manager asks "why did retention drop last week?" and you figure it out. Many "data science" jobs at early-stage Indian startups are of this kind. It's also the most student-friendly entry point — you can do the work with undergraduate-level statistics, and the skills transfer to any domain you find interesting.
 
-**Data engineer.** You build the pipelines and warehouses that the above two roles depend on. Less glamorous on social media, and important to the business. If you enjoy systems work and SQL doesn't bore you, this is a path worth considering.
+</VisualCard>
+<VisualCard icon="FlaskConical" color="violet" title="Data scientist" short="Build models that predict what happens next.">
+
+You build statistical or ML models that change how the business operates — churn prediction, LTV estimation, pricing experiments, recommendation systems. This is halfway between analytics and ML engineering. The math is harder than analytics, and you spend more time arguing with product managers about whether your model should actually be deployed.
+
+</VisualCard>
+<VisualCard icon="Database" color="green" title="Data engineer" short="Build the pipes that carry the data.">
+
+You build the pipelines and warehouses that the above two roles depend on. Less glamorous on social media, and important to the business. If you enjoy systems work and SQL doesn't bore you, this is a path worth considering.
+
+</VisualCard>
+</VisualCards>
 
 ## Who thrives here
 
 The trait profiles differ across the three sub-roles, which is why people often tell you "I hated data science" when they really mean "I hated one specific flavor of it."
 
-- **For analysts:** high **Analytical** + high **Social** (yes, social — you spend half your time explaining findings to non-technical people). RIASEC profile usually **Investigative-Conventional** or **Investigative-Social**.
-- **For data scientists:** high **Analytical** + high **Technical**, with at least moderate **Independence** because you'll work on long-tail problems with unclear answers.
-- **For data engineers:** high **Technical** + high **Structure**. You're essentially a software engineer whose product is reliability.
+<VisualCards>
+<VisualCard icon="MessagesSquare" color="sky" title="Analysts explain" short="Analytical, and good with people.">
+
+High **Analytical** + high **Social** (yes, social — you spend half your time explaining findings to non-technical people). RIASEC profile usually **Investigative-Conventional** or **Investigative-Social**.
+
+</VisualCard>
+<VisualCard icon="Puzzle" color="violet" title="Scientists puzzle" short="Analytical, technical and independent.">
+
+High **Analytical** + high **Technical**, with at least moderate **Independence** because you'll work on long-tail problems with unclear answers.
+
+</VisualCard>
+<VisualCard icon="Blocks" color="green" title="Engineers organise" short="Technical, and fond of structure.">
+
+High **Technical** + high **Structure**. You're essentially a software engineer whose product is reliability.
+
+</VisualCard>
+</VisualCards>
 
 Across all three, **Conscientiousness** (Big Five) is load-bearing. Sloppy data work causes real business damage that takes months to un-mess.
 
 ## Realistic entry paths
 
-**For students (Class 11–undergrad):**
+<Route>
+<Stop icon="School" color="sky" who="Try it this weekend" steps={['Download a free public dataset', 'Ask it one real question', 'Notice: boring, or a puzzle you want to solve?']}>
 
 The cheapest way to find out if you like this work: download a free dataset (India Open Data portal has thousands), load it in a Google Colab notebook, and try to answer a real question — *"do states with higher literacy have better vaccination rates?"* The process of cleaning messy data, picking the right chart, and noticing the thing you didn't expect to notice is exactly what the job feels like.
 
 If that process felt boring, data science is probably not for you. If it felt like a puzzle you wanted to keep solving, you've just spent a more informative two hours than reading about it.
 
-**Formal path:** Any quantitative degree works — statistics, economics, CS, applied math, physics, even engineering. What matters more than the degree is whether you took a proper statistics course and whether you can write SQL without looking it up.
+</Stop>
+<Stop icon="GraduationCap" color="violet" who="In college" steps={['Any degree with numbers works', 'Take a proper statistics course', 'Learn to write SQL without looking it up']}>
 
-**For career changers (especially from software):**
+Any quantitative degree works — statistics, economics, CS, applied math, physics, even engineering. What matters more than the degree is whether you took a proper statistics course and whether you can write SQL without looking it up.
+
+</Stop>
+<Stop icon="Briefcase" color="green" who="Changing careers" steps={['Software to data engineer is the smallest jump', 'Analyst work needs business judgment']}>
 
 The jump to data engineer is the smallest — it's mostly new tools (Snowflake, dbt, Airflow, BigQuery) on top of skills you already have. The jump to analyst is bigger than people think, because the hard part isn't technique but business judgment. The jump to data scientist sits in between.
 
-**A trap to avoid:** "data science bootcamps" that promise a high-paying job in a few months. Entry-level data scientist roles are competitive; analyst roles are often an easier first step, and the skills carry over. Check what a programme teaches and who hires its graduates before you pay.
+</Stop>
+<Stop icon="BadgeIndianRupee" color="yellow" who="Watch out for quick bootcamps" steps={['Check what it teaches and who hires its graduates']} warn>
+
+Be wary of "data science bootcamps" that promise a high-paying job in a few months. Entry-level data scientist roles are competitive; analyst roles are often an easier first step, and the skills carry over. Check what a programme teaches and who hires its graduates before you pay.
+
+</Stop>
+</Route>
 
 ## What the data says about pay
 

@@ -3,7 +3,8 @@
 // published/updated line, key takeaways, table of contents, readable prose,
 // CTA slot, related strip and comments. Uses theme tokens only.
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import PageArt from '@/components/PageArt.astro'
+import PageHero from '@/components/PageHero.astro'
+import { COLORS, type Color, type PersonId } from '@/lib/people'
 import Icon from '@/components/Icon.astro'
 import { SITE_URL } from '@/consts'
 import { appLink, startLink } from '@/lib/links'
@@ -12,7 +13,7 @@ interface Related {
   href: string
   kicker: string
   title: string
-  blurb: string
+  color: Color
 }
 interface Heading {
   depth: number
@@ -21,15 +22,16 @@ interface Heading {
 }
 interface Props {
   kind: 'post' | 'sector'
+  /** header block colour and characters */
+  color: Color
+  people: PersonId[]
   title: string
   description: string
   tagline?: string
-  kicker?: string
   author: string
   pubDate: Date
   updatedDate?: Date
   readingTime: string
-  tags?: string[]
   takeaways?: string[]
   headings?: Heading[]
   related?: Related[]
@@ -43,15 +45,15 @@ interface Props {
 
 const {
   kind,
+  color,
+  people,
   title,
   description,
   tagline,
-  kicker,
   author,
   pubDate,
   updatedDate,
   readingTime,
-  tags = [],
   takeaways = [],
   headings = [],
   related = [],
@@ -70,7 +72,6 @@ const hubName = kind === 'post' ? 'Posts' : 'Sectors'
 const url = new URL(path, SITE_URL).toString()
 const campaign = path.split('/').filter(Boolean).pop()
 const whatsapp = `https://wa.me/?text=${encodeURIComponent(`${title} ${url}?utm_source=whatsapp&utm_medium=share`)}`
-const showTags = tags.filter((t) => t !== 'sector')
 
 const jsonLd = [
   {
@@ -98,73 +99,32 @@ const jsonLd = [
 
 <BaseLayout title={`${title} | ParamAI™ Blog`} description={description} canonical={canonical} jsonLd={stub ? undefined : jsonLd} noindex={stub}>
   <div id="read-progress" class="fixed inset-x-0 top-0 z-50 h-1 origin-left scale-x-0 bg-brand-500" aria-hidden="true"></div>
-  <section class="relative overflow-hidden border-b border-ink-200 dark:border-ink-800">
-    <div
-      class="absolute inset-0 -z-10 opacity-70 dark:opacity-30"
-      style="background-image: radial-gradient(at 15% 20%, rgba(253,176,116,0.35), transparent 55%), radial-gradient(at 85% 30%, rgba(133,191,174,0.35), transparent 55%);"
-    >
-    </div>
-    <div class="mx-auto grid max-w-6xl items-center gap-8 px-6 pt-10 pb-10 md:grid-cols-[1fr_17rem]">
-      <div class="min-w-0">
-        <nav aria-label="Breadcrumb" class="text-sm text-ink-600 dark:text-ink-300">
-          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <li><a href="/" class="hover:text-brand-600 hover:underline dark:hover:text-brand-300">Home</a></li>
-            <li aria-hidden="true">›</li>
-            <li><a href={hubHref} class="hover:text-brand-600 hover:underline dark:hover:text-brand-300">{hubName}</a></li>
-            <li aria-hidden="true">›</li>
-            <li aria-current="page" class="truncate font-medium text-ink-800 dark:text-ink-100 max-w-[14rem] sm:max-w-none">{title}</li>
-          </ol>
-        </nav>
-
-        {kicker && (
-          <p class="mt-6 text-sm font-semibold text-brand-700 dark:text-brand-300">{kicker}</p>
-        )}
-        <h1 class="mt-4 text-4xl font-bold leading-tight tracking-tight sm:text-5xl">{title}</h1>
-        <p class="mt-4 text-lg leading-8 text-ink-700 dark:text-ink-200">{tagline ?? description}</p>
-
-        <p class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-600 dark:text-ink-300">
-          <span class="font-semibold text-ink-800 dark:text-ink-100">{author}</span>
-          {!stub && (<><span aria-hidden="true">·</span>
-          <span>Published <time datetime={iso(pubDate)}>{fmt(pubDate)}</time></span></>)}
-          {stub && (<><span aria-hidden="true">·</span><span class="font-medium text-ink-700 dark:text-ink-200">Draft, coming soon</span></>)}
-          {!stub && updatedDate && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span class="font-medium text-accent-700 dark:text-accent-300">Updated <time datetime={iso(updatedDate)}>{fmt(updatedDate)}</time></span>
-            </>
-          )}
-          {!stub && (<><span aria-hidden="true">·</span>
-          <span>{readingTime}</span></>)}
-        </p>
-
-        {showTags.length > 0 && (
-          <ul class="mt-4 flex flex-wrap gap-2" aria-label="Topics">
-            {showTags.map((t) => (
-              <li class="rounded-full border border-ink-200 bg-white/70 px-2.5 py-0.5 text-xs font-medium text-ink-700 dark:border-ink-700 dark:bg-ink-900/60 dark:text-ink-200">{t}</li>
-            ))}
-          </ul>
-        )}
-        {!stub && (
-          <div class="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
-            <a href={whatsapp} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-ink-300 bg-white px-4 py-2 hover:border-accent-500 hover:text-accent-700 dark:border-ink-700 dark:bg-ink-900 dark:hover:text-accent-300"><Icon name="MessageCircle" class="h-4 w-4" />Share on WhatsApp</a>
-            <button type="button" id="copy-link" data-url={url} class="inline-flex items-center gap-2 rounded-full border border-ink-300 bg-white px-4 py-2 hover:border-accent-500 hover:text-accent-700 dark:border-ink-700 dark:bg-ink-900 dark:hover:text-accent-300"><Icon name="Link" class="h-4 w-4" /><span aria-live="polite">Copy link</span></button>
-          </div>
-        )}
+  <PageHero color={color} people={people} title={title} text={tagline ?? description}>
+    <nav slot="top" aria-label="Breadcrumb" class="mb-5 text-sm font-semibold">
+      <ol class="flex flex-wrap items-center gap-x-2">
+        <li><a href="/" class="hover:underline">Home</a></li>
+        <li aria-hidden="true">›</li>
+        <li><a href={hubHref} class="hover:underline">{hubName}</a></li>
+      </ol>
+    </nav>
+    {!stub ? (
+      <div class="mt-6 flex flex-wrap gap-2 font-bold">
+        <a href={whatsapp} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-ink-950 px-5 py-2.5 text-white"><Icon name="MessageCircle" class="h-5 w-5" />Share on WhatsApp</a>
+        <button type="button" id="copy-link" data-url={url} class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5"><Icon name="Link" class="h-5 w-5" /><span aria-live="polite">Copy link</span></button>
       </div>
-      <div class="hidden md:block"><PageArt kind={kind} /></div>
-    </div>
-  </section>
+      <p class="mt-5 text-sm">{readingTime}. {updatedDate ? <>Updated <time datetime={iso(updatedDate)}>{fmt(updatedDate)}</time></> : <>Published <time datetime={iso(pubDate)}>{fmt(pubDate)}</time></>} by {author}</p>
+    ) : (<p class="mt-5 font-bold">Full guide coming soon</p>)}
+  </PageHero>
 
   <div class="mx-auto grid max-w-6xl gap-12 px-6 py-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
   <div class="mx-auto w-full min-w-0 max-w-3xl">
     {takeaways.length > 0 && (
-      <aside class="mb-8 rounded-3xl border border-brand-200 bg-brand-50 p-6 shadow-soft dark:border-brand-300/30 dark:bg-ink-900" aria-labelledby="takeaways-h">
-        <h2 id="takeaways-h" class="flex items-center gap-2 font-semibold text-brand-800 dark:text-brand-200">
-          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"></path></svg>
-          Key takeaways
-        </h2>
-        <ul class="mt-3 list-disc space-y-1.5 pl-5 leading-7 text-ink-800 marker:text-brand-600 dark:text-ink-100">
-          {takeaways.map((t) => <li>{t}</li>)}
+      <aside class="mb-10" aria-labelledby="takeaways-h">
+        <h2 id="takeaways-h" class="text-3xl font-extrabold tracking-tight">The quick version</h2>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {takeaways.map((t) => (
+            <li class="flex gap-3 rounded-[1.5rem] bg-brand-50 p-5 leading-6 dark:bg-ink-900"><Icon name="CircleCheck" class="h-7 w-7 text-brand-600 dark:text-brand-300" />{t}</li>
+          ))}
         </ul>
       </aside>
     )}
@@ -190,10 +150,9 @@ const jsonLd = [
           <h2 id="related-h" class="text-2xl font-bold tracking-tight">{relatedTitle}</h2>
           <div class="mt-4 grid gap-4 sm:grid-cols-3">
             {related.map((r) => (
-              <a href={r.href} class="group block rounded-3xl border border-ink-200 bg-white p-5 shadow-soft transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-cozy dark:border-ink-700 dark:bg-ink-900">
-                <p class="text-xs font-medium text-ink-600 dark:text-ink-300">{r.kicker}</p>
-                <h3 class="mt-1 text-base font-bold leading-snug group-hover:text-brand-600 dark:group-hover:text-brand-300">{r.title}</h3>
-                <p class="mt-1.5 line-clamp-3 text-sm leading-6 text-ink-600 dark:text-ink-300">{r.blurb}</p>
+              <a href={r.href} class="on-color group flex min-h-[9rem] flex-col justify-between rounded-[1.5rem] p-5" style={`background:${COLORS[r.color]}`}>
+                <span class="text-xl font-extrabold leading-tight">{r.title}</span>
+                <span class="mt-4 flex items-center justify-between text-sm font-bold">{r.kicker}<Icon name="ArrowRight" class="h-5 w-5 transition-transform group-hover:translate-x-1" /></span>
               </a>
             ))}
           </div>
@@ -258,7 +217,7 @@ const jsonLd = [
   <style is:global>
     /* Comfortable measure and rhythm */
     .article-prose { max-width: 68ch; margin-inline: auto; font-size: 1.0625rem; line-height: 1.75; }
-    .article-prose h2:not(.not-prose *) { margin-top: 2.5em; margin-bottom: 0.7em; font-weight: 700; letter-spacing: -0.01em; scroll-margin-top: 5.5rem; }
+    .article-prose h2:not(.not-prose *) { margin-top: 2.5em; margin-bottom: 0.7em; font-weight: 800; font-size: 2rem; line-height: 1.1; letter-spacing: -0.02em; scroll-margin-top: 5.5rem; }
     .article-prose h3 { scroll-margin-top: 5.5rem; }
     .article-prose :where(p, li) { text-wrap: pretty; }
     .article-prose a { text-underline-offset: 3px; }

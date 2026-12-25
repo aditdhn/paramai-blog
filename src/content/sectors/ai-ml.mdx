@@ -18,37 +18,86 @@ draft: false
 
 import AssessmentCTA from '@/components/AssessmentCTA.astro'
 import DataSnapshot from '@/components/DataSnapshot.astro'
+import VisualCards from '@/components/VisualCards.astro'
+import VisualCard from '@/components/VisualCard.astro'
+import Route from '@/components/Route.astro'
+import Stop from '@/components/Stop.astro'
 
 ## What this sector actually looks like in 2026
 
 The AI/ML sector in India has split into three very different career tracks, and most career articles you'll read online conflate them.
 
-**Frontier research** (the smallest, hardest track) — people building new model architectures, training objectives, or alignment techniques. You'll find this work at academic labs (IISc, IIT-B AI groups, TIFR, IIIT-H), Indian arms of Google Research, Microsoft Research, and a small number of frontier-model startups like Sarvam AI and Ola Krutrim. The barrier to entry is a strong math background and, usually, a PhD in the pipeline.
+<VisualCards>
+<VisualCard icon="Microscope" color="violet" title="Frontier research" short="Invent new kinds of models. Usually needs a PhD." tag="Hardest track">
 
-**Applied ML engineering** (the biggest track by headcount) — people shipping ML systems that power real products. Recommendation engines at Swiggy and Zomato, fraud detection at Razorpay, demand forecasting at Flipkart, clinical decision support at PharmEasy. This is what most "ML engineer" job postings actually mean. You need solid software engineering plus enough math to debug a training run, but you don't need to publish papers.
+People building new model architectures, training objectives, or alignment techniques. You'll find this work at academic labs (IISc, IIT-B AI groups, TIFR, IIIT-H), Indian arms of Google Research, Microsoft Research, and a small number of frontier-model startups like Sarvam AI and Ola Krutrim. The barrier to entry is a strong math background and, usually, a PhD in the pipeline.
 
-**AI product and integration** — people stitching existing models (OpenAI, Anthropic, open-source LLMs) into business workflows. Prompt design, evals, retrieval systems, agent orchestration. This track barely existed in 2023. It is a newer track and is growing quickly.
+</VisualCard>
+<VisualCard icon="Cog" color="sky" title="Applied ML engineering" short="Build AI that ships inside real products." tag="Biggest track">
+
+People shipping ML systems that power real products. Recommendation engines at Swiggy and Zomato, fraud detection at Razorpay, demand forecasting at Flipkart, clinical decision support at PharmEasy. This is what most "ML engineer" job postings actually mean. You need solid software engineering plus enough math to debug a training run, but you don't need to publish papers.
+
+</VisualCard>
+<VisualCard icon="Blocks" color="yellow" title="AI product and integration" short="Connect ready-made AI to everyday business work." tag="Newest track">
+
+People stitching existing models (OpenAI, Anthropic, open-source LLMs) into business workflows. Prompt design, evals, retrieval systems, agent orchestration. This track barely existed in 2023. It is a newer track and is growing quickly.
+
+</VisualCard>
+</VisualCards>
 
 ## Who thrives here
 
 Using ParamAI™'s trait model, these are the traits we see as most relevant to AI/ML work:
 
-- **High Openness (Big Five)** — you have to be genuinely curious about how things work, because the field changes faster than any textbook can keep up. If the last paper you read bored you, this sector will grind you down.
-- **High Conscientiousness** — A large share of ML work is data preparation and pipeline debugging. The people who succeed are the ones who can stay meticulous when debugging a pipeline at 2am.
-- **Analytical + Technical** — these two traits in the 10-trait model are the most relevant to ML engineering. Being strong on one and building the other is common; being low on both makes the day-to-day harder.
-- **Resilience matters more than people expect** — most of your experiments fail. You need to separate "this run failed because my code is broken" from "this run failed because the idea doesn't work" without taking either personally.
+<VisualCards cols={2}>
+<VisualCard icon="Telescope" color="violet" title="Curious" short="You like finding out how things work.">
+
+**High Openness (Big Five).** You have to be genuinely curious about how things work, because the field changes faster than any textbook can keep up. If the last paper you read bored you, this sector will grind you down.
+
+</VisualCard>
+<VisualCard icon="ListChecks" color="green" title="Careful" short="You stay patient with messy details.">
+
+**High Conscientiousness.** A large share of ML work is data preparation and pipeline debugging. The people who succeed are the ones who can stay meticulous when debugging a pipeline at 2am.
+
+</VisualCard>
+<VisualCard icon="Calculator" color="yellow" title="Analytical and technical" short="You enjoy numbers and making things run.">
+
+These two traits in the 10-trait model are the most relevant to ML engineering. Being strong on one and building the other is common; being low on both makes the day-to-day harder.
+
+</VisualCard>
+<VisualCard icon="RefreshCw" color="orange" title="Resilient" short="You try again when an experiment fails.">
+
+Most of your experiments fail. You need to separate "this run failed because my code is broken" from "this run failed because the idea doesn't work" without taking either personally.
+
+</VisualCard>
+</VisualCards>
 
 In RIASEC terms, the profile is usually **Investigative-Realistic** for engineers and **Investigative-Artistic** for researchers. Low Social scores are common but not required — the best team leads have higher Social than the stereotype suggests.
 
 ## Realistic entry paths
 
-**If you're in Class 11–12:** Pick Science with PCM. Mathematics is non-negotiable — you can fake your way through biology or chemistry later in life, but you cannot fake your way through linear algebra and probability. Start building intuition through 3Blue1Brown's Essence of Linear Algebra and StatQuest on YouTube. Be sceptical of "Class 12 AI courses": check that the syllabus covers real mathematics, not just Python basics.
+<Route>
+<Stop icon="School" color="sky" who="Class 11–12" steps={['Pick Science with PCM', 'Get strong in maths', 'Learn from free videos first']}>
 
-**If you're in undergrad:** CS is the default path, but it's not the only one. Electrical engineering, applied math, and physics all produce excellent ML engineers. What matters is that you take probability, linear algebra, and a real machine learning course (not a MOOC — a proper semester-long one). Do one research project, one open-source contribution, and one Kaggle competition before you graduate. That's the minimum portfolio for a good first job.
+Pick Science with PCM. Mathematics is non-negotiable — you can fake your way through biology or chemistry later in life, but you cannot fake your way through linear algebra and probability. Start building intuition through 3Blue1Brown's Essence of Linear Algebra and StatQuest on YouTube. Be sceptical of "Class 12 AI courses": check that the syllabus covers real mathematics, not just Python basics.
 
-**If you're already working in software:** The jump to applied ML is smaller than you think. Start by adding an ML component to a system you already own. Read *Designing Machine Learning Systems* by Chip Huyen cover to cover. Rather than a long bootcamp, consider a focused deep dive on one specific production problem. A real project tends to show more than a certificate.
+</Stop>
+<Stop icon="GraduationCap" color="violet" who="In college" steps={['Take probability and linear algebra', 'Take one proper machine learning course', 'Finish one research project, one open-source contribution and one Kaggle competition']}>
 
-**Be careful with expensive certificates:** before paying for an "AI/ML Masters certification" from a coaching company, check what it teaches and who hires its graduates. Money and time are often better spent on a reliable laptop, compute for experiments, and real projects.
+CS is the default path, but it's not the only one. Electrical engineering, applied math, and physics all produce excellent ML engineers. What matters is that you take probability, linear algebra, and a real machine learning course (not a MOOC — a proper semester-long one). Do one research project, one open-source contribution, and one Kaggle competition before you graduate. That's the minimum portfolio for a good first job.
+
+</Stop>
+<Stop icon="Briefcase" color="green" who="Already in software" steps={['Add an ML part to something you already own', 'Go deep on one real problem']}>
+
+The jump to applied ML is smaller than you think. Start by adding an ML component to a system you already own. Read *Designing Machine Learning Systems* by Chip Huyen cover to cover. Rather than a long bootcamp, consider a focused deep dive on one specific production problem. A real project tends to show more than a certificate.
+
+</Stop>
+<Stop icon="BadgeIndianRupee" color="yellow" who="Before you pay for a certificate" steps={['Check what it teaches and who hires its graduates']} warn>
+
+Before paying for an "AI/ML Masters certification" from a coaching company, check what it teaches and who hires its graduates. Money and time are often better spent on a reliable laptop, compute for experiments, and real projects.
+
+</Stop>
+</Route>
 
 ## What the data says about pay
 
