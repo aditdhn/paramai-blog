@@ -95,7 +95,7 @@ const insights = [
         }
       </div>
 
-      <ol class="ds-rows mt-7">
+      <ol class="ds-rows">
         {
           shown.map((f, idx) => (
             <li class="ds-row">
@@ -233,7 +233,7 @@ const insights = [
     .ds-insight p { margin-top: 0.25rem; font-size: 0.78rem; line-height: 1.25rem; color: var(--ds-ax); }
 
 
-    .ds-rows { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+    .ds-rows { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; gap: 0.75rem; }
     .ds-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.75rem; row-gap: 0.25rem; align-items: center; }
     .ds-name { grid-column: 1 / -1; font-size: 0.8125rem; font-weight: 600; line-height: 1.2; display: flex; flex-direction: column; min-width: 0; }
     .ds-note { font-size: 0.6875rem; font-weight: 400; line-height: 1rem; margin-top: 0.125rem; color: var(--ds-ax); }

@@ -4,9 +4,8 @@ export const SITE_DESCRIPTION =
   'Career guidance, assessment science, and student success stories from ParamAI™ — India’s AI-powered career discovery platform.'
 export const SITE_URL = 'https://paramai.blog'
 
-// The actual product lives here. Every post CTAs to this URL.
+// The actual product lives here. Build links to it with src/lib/links.ts.
 export const APP_URL = 'https://paramai.in'
-export const ASSESSMENT_URL = 'https://paramai.in/assessment'
 
 export const SOCIAL = {
   twitter: 'https://twitter.com/paramai_in',

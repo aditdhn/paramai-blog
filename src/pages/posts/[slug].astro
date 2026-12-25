@@ -1,6 +1,6 @@
 ---
 import ArticleLayout from '@/layouts/ArticleLayout.astro'
-import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import Pathfinder from '@/components/Pathfinder.astro'
 import Comments from '@/components/Comments.astro'
 import { getCollection, render, type CollectionEntry } from 'astro:content'
 import { readingTime } from '@/lib/readingTime'
@@ -30,7 +30,7 @@ const sectors = (await getCollection('sectors', ({ data }) => !data.draft)).sort
 )
 const related = [
   ...otherPosts.map((p) => ({ href: `/posts/${p.id}/`, kicker: 'Post', title: p.data.title, blurb: p.data.description })),
-  ...sectors.map((s) => ({ href: `/sectors/${s.data.sectorSlug}/`, kicker: `Sector ${s.data.sectorId}`, title: s.data.title, blurb: s.data.heroTagline })),
+  ...sectors.map((s) => ({ href: `/sectors/${s.data.sectorSlug}/`, kicker: 'Sector guide', title: s.data.title, blurb: s.data.heroTagline })),
 ].slice(0, 3)
 ---
 
@@ -50,6 +50,6 @@ const related = [
   path={`/posts/${entry.id}/`}
 >
   <Content />
-  <Fragment slot="after"><AssessmentCTA /></Fragment>
+  <div slot="after" class="mt-14"><Pathfinder medium="post-end" heading="Your next step" compact /></div>
   <Fragment slot="comments"><Comments /></Fragment>
 </ArticleLayout>

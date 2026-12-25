@@ -1,266 +1,147 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { getCollection } from 'astro:content'
-import { APP_URL } from '@/consts'
-import HeroScene from '@/components/HeroScene.astro'
-import { HEADLINE_STATS, CAREER_COUNT } from '@/lib/careerStats'
+import AssessmentCTA from '@/components/AssessmentCTA.astro'
+import CareerMap from '@/components/CareerMap.astro'
+import Icon from '@/components/Icon.astro'
+import Pathfinder from '@/components/Pathfinder.astro'
+import PostCard from '@/components/PostCard.astro'
+import SectorCard from '@/components/SectorCard.astro'
+import { appLink, startLink } from '@/lib/links'
+import { isStub, sectorNumber } from '@/lib/sectors'
+import { GROUPS, sectorVisual, type GroupId } from '@/lib/sectorVisuals'
+import { FIELDS, ALL_INDIA_MEDIAN_RS, CAREER_COUNT, DATA_PERIOD, formatRs } from '@/lib/careerStats'
 
-const sectors = (await getCollection('sectors', ({ data }) => !data.draft)).sort(
-  (a, b) => Number(a.data.sectorId.slice(1)) - Number(b.data.sectorId.slice(1)),
-)
+const sectors = (await getCollection('sectors')).sort((a, b) => sectorNumber(a) - sectorNumber(b))
+const guides = sectors.filter((s) => !isStub(s))
+const counts = Object.fromEntries(
+  GROUPS.map((g) => [g.id, sectors.filter((s) => sectorVisual(s.data.sectorSlug).group.id === g.id).length]),
+) as Record<GroupId, number>
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
 )
 
-// Stats shown in the hero strip. Keep these honest — they match what
-// src/backend/data/knowledge_bank + the engine actually produce.
-const stats = [
-  { value: CAREER_COUNT, label: 'Real careers' },
-  { value: '41', label: 'Sectors' },
-  { value: '388', label: 'Diagnostic questions' },
-  { value: '15 min', label: 'To a first result' },
-]
+// Same five fields as the free preview on /data/.
+const topPay = [...FIELDS].sort((a, b) => b.medianRs - a.medianRs).slice(0, 5)
+const barMax = topPay[0].medianRs
+const width = (rs: number) => `${((rs / barMax) * 100).toFixed(1)}%`
 
-// Accent color + single emoji glyph per sector for visual variety.
-// Keyed by sectorSlug — if a sector isn't in the map, we fall back to a neutral style.
-const sectorVisuals: Record<string, { glyph: string; color: string }> = {
-  'ai-ml': { glyph: '🧠', color: 'from-violet-500 to-fuchsia-500' },
-  'data-science': { glyph: '📊', color: 'from-sky-500 to-cyan-500' },
-  'cloud-devops': { glyph: '☁️', color: 'from-blue-500 to-indigo-500' },
-  'cybersecurity': { glyph: '🛡️', color: 'from-rose-500 to-orange-500' },
-  'software-engineering': { glyph: '💻', color: 'from-emerald-500 to-teal-500' },
-  'fintech': { glyph: '💳', color: 'from-amber-500 to-yellow-500' },
-  'biotech': { glyph: '🧬', color: 'from-green-500 to-lime-500' },
-  'renewable-energy': { glyph: '🌱', color: 'from-lime-500 to-green-500' },
-  'health-tech': { glyph: '🩺', color: 'from-rose-500 to-pink-500' },
-  'space-tech': { glyph: '🚀', color: 'from-indigo-500 to-purple-500' },
-  'quantum': { glyph: '⚛️', color: 'from-purple-500 to-violet-500' },
-  'advanced-manufacturing': { glyph: '🏭', color: 'from-slate-500 to-zinc-500' },
-  'agritech': { glyph: '🌾', color: 'from-yellow-500 to-amber-500' },
-  'edtech': { glyph: '📚', color: 'from-blue-500 to-cyan-500' },
-  'creative-tech-media-entertainment': { glyph: '🎬', color: 'from-pink-500 to-rose-500' },
-  'legal-tech-compliance': { glyph: '⚖️', color: 'from-stone-500 to-neutral-500' },
-  'smart-cities-urban-tech': { glyph: '🏙️', color: 'from-sky-500 to-blue-500' },
-  'logistics-scm-ecommerce': { glyph: '🚚', color: 'from-orange-500 to-red-500' },
-  'mental-health-wellness': { glyph: '🧘', color: 'from-teal-500 to-emerald-500' },
-  'tourism-hospitality': { glyph: '🌍', color: 'from-cyan-500 to-teal-500' },
-  'healthcare-clinical': { glyph: '⚕️', color: 'from-red-500 to-rose-500' },
-  'nuclear-advanced-energy': { glyph: '☢️', color: 'from-yellow-500 to-orange-500' },
-  'defence-tech': { glyph: '🎯', color: 'from-gray-600 to-slate-600' },
-  'neuroscience-cognitive': { glyph: '🧩', color: 'from-fuchsia-500 to-pink-500' },
-  'marine-ocean-water': { glyph: '🌊', color: 'from-blue-500 to-sky-500' },
-  'hr-tech-future-of-work': { glyph: '👥', color: 'from-indigo-500 to-blue-500' },
-  'real-estate-proptech': { glyph: '🏠', color: 'from-amber-600 to-orange-600' },
-  'sports-science-tech': { glyph: '⚽', color: 'from-green-600 to-emerald-600' },
-  'fashion-tech-retail': { glyph: '👗', color: 'from-pink-500 to-fuchsia-500' },
-  'psychology-behavioral-econ': { glyph: '🧠', color: 'from-purple-500 to-indigo-500' },
-  'international-dev-ngo': { glyph: '🤝', color: 'from-teal-600 to-cyan-600' },
-  'hybrid-crossdisciplinary': { glyph: '🔀', color: 'from-violet-500 to-purple-500' },
-  'govtech-public-admin': { glyph: '🏛️', color: 'from-blue-600 to-indigo-600' },
-  'media-journalism': { glyph: '📰', color: 'from-slate-600 to-stone-600' },
-  'automotive-mobility': { glyph: '🚗', color: 'from-red-600 to-orange-600' },
-  'chemicals-materials-nano': { glyph: '⚗️', color: 'from-emerald-500 to-green-500' },
-  'entrepreneurship-vc': { glyph: '💡', color: 'from-yellow-400 to-amber-500' },
-  'language-culture': { glyph: '🗣️', color: 'from-rose-500 to-pink-500' },
-  'south-asia-frontier': { glyph: '🌏', color: 'from-orange-500 to-amber-500' },
-  'skilled-trades': { glyph: '🔧', color: 'from-stone-600 to-zinc-600' },
-  'business-sales-management': { glyph: '📈', color: 'from-blue-500 to-cyan-500' },
-}
-const fallbackVisual = { glyph: '✨', color: 'from-brand-500 to-brand-700' }
+// Answers match what paramai.in says on /for-parents and /signup.
+const parentFacts = [
+  { icon: 'IndianRupee', q: 'Is it free?', a: 'The test and its result are free. A longer full report is optional and paid.' },
+  { icon: 'Clock', q: 'How long does it take?', a: 'About 10 minutes for the quick diagnostic, or 20 to 35 minutes for the full test.' },
+  { icon: 'Languages', q: 'Which languages?', a: '13 Indian languages, on any phone.' },
+  { icon: 'MessagesSquare', q: 'Does it decide for us?', a: 'No. It suggests streams and careers with reasons. Your family decides together.' },
+]
 ---
 
 <BaseLayout
   title={`ParamAI™ Blog — Career guidance, assessment science, ${CAREER_COUNT} real careers`}
   description="Explore 41 career sectors, read the research behind ParamAI™'s AI assessment, and find your best-fit career path."
 >
-  {/* Hero */}
-  <section class="relative overflow-hidden">
-    {/* Animated gradient background */}
-    <div
-      class="absolute inset-0 -z-10 bg-[length:200%_200%] opacity-90 dark:opacity-40 animate-gradient-shift"
-      style="background-image: radial-gradient(at 15% 20%, rgba(253,176,116,0.45), transparent 55%), radial-gradient(at 85% 25%, rgba(245,196,83,0.35), transparent 55%), radial-gradient(at 50% 90%, rgba(133,191,174,0.40), transparent 60%);"
-    >
-    </div>
-
-    <div class="mx-auto max-w-5xl px-6 pt-20 pb-16 sm:pt-28 sm:pb-24 text-center">
-      <p class="animate-fade-in-up inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50/80 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-700 dark:border-brand-500/30 dark:bg-brand-950/40 dark:text-brand-300">
-        <span class="inline-block h-1.5 w-1.5 animate-pulse-slow rounded-full bg-brand-500"></span>
-        Career guidance, backed by research
-      </p>
-      <h1 class="animate-fade-in-up mt-5 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
-        Your map to{' '}
-        <span class="bg-gradient-to-r from-brand-600 via-brand-500 to-amber-500 bg-clip-text text-transparent">
-          {CAREER_COUNT} real careers.
-        </span>
+  <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-12 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
+    <div class="min-w-0">
+      <h1 class="text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.25rem]">
+        Your map to <span class="text-brand-600 dark:text-brand-400">{CAREER_COUNT} real careers.</span>
       </h1>
-      <p class="animate-fade-in-up mx-auto mt-6 max-w-2xl text-lg text-ink-600 sm:text-xl dark:text-ink-300">
-        Honest, research-backed writing on career discovery, assessment
-        science, and the 41 sectors powering India's next decade of work.
-        Built by the team behind <a href={APP_URL} class="font-semibold text-brand-600 hover:underline dark:text-brand-400" rel="noopener">paramai.in</a>.
+      <p class="mt-6 max-w-xl text-lg text-ink-700 sm:text-xl dark:text-ink-200">
+        Sector guides, pay data and plain answers for Indian students and their parents, from the team behind ParamAI™.
       </p>
-
-      <div class="animate-fade-in-up mt-10 flex flex-wrap items-center justify-center gap-3">
-        <a
-          href={APP_URL + '/assessment?utm_source=blog&utm_medium=hero&utm_campaign=home'}
-          class="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-cozy transition-all hover:-translate-y-0.5 hover:bg-brand-700"
-          rel="noopener"
-        >
-          Take the free assessment →
+      <button type="button" data-open-search class="mt-8 flex w-full max-w-xl items-center gap-3 rounded-2xl border border-ink-300 bg-white px-5 py-4 text-left text-ink-600 shadow-soft transition-colors hover:border-brand-500 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-300">
+        <Icon name="Search" class="h-5 w-5 text-brand-600 dark:text-brand-300" />
+        <span class="flex-1">Search a career, sector or question</span>
+        <kbd class="hidden rounded-md border border-ink-300 px-2 text-sm sm:block dark:border-ink-700">/</kbd>
+      </button>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href={startLink('hero', 'home')} class="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3.5 font-semibold text-white shadow-cozy transition-all hover:-translate-y-0.5 hover:bg-brand-700">
+          Start the free assessment <Icon name="ArrowRight" class="h-4 w-4" />
         </a>
-        <a
-          href="/sectors/"
-          class="inline-flex items-center gap-2 rounded-full border border-ink-300 bg-white px-6 py-3 text-sm font-semibold text-ink-700 transition-colors hover:border-brand-500 hover:text-brand-600 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:hover:border-brand-400 dark:hover:text-brand-400"
-        >
-          Browse sectors
+        <a href={appLink('/for-parents', 'hero', 'home')} class="inline-flex items-center rounded-full border border-ink-300 bg-white px-6 py-3.5 font-semibold text-ink-800 transition-colors hover:border-brand-500 hover:text-brand-600 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-100 dark:hover:border-brand-300 dark:hover:text-brand-300">
+          I’m a parent
         </a>
       </div>
+    </div>
+    <CareerMap counts={counts} />
+  </section>
 
-      <div class="animate-fade-in-up mt-12"><HeroScene /></div>
+  <div class="border-y border-ink-200/70 bg-ink-50 dark:border-ink-800/70 dark:bg-ink-900/40">
+    <div class="mx-auto max-w-6xl px-6 py-16"><Pathfinder medium="home-path" /></div>
+  </div>
 
-      {/* Stats strip */}
-      <div class="animate-fade-in-up mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {stats.map((s) => (
-          <div class="rounded-3xl border border-ink-200/80 bg-white/80 p-4 text-center shadow-soft backdrop-blur dark:border-ink-800/70 dark:bg-ink-900/60">
-            <div class="text-3xl font-bold text-brand-600 dark:text-brand-400">{s.value}</div>
-            <div class="mt-1 text-xs font-medium uppercase tracking-wider text-ink-500 dark:text-ink-400">
-              {s.label}
+  <section class="mx-auto max-w-6xl px-6 pt-20" aria-labelledby="guides-h">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 id="guides-h" class="text-3xl font-bold tracking-tight sm:text-4xl">Start with a sector guide</h2>
+        <p class="mt-2 max-w-2xl text-ink-700 dark:text-ink-200">What the work is like, who tends to enjoy it, and how to get in from school or college.</p>
+      </div>
+      <a href="/sectors/" class="font-semibold text-brand-600 hover:underline dark:text-brand-300">See all {sectors.length} sectors</a>
+    </div>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {guides.slice(0, 6).map((s) => <li><SectorCard sector={s} /></li>)}
+    </ul>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl items-center gap-10 px-6 pt-24 lg:grid-cols-[1fr_1.35fr]" aria-labelledby="pay-h">
+    <div>
+      <h2 id="pay-h" class="text-3xl font-bold tracking-tight sm:text-4xl">What do careers actually pay?</h2>
+      <p class="mt-3 text-ink-700 dark:text-ink-200">
+        We use India’s national labour survey and say what each figure leaves out. Pay is context for exploring, not a promise.
+      </p>
+      <a href="/data/" class="mt-6 inline-flex items-center gap-2 rounded-full border border-ink-300 bg-white px-5 py-3 font-semibold text-ink-800 hover:border-brand-500 hover:text-brand-600 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-100 dark:hover:border-brand-300 dark:hover:text-brand-300">See the pay data <Icon name="ArrowRight" class="h-4 w-4" /></a>
+    </div>
+    <figure class="rounded-3xl border border-ink-200 bg-white p-6 shadow-soft sm:p-8 dark:border-ink-700 dark:bg-ink-900">
+      <figcaption class="font-semibold">Median monthly pay, five highest-paying fields</figcaption>
+      <dl class="mt-5 space-y-4">
+        {topPay.map((f) => (
+          <div>
+            <div class="flex items-baseline justify-between gap-3 text-sm">
+              <dt>{f.name}{f.note && <span class="block text-xs text-ink-600 dark:text-ink-300">{f.note}</span>}</dt>
+              <dd class="font-semibold tabular-nums">{formatRs(f.medianRs)}</dd>
             </div>
+            <div class="mt-1.5 h-2.5" aria-hidden="true"><div class="h-full rounded-r bg-accent-600 dark:bg-accent-300" style={`width:${width(f.medianRs)}`}></div></div>
           </div>
         ))}
+        <div class="border-t border-ink-200 pt-4 dark:border-ink-700">
+          <div class="flex items-baseline justify-between gap-3 text-sm"><dt>All salaried workers in India</dt><dd class="font-semibold tabular-nums">{formatRs(ALL_INDIA_MEDIAN_RS)}</dd></div>
+          <div class="mt-1.5 h-2.5" aria-hidden="true"><div class="h-full rounded-r bg-ink-400" style={`width:${width(ALL_INDIA_MEDIAN_RS)}`}></div></div>
+        </div>
+      </dl>
+      <p class="mt-5 text-xs leading-5 text-ink-600 dark:text-ink-300">Regular wage and salaried workers only. Source: {DATA_PERIOD}.</p>
+    </figure>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 pt-24" aria-labelledby="parents-h">
+    <div class="rounded-[2rem] border border-accent-200 bg-accent-50 p-7 sm:p-10 dark:border-accent-800 dark:bg-accent-950">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="parents-h" class="text-3xl font-bold tracking-tight">Quick answers for parents</h2>
+        <a href={appLink('/samples', 'home-parents', 'samples')} class="inline-flex items-center gap-2 rounded-full bg-accent-600 px-5 py-3 font-semibold text-white hover:bg-accent-700"><Icon name="FileText" class="h-4 w-4" />See a sample report</a>
       </div>
+      <dl class="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
+        {parentFacts.map((f) => (
+          <div class="flex gap-4">
+            <Icon name={f.icon} class="mt-1 h-6 w-6 text-accent-600 dark:text-accent-300" />
+            <div><dt class="font-bold">{f.q}</dt><dd class="mt-0.5 text-ink-700 dark:text-ink-200">{f.a}</dd></div>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
-  {/* Data teaser */}
-  <section class="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
-    <a
-      href="/data/"
-      class="group block rounded-3xl border border-brand-100 bg-brand-50/60 p-6 transition-colors hover:border-brand-300 dark:border-brand-500/30 dark:bg-brand-950/30 sm:p-8"
-    >
-      <p class="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">Data</p>
-      <h2 class="mt-1 text-2xl font-bold tracking-tight">The numbers behind the careers</h2>
-      <p class="mt-2 max-w-2xl text-ink-600 dark:text-ink-300">
-        What {HEADLINE_STATS[1].value} career fields pay, how many of those jobs are on a regular salary, and
-        four official pay ladders (IAS, IPS, Army, professor), each with its limits stated.
-      </p>
-      <span class="mt-4 inline-flex items-center text-sm font-semibold text-brand-600 group-hover:underline dark:text-brand-400">
-        See the data →
-      </span>
-    </a>
-  </section>
-
-  {/* Featured posts */}
   {posts.length > 0 && (
-    <section class="mx-auto max-w-6xl px-6 py-16">
-      <div class="flex items-end justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">
-            Latest posts
-          </p>
-          <h2 class="mt-1 text-3xl font-bold tracking-tight">Writing worth reading</h2>
-        </div>
-        <a href="/posts/" class="hidden text-sm font-medium text-brand-600 hover:underline dark:text-brand-400 sm:inline">
-          See all posts →
-        </a>
+    <section class="mx-auto max-w-6xl px-6 pt-24" aria-labelledby="posts-h">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="posts-h" class="text-3xl font-bold tracking-tight sm:text-4xl">Writing worth reading</h2>
+        <a href="/posts/" class="font-semibold text-brand-600 hover:underline dark:text-brand-300">See all posts</a>
       </div>
-
-      <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {posts.slice(0, 3).map((p) => (
-          <a
-            href={`/posts/${p.id}/`}
-            class="group flex flex-col rounded-3xl border border-ink-200 bg-white p-7 shadow-soft transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-cozy dark:border-ink-800 dark:bg-ink-900 dark:hover:border-brand-400"
-          >
-            <p class="text-xs font-medium uppercase tracking-wider text-ink-500 dark:text-ink-400">
-              {p.data.updatedDate ? 'Updated ' : ''}{(p.data.updatedDate ?? p.data.pubDate).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
-            </p>
-            {p.data.updatedDate && (
-              <p class="mt-0.5 text-xs text-ink-500 dark:text-ink-400">
-                Published {p.data.pubDate.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
-              </p>
-            )}
-            <h3 class="mt-2 text-lg font-bold leading-snug group-hover:text-brand-600 dark:group-hover:text-brand-400">
-              {p.data.title}
-            </h3>
-            <p class="mt-2 flex-1 text-sm text-ink-600 dark:text-ink-300">
-              {p.data.description}
-            </p>
-            <span class="mt-4 text-sm font-semibold text-brand-600 dark:text-brand-400">Read →</span>
-          </a>
-        ))}
-      </div>
+      <ul class={`mt-8 grid gap-6 md:grid-cols-2 ${posts.length > 2 ? 'lg:grid-cols-3' : ''}`}>
+        {posts.slice(0, 3).map((p) => <li><PostCard post={p} /></li>)}
+      </ul>
+      <p class="mt-8 text-ink-700 dark:text-ink-200">
+        Have a question about a guide? Ask in its comments. <a href="/community/" class="font-semibold text-brand-600 hover:underline dark:text-brand-300">How the community works</a>
+      </p>
     </section>
   )}
 
-  {/* Sector grid */}
-  <section class="mx-auto max-w-6xl px-6 py-16">
-    <div class="flex items-end justify-between">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">
-          Explore sectors
-        </p>
-        <h2 class="mt-1 text-3xl font-bold tracking-tight">All 41 career sectors</h2>
-      </div>
-      <a href="/sectors/" class="hidden text-sm font-medium text-brand-600 hover:underline dark:text-brand-400 sm:inline">
-        See the full list →
-      </a>
-    </div>
-
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {sectors.map((sector) => {
-        const visual = sectorVisuals[sector.data.sectorSlug] ?? fallbackVisual
-        return (
-          <a
-            href={`/sectors/${sector.data.sectorSlug}/`}
-            class="group relative overflow-hidden rounded-3xl border border-ink-200 bg-white p-5 shadow-soft transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-cozy dark:border-ink-800 dark:bg-ink-900 dark:hover:border-brand-400"
-          >
-            <div class="flex items-start gap-4">
-              <div class={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${visual.color} text-2xl shadow-md`}>
-                {visual.glyph}
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-2">
-                  <p class="text-[11px] font-mono uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                    {sector.data.sectorId}
-                  </p>
-                </div>
-                <h3 class="mt-1 text-base font-bold leading-snug group-hover:text-brand-600 dark:group-hover:text-brand-400">
-                  {sector.data.title}
-                </h3>
-                <p class="mt-1.5 line-clamp-2 text-sm text-ink-600 dark:text-ink-300">
-                  {sector.data.heroTagline}
-                </p>
-              </div>
-            </div>
-          </a>
-        )
-      })}
-    </div>
-  </section>
-
-  {/* Community invite */}
-  <section class="mx-auto max-w-4xl px-6 py-16">
-    <div class="relative overflow-hidden rounded-[2rem] border border-brand-200 bg-gradient-to-br from-brand-50 via-white to-accent-50 p-8 shadow-soft sm:p-12 dark:border-brand-500/30 dark:from-brand-950/40 dark:via-ink-950 dark:to-accent-950/20">
-      <div class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br from-brand-400/20 to-accent-400/20 blur-3xl"></div>
-      <p class="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-300">
-        For students, by students (+ researchers)
-      </p>
-      <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
-        Share what you're learning.<br />Find people like you.
-      </h2>
-      <p class="mt-4 max-w-xl text-ink-600 dark:text-ink-300">
-        Every post has a comments thread where you can share your take,
-        ask questions, or connect with students exploring the same sectors.
-        Moderated, safe, and free.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="/community/" class="inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
-          How the community works →
-        </a>
-        <a href="/community-guidelines/" class="inline-flex items-center gap-2 rounded-full border border-ink-300 bg-white px-5 py-2.5 text-sm font-semibold text-ink-700 hover:border-brand-500 hover:text-brand-600 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-200 dark:hover:border-brand-400 dark:hover:text-brand-400">
-          Community guidelines
-        </a>
-      </div>
-    </div>
-  </section>
+  <div class="mx-auto max-w-6xl px-6 pt-14"><AssessmentCTA medium="home-end" campaign="home" /></div>
 </BaseLayout>

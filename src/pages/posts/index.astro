@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import Pathfinder from '@/components/Pathfinder.astro'
+import PostCard from '@/components/PostCard.astro'
 import { getCollection } from 'astro:content'
-import { readingTime } from '@/lib/readingTime'
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
@@ -12,50 +13,18 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   title="All posts | ParamAI™ Blog"
   description="Editorial posts on assessment science, career discovery, and the future of work in India."
 >
-  <section class="mx-auto max-w-4xl px-6 py-16">
-    <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-      Posts
+  <section class="mx-auto max-w-6xl px-6 pt-14">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Posts</h1>
+    <p class="mt-4 max-w-2xl text-lg text-ink-700 dark:text-ink-200">
+      Assessment science, career discovery and the future of work in India. Opinionated but honest.
     </p>
-    <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Posts</h1>
-    <p class="mt-4 max-w-2xl text-lg text-ink-600 dark:text-ink-300">
-      Editorial posts on assessment science, career discovery, and the future
-      of work in India. Opinionated but honest.
-    </p>
-
-    {
-      posts.length === 0 ? (
-        <p class="mt-10 text-ink-600 dark:text-ink-300">No posts yet — check back soon.</p>
-      ) : (
-        <ul class="mt-12 grid gap-6">
-          {posts.map((p) => (
-            <li class="list-none">
-              <a
-                href={`/posts/${p.id}/`}
-                class="group block rounded-3xl border border-ink-200 bg-white p-6 shadow-soft transition-all hover:-translate-y-1 hover:border-brand-300 hover:shadow-cozy sm:p-8 dark:border-ink-700 dark:bg-ink-900"
-              >
-                <p class="flex items-center gap-2 text-xs text-ink-500 dark:text-ink-400">
-                  <span>{p.data.pubDate.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</span>
-                  <span>·</span>
-                  <span>{readingTime(p.body)}</span>
-                  {p.data.updatedDate && (<><span>·</span><span class="font-medium text-accent-700 dark:text-accent-300">Updated {p.data.updatedDate.toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</span></>)}
-                </p>
-                <h2 class="mt-2 text-2xl font-bold leading-tight group-hover:text-brand-600 dark:group-hover:text-brand-400">
-                  {p.data.title}
-                </h2>
-                <p class="mt-2 text-ink-600 dark:text-ink-300">{p.data.description}</p>
-                {p.data.tags.length > 0 && (
-                  <ul class="mt-4 flex flex-wrap gap-2" aria-label="Topics">
-                    {p.data.tags.map((t) => (<li class="rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-medium text-brand-800 dark:bg-brand-900/60 dark:text-brand-200">{t}</li>))}
-                  </ul>
-                )}
-                <p class="mt-4 text-sm font-semibold text-brand-600 dark:text-brand-400">
-                  Read the post →
-                </p>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
+    {posts.length === 0 ? (
+      <p class="mt-10 text-ink-600 dark:text-ink-300">No posts yet. Check back soon.</p>
+    ) : (
+      <ul class={`mt-10 grid gap-6 md:grid-cols-2 ${posts.length > 2 ? 'lg:grid-cols-3' : ''}`}>
+        {posts.map((p) => <li><PostCard post={p} as="h2" /></li>)}
+      </ul>
+    )}
+    <div class="pt-20"><Pathfinder medium="posts-path" /></div>
   </section>
 </BaseLayout>

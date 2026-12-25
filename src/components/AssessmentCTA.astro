@@ -1,6 +1,7 @@
 ---
-import { ASSESSMENT_URL } from '@/consts'
+import Icon from '@/components/Icon.astro'
 import { CAREER_COUNT } from '@/lib/careerStats'
+import { appLink, startLink } from '@/lib/links'
 
 interface Props {
   sectorSlug?: string
@@ -11,38 +12,35 @@ interface Props {
   campaign?: string
 }
 
-const {
-  sectorSlug,
-  label = 'Find your best-fit career in 15 minutes',
-  medium = 'inline',
-  campaign,
-} = Astro.props
-
-// Attach a UTM so we can measure blog→assessment conversion in analytics.
-const href = sectorSlug
-  ? `${ASSESSMENT_URL}?utm_source=blog&utm_medium=sector&utm_campaign=${sectorSlug}`
-  : `${ASSESSMENT_URL}?utm_source=blog&utm_medium=${medium}${campaign ? `&utm_campaign=${campaign}` : ''}`
+const { sectorSlug, label = 'See which careers fit you, and why' } = Astro.props
+const medium = sectorSlug ? 'sector' : (Astro.props.medium ?? 'inline')
+const campaign = sectorSlug ?? Astro.props.campaign
+// Decorative radar shape, not anyone's result.
+const ring = (r: number) => [0, 1, 2, 3, 4, 5].map((i) => { const a = (Math.PI / 3) * i - Math.PI / 2; return `${100 + r * Math.cos(a)},${100 + r * Math.sin(a)}` }).join(' ')
 ---
 
-<aside class="relative my-10 overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-50 via-white to-accent-50 p-6 shadow-soft sm:p-8 dark:border-brand-300/30 dark:from-ink-900 dark:via-ink-900 dark:to-accent-950">
-  <svg class="pointer-events-none absolute -right-6 -top-6 h-28 w-28 text-brand-300/60 dark:text-brand-300/20" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-    <circle cx="50" cy="50" r="22" fill="currentColor"></circle>
-    <g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M50 8v10M50 82v10M8 50h10M82 50h10M20 20l7 7M73 73l7 7M80 20l-7 7M27 73l-7 7"></path></g>
+<aside class="app-cta not-prose relative my-10 overflow-hidden rounded-[2rem] bg-ink-900 p-7 text-ink-100 shadow-cozy sm:p-10 dark:border dark:border-ink-800" aria-label="Free assessment on paramai.in">
+  <svg class="app-cta-art pointer-events-none absolute -bottom-10 -right-10 h-64 w-64" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
+    <g class="stroke-ink-400" stroke-width="1">{[30, 58, 86].map((r) => <polygon points={ring(r)} />)}</g>
+    <polygon points="100,28 158,68 142,124 100,150 48,130 62,78" class="fill-brand-500/40 stroke-brand-400" stroke-width="2.5" stroke-linejoin="round" />
   </svg>
-  <p class="relative flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300"><span aria-hidden="true">✨</span>
-    Ready to go deeper?
-  </p>
-  <h3 class="relative mt-2 text-xl font-bold text-ink-900 dark:text-ink-50">{label}</h3>
-  <p class="relative mt-2 text-ink-700 dark:text-ink-200">
-    ParamAI™’s AI assessment analyses 388 diagnostic questions across RIASEC +
-    OCEAN and matches you to {CAREER_COUNT} real careers — backed by India’s largest
-    calibrated career knowledge bank.
-  </p>
-  <a
-    href={href}
-    class="relative mt-5 inline-flex items-center rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-cozy transition-all hover:-translate-y-0.5 hover:bg-brand-700"
-    rel="noopener"
-  >
-    Start the free assessment →
-  </a>
+  <div class="relative max-w-xl">
+    <p class="text-2xl font-bold leading-tight text-white sm:text-3xl">{label}</p>
+    <p class="mt-3 text-ink-200">
+      Answer questions about your interests and how you like to work. ParamAI™ compares your profile with {CAREER_COUNT} real careers. It starts with a free quick diagnostic of about 10 minutes.
+    </p>
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <a href={startLink(medium, campaign)} class="inline-flex items-center gap-2 rounded-full bg-brand-500 px-6 py-3 font-semibold text-ink-950 transition-all hover:-translate-y-0.5 hover:bg-brand-400">
+        Start the free assessment <Icon name="ArrowRight" class="h-4 w-4" />
+      </a>
+      <a href={appLink('/samples', medium, campaign)} class="inline-flex items-center rounded-full border border-ink-400 px-5 py-3 font-semibold text-ink-100 transition-colors hover:border-white hover:text-white">See a sample report</a>
+    </div>
+  </div>
 </aside>
+
+<style>
+  /* Show the art only where it clears the text, whatever column this sits in. */
+  .app-cta { container-type: inline-size; }
+  .app-cta-art { display: none; opacity: 0.6; }
+  @container (min-width: 52rem) { .app-cta-art { display: block; } }
+</style>
