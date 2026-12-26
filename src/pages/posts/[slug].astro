@@ -8,7 +8,7 @@ import { postLook } from '@/lib/postLook'
 import { readingTime } from '@/lib/readingTime'
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts')
+  const posts = await getCollection('posts', ({ data }) => !data.draft)
   return posts.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
